@@ -50,3 +50,4 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - **Structure obligatoire** : 1) un vrai phénomène concret (nature, objet) où rien ne se voit au début, puis le résultat éclate ; 2) le lien avec la personne qui fait un petit effort chaque jour ou abandonne trop tôt ; 3) la claque ; 4) question avec réponse courte.
 - S'inspirer de la référence sans reprendre son exemple ni ses images. Déjà utilisés : clés et porte, graine sous l'asphalte.
 - Durée : plus de 60 secondes. Musique dure (`audio_mot2.py`).
+- **Voix du coach à corriger avant la prochaine vidéo de motivation** : l'utilisateur aime la vidéo, mais l'accent italien de `voce/coach.wav` ne va pas. Proposer 2 ou 3 extraits courts de voix à choisir AVANT de fabriquer la vidéo. Ne pas refaire « L'asfalto ».
