@@ -1,0 +1,77 @@
+[
+{
+"id": "eyes",
+"img": "eyes",
+"n": 65,
+"seed": 1,
+"p": "A pale girl with completely black eyes stares motionless at the camera, then slowly tilts her head to one side, slow camera push in, dark, cinematic horror film, realistic."
+},
+{
+"id": "giulia",
+"img": "giulia1",
+"flip": 1,
+"n": 81,
+"seed": 12,
+"p": "A teenage girl with long dark hair is terrified and about to cry, frowning, eyebrows raised in fear, tears in her eyes, mouth trembling, breathing fast, shaking her head slowly, dark bedroom, serious and scared expression, cinematic horror film, realistic."
+},
+{
+"id": "face",
+"img": "face1",
+"crop": [
+60,
+20,
+708,
+1164
+],
+"n": 65,
+"seed": 3,
+"p": "A pale teenage girl with long dark hair stands still in a dark wardrobe with a cold serious expression, she blinks once very slowly, barely moving her lips, staring straight at the camera, static camera, cinematic horror film, realistic."
+},
+{
+"id": "wide",
+"img": "wide1",
+"n": 81,
+"seed": 6,
+"p": "A frightened teenage girl in blue pajamas sits on her bed in a dark room holding a phone, breathing fast, turning her head nervously to look around, phone light flickers on her face, slow camera push in, cinematic horror film, realistic."
+},
+{
+"id": "handle",
+"img": "handle1",
+"n": 65,
+"seed": 8,
+"p": "Close up of an old brass door knob slowly turning by itself on a dark wooden door, light flickers, static camera, cinematic horror film, realistic."
+},
+{
+"id": "peek",
+"img": "peek1",
+"crop": [
+150,
+0,
+700,
+971
+],
+"n": 49,
+"seed": 5,
+"p": "A pale teenage girl with long dark hair slowly leans out from behind a wooden wardrobe door, blinking, staring at the camera, dark, cinematic horror film, realistic."
+},
+{
+"id": "close",
+"img": "cold1",
+"crop": [
+110,
+120,
+650,
+1073
+],
+"n": 49,
+"seed": 4,
+"p": "Close up of a pale teenage girl staring coldly at the camera without blinking, her lips move slightly as she whispers one word, slow camera push in, dark, cinematic horror film, realistic."
+},
+{
+"id": "plush",
+"img": "plush1",
+"n": 57,
+"seed": 7,
+"p": "An old white rabbit plush toy sits on a dark wooden floor, dust floats in the moonlight, a shadow slowly passes behind it, slow camera push in, cinematic horror film, realistic."
+}
+]

@@ -10,7 +10,7 @@ Giulia a répondu à « Il mio numero ». Donc elle peut copier Giulia.
 |---|---|---|---|
 | 1 | Il mio numero | Son propre numéro lui écrit : n'ouvre pas la porte. | Des yeux dans l'armoire. |
 | 2 | L'armadio | Dans l'armoire, une fille identique à Giulia lui fait signe de se taire. | Message : « Quella non sono io. » |
-| 3 | Due Giulia | Giulia pose une question dont elle seule connaît la réponse. | Les deux répondent juste. |
+| 3 | Due Giulia | Giulia pose une question dont elle seule connaît la réponse. | Les deux répondent juste (« Nuvola », son lapin en peluche)… et une troisième voix, derrière la porte, aussi. |
 | 4 | La voce di mamma | Sa mère supplie derrière la porte : elle a oublié ses clés. | La vraie mère écrit : « Siamo ancora in autostrada. » |
 | 5 | Sei minuti | Le numéro prédit tout avec 6 minutes d'avance. | Il envoie une photo : la chambre, vide, son téléphone par terre. |
 | 6 | La foto | Elle zoome sur le miroir de la photo. | Le reflet sourit. Elle, non. |

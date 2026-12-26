@@ -1,6 +1,7 @@
 # uso: scegli.py whisper episodio.json cartella_prese cartella_uscita  -> prese migliori + tempi.json
 import sys,json,re,subprocess,difflib,wave,numpy as np
 from faster_whisper import WhisperModel
+import glob
 W,EP,T,O=sys.argv[1:]; L=json.load(open(EP)); sr=44100
 def ld(p,r): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-ar',str(r),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,'<f4')
 m=WhisperModel(W,device='cpu',compute_type='int8',cpu_threads=2)
@@ -15,7 +16,7 @@ t=.12
 for i,l in enumerate(L):
     if l['x']:
         best=None
-        for k in range(3):
+        for k in range(len(glob.glob(f'{T}/{i:02d}_*.wav'))):
             p=f'{T}/{i:02d}_{k}.wav'; x=ld(p,16000); s=list(m.transcribe(x,language='it',beam_size=3)[0]); tx=' '.join(z.text for z in s)
             f=[]
             for q in range(0,len(x)-1024,512):
@@ -29,9 +30,9 @@ for i,l in enumerate(L):
         y=ld(best[3],sr); e=np.where(abs(y)>.02)[0]; y=y[max(0,e[0]-900):e[-1]+3000].copy(); y[-1500:]*=np.linspace(1,0,1500)
         w=l['w']
         if w=='X': y=slow(y,.87)
-        if w=='Z': y=slow(y,.95)
+        if w=='Z': y=slow(y,.96)
         l['d']=round(len(y)/sr,3)
-        y={'X':lambda y:rev(y,.9,.45),'Z':lambda y:rev(y+.35*np.pad(slow(y,.9),(0,0))[:len(y)],.6,.25),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:rev(np.tanh(band(slow(y,.88),220,3000)*2.5),.7,.4)}.get(w,lambda y:rev(y,.35,.16))(y)
+        y={'X':lambda y:rev(y,.9,.45),'Z':lambda y:rev(y+.35*np.pad(slow(y,.9),(0,0))[:len(y)],.6,.25),'P':lambda y:rev(band(y,60,900),.8,.35),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:rev(np.tanh(band(slow(y,.88),220,3000)*2.5),.7,.4)}.get(w,lambda y:rev(y,.35,.16))(y)
         a=abs(y)>.03; y=np.tanh(y/np.sqrt((y[a]**2).mean())*.17*1.3)/1.3
         q=wave.open(f'{O}/v{i:02d}.wav','wb'); q.setparams((1,2,sr,0,'NONE','')); q.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); q.close()
         print(i,w,f"t {t:.1f} d {l['d']:.2f} presa {best[1]}",l['x'],'=>',best[2])

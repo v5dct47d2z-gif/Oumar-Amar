@@ -23,6 +23,17 @@ for i,l in enumerate(L):
     if l['w']=='K':
         for q in (.4,.85,1.3,2.5): add(l['t']+q,knock(),1.0 if q<2 else 1.4)
     if l['gap']>2 and l['v']!='end': mute.append((l['t']+l['d'],l['t']+l['d']+l['gap']))
+def bp(s,a,b):
+    X=np.fft.rfft(s); f=np.fft.rfftfreq(len(s),1/sr); return np.fft.irfft(X*np.exp(-((f-a)/b)**2),len(s))
+def fiato(d,f): # respiro
+    t=tt(d); s=r.standard_normal(len(t)); return (bp(s,f,350)+.5*bp(s,f*2.3,500))*np.sin(np.pi*(t/d)**.7)**2*7
+if J.get('respiri'):
+    for i,l in enumerate(L[:-1]):
+        if l['w']=='G' and l['gap']>=.6 and l['v']!='chat':
+            e=l['t']+l['d']; add(e+.05,fiato(.42,1500),.05)
+            if l['gap']>1.2: add(e+.6,fiato(.6,950),.045)
+    for l in L:
+        if l.get('k') and l['t']>3: riser(l['t']-1.1,l['t'],.13)
 add(0,boom(),.55)
 h=1.5
 while h<cut-.5:

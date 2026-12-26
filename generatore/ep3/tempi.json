@@ -1,0 +1,161 @@
+{
+"fine": 61.98,
+"L": [
+{
+"w": "G",
+"v": "eyes",
+"x": "I suoi occhi... sono diventati neri!",
+"gap": 0.5,
+"d": 2.384,
+"t": 0.12
+},
+{
+"w": "G",
+"v": "wide",
+"x": "Poi, un secondo dopo... erano di nuovo i miei.",
+"gap": 0.7,
+"d": 3.372,
+"t": 3.004
+},
+{
+"w": "Z",
+"v": "peek",
+"x": "Perché mi guardi così?",
+"gap": 0.5,
+"d": 1.177,
+"t": 7.076
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "Stai lontana da me! Non ti avvicinare!",
+"gap": 0.6,
+"d": 2.117,
+"t": 8.753
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Giulia... ho paura anch'io.",
+"gap": 0.8,
+"d": 1.862,
+"t": 11.47
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Falle una domanda.",
+"gap": 0.7,
+"d": 1.381,
+"t": 14.132
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Una cosa che sai solo tu.",
+"gap": 1.0,
+"d": 1.525,
+"t": 16.213
+},
+{
+"w": "G",
+"v": "plush",
+"x": "Da piccola avevo un peluche... Come si chiamava?",
+"gap": 1.4,
+"d": 3.621,
+"t": 18.738
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Non l'hai mai detto a nessuno.",
+"gap": 0.7,
+"d": 1.745,
+"t": 23.759
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "Rispondi! Ti prego, rispondi!",
+"gap": 1.6,
+"d": 2.74,
+"t": 26.204
+},
+{
+"w": "Z",
+"v": "close",
+"x": "Nuvola.",
+"gap": 1.0,
+"k": 1,
+"d": 0.64,
+"t": 30.544
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "È... è giusto. Oddio, è giusto.",
+"gap": 0.9,
+"d": 2.877,
+"t": 32.184
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Si chiamava Nuvola.",
+"gap": 1.0,
+"k": 1,
+"d": 1.254,
+"t": 35.961
+},
+{
+"w": "G",
+"v": "wide",
+"x": "No... no, no, no! Lo sanno tutte e due!",
+"gap": 0.8,
+"d": 3.552,
+"t": 38.215
+},
+{
+"w": "Z",
+"v": "close",
+"x": "Una di noi non è Giulia.",
+"gap": 0.9,
+"d": 1.445,
+"t": 42.567
+},
+{
+"w": "K",
+"v": "door",
+"x": "",
+"d": 3.0,
+"gap": 0.9,
+"t": 44.912
+},
+{
+"w": "P",
+"v": "handle",
+"x": "Giulia? Apri. Si chiamava Nuvola.",
+"gap": 1.0,
+"k": 1,
+"d": 3.174,
+"t": 48.812
+},
+{
+"w": "S",
+"v": "shock",
+"x": "",
+"d": 1.3,
+"gap": 0,
+"t": 52.986
+},
+{
+"w": "G",
+"v": "end",
+"x": "Il numero, l'armadio, o la porta? Chi è la vera Giulia?",
+"gap": 3.6,
+"d": 4.098,
+"t": 54.286
+}
+],
+"respiri": 1
+}

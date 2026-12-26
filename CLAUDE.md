@@ -26,3 +26,10 @@ Public : jeunes Italiens. Vidéos 100 % en italien. Ton sombre et adulte : rien 
 3. `immagini.py` avec DreamShaperXL Turbo V2 **SFW** (licence openrail++). Visage de Giulia : `ep2/img/face1.jpg`, à réutiliser en image de départ.
 4. `audio_ep.py`, puis `render_ep.js` (aperçu possible avec une liste d'instants).
 Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle session.
+
+### Depuis l'épisode 3 : niveau de qualité à garder (modèle : `generatore/ep3/`)
+- Images animées avec `anima.py` (LTX-Video 2B 0.9.8 distilled, texte `t5xxl_fp16`), environ 4 min par plan : le lancer en arrière-plan. Clips réutilisables dans `generatore/clip/ep3/`.
+- Écrire « serious, scared » dans les prompts : « speaks » fait sourire le personnage.
+- 5 prises par réplique (`clone_ep.py ... 5`). Z et P ont une voix froide automatique, P = voix derrière la porte.
+- Clips découpés en images (30 i/s, ralenti 1,25x, 1080x1920), puis `CLIP=dossier node render_ep.js`.
+- Sous-titres par petits groupes de mots, respirations (`respiri`), montée sonore avant chaque révélation.
