@@ -38,3 +38,9 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - **Réf. 1, tuto « monter ses vidéos avec Claude »** : mot en cours surligné, calé sur la voix.
 - **Réf. 2, « Sans Limites », motivation en français (292 000 likes en 2 jours)** : une métaphore simple dès la première seconde (goutte d'eau et pierre), images réalistes puis silhouettes orange lumineuses sur fond noir, une image nouvelle à chaque phrase, transitions fluides plutôt que coupes, phrases très courtes, une seule couleur d'accent, mot clé en italique coloré, texte en haut de l'écran.
 - À appliquer à la série : sous-titres calés au mot avec Whisper, mot clé en rouge, une image par phrase, mouvements de caméra qui s'enchaînent.
+
+## Deuxième format : motivation en italien (test, modèle : `generatore/mot1/`)
+- 100 % italien aussi. Compte séparé de l'horreur. Style : début réaliste, puis silhouettes cyan sur fond noir, or pour la réussite. Une métaphore simple, « tu », question finale avec réponse courte.
+- Narrateur : `voce/narratore.wav` (voix synthétique inventée, type jeune et énergique). **Ne jamais cloner la voix d'un créateur réel.**
+- Ordre : `voce/narratore.py`, `voce/scegli.py`, accélération légère, `voce/parole.py` (mots calés avec Whisper), `audio_mot.py`, `render_ep.js`.
+- `voce/parole.py` est à utiliser aussi pour les prochains épisodes d'horreur.
