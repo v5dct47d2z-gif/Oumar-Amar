@@ -41,20 +41,21 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 
 ## Deuxième format : motivation en italien (test, modèle : `generatore/mot1/`)
 - 100 % italien aussi. Compte séparé de l'horreur. Style : début réaliste, puis silhouettes cyan sur fond noir, or pour la réussite. Une métaphore simple, « tu », question finale avec réponse courte.
-- Narrateur : `voce/narratore.wav` (voix synthétique inventée, type jeune et énergique). **Ne jamais cloner la voix d'un créateur réel.**
+- Narrateur : `voce/mentore.wav` (voix synthétique inventée). **Ne jamais cloner la voix d'un créateur réel.**
 - Ordre : `voce/narratore.py`, `voce/scegli.py`, accélération légère, `voce/parole.py` (mots calés avec Whisper), `audio_mot.py`, `render_ep.js`.
 - `voce/parole.py` est à utiliser aussi pour les prochains épisodes d'horreur.
 
 ### Motivation : corrections de l'utilisateur (modèle à suivre : `generatore/mot2/`)
-- **Voix** : homme agressif, qui engueule comme un coach, au micro. Ne plus utiliser `narratore.wav` ni `coach.wav` (voir plus bas).
+- **Voix** : `voce/mentore.wav` (voir plus bas). Ne plus utiliser `narratore.wav` ni `coach.wav`. Le texte, lui, reste direct et secoue la personne.
 - **Structure obligatoire** : 1) un vrai phénomène concret (nature, objet) où rien ne se voit au début, puis le résultat éclate ; 2) le lien avec la personne qui fait un petit effort chaque jour ou abandonne trop tôt ; 3) la claque ; 4) question avec réponse courte.
 - S'inspirer de la référence sans reprendre son exemple ni ses images. Déjà utilisés : clés et porte, graine sous l'asphalte.
 - Durée : plus de 60 secondes. Musique dure (`audio_mot2.py`).
-- **VOIX DU COACH REFUSÉE : priorité n°1 avant la prochaine vidéo de motivation.** Avis de l'utilisateur sur « L'asfalto » : images, animations et sons parfaits, à garder ; seule la voix ne va pas. Ne pas refaire « L'asfalto ».
-  - Accent : on dirait un étranger qui parle italien. Il faut un vrai Italien natif.
-  - Hauteur : pas assez grave pour motiver. `voce/coach.wav` mesure environ 240 Hz, trop haut pour un homme. Viser environ 100 à 140 Hz, avec une voix grave dès le départ, sans la baisser artificiellement. La mesure faite sur la vidéo de référence était sans doute faussée par la musique : ne plus s'y fier.
-  - Ne plus utiliser `coach.wav`. Essayer aussi d'autres moteurs de voix que Qwen3-TTS (licence commerciale à vérifier).
-  - Whisper vérifie les mots, pas l'accent, et Claude n'entend pas : envoyer 3 extraits courts (10 s) et attendre le choix de l'utilisateur AVANT de fabriquer la vidéo.
+- **VOIX OFFICIELLE DE LA MOTIVATION, choisie par l'utilisateur : `voce/mentore.wav`** (« voix 1 » : grave, environ 120 Hz, posée, directe, comme un grand frère). C'est la voix par défaut de `voce/narratore.py`. Ne plus en changer sans qu'il le demande.
+  - `voce/scegli.py` choisit les prises proches de 122 Hz et met un effet micro léger. Ne pas baisser ni trop accélérer la voix (débit visé : environ 2,4 mots par seconde).
+  - Testée sur 3 phrases nouvelles : elle reste grave (113 à 133 Hz) et les mots sont compris. Faire 4 prises par réplique.
+  - Historique : `coach.wav` (vidéo « L'asfalto ») refusée, car accent étranger et voix trop haute (240 Hz). Images, animations et sons de « L'asfalto » jugés parfaits : garder ce niveau. Ne pas refaire « L'asfalto ».
+  - Claude n'entend pas l'accent : pour toute nouvelle voix, envoyer 3 extraits courts et attendre le choix de l'utilisateur avant de fabriquer une vidéo.
   - Giulia et Luca (horreur) restent validés.
-  - **3 voix envoyées, choix de l'utilisateur en attente** : `video/prova-3-voci.mp4`, sons bruts dans `generatore/voce/candidati/`. Voix 1 (122 Hz, posée) et 3 (137 Hz, dure, graffiata) : Qwen3-TTS VoiceDesign, `crea_design.py` graine 13. Voix 2 (90 Hz) : voix prédéfinie italienne `im_nicola` de Kokoro (Apache-2.0, `crea_kokoro.py`), rendue plus vivante avec Qwen3-TTS Base (`crea_clone_kokoro.py`). Aucune n'est baissée artificiellement.
+  - Essais dans `generatore/voce/candidati/` (voix 2 et 3 non retenues).
   - **Réf. 3 (voix)** : créateur italien, face caméra, environ 119 Hz, calme, direct, comme un grand frère, environ 2,4 mots par seconde. Reprendre cet esprit, ne pas cloner sa voix.
+- Idées proposées, pas encore choisies : la rouille, la glace, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.

@@ -1,5 +1,5 @@
 # uso: scegli.py whisper episodio.json cartella_prese cartella_uscita  -> prese migliori + tempi.json
-import sys,json,re,subprocess,difflib,wave,numpy as np
+import os,sys,json,re,subprocess,difflib,wave,numpy as np
 from faster_whisper import WhisperModel
 import glob
 W,EP,T,O=sys.argv[1:]; L=json.load(open(EP)); sr=44100
@@ -12,7 +12,9 @@ def rev(x,d,g):
 def band(x,a,b):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/sr); return np.fft.irfft(X/(1+(a/np.maximum(f,1))**6)**.5/(1+(f/b)**6)**.5,len(x))
 slow=lambda x,k:np.interp(np.arange(0,len(x)-1,k),np.arange(len(x)),x)
-def mic(y): # voce vicina al microfono: bassi, compressione, grinta
+def mic(y): # voce vicina al microfono; leggera, per lasciare il timbro scelto dall'utente (MIC=forte: vecchio effetto del coach)
+    if os.environ.get('MIC')!='forte':
+        y=y+.25*band(y,70,180); y=y/abs(y).max(); n=int(sr*.02); e=np.sqrt(np.convolve(y*y,np.ones(n)/n,'same'))+1e-4; y=y*np.minimum(2.5,(e/.12)**-.35); return np.tanh(y/abs(y).max()*1.2)
     y=y+.55*band(y,70,230)+.35*band(y,2500,6000); y=y/abs(y).max(); n=int(sr*.012)
     e=np.sqrt(np.convolve(y*y,np.ones(n)/n,'same'))+1e-4; y=y*np.minimum(6,(e/.12)**-.55); return rev(np.tanh(y/abs(y).max()*2.6),.22,.06)
 t=.12
@@ -28,7 +30,7 @@ for i,l in enumerate(L):
                 c=np.correlate(w,w,'full')[1023:]; j=32+c[32:260].argmax()
                 if c[j]>.5*c[0]: f.append(16000/j)
             e=np.where(abs(x)>.03)[0]; d=(e[-1]-e[0])/16000; exp=len(l['x'])*.075+.35
-            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else 246 if l['w']=='N' else 262)))*.8-max(0,d/exp-1.6)*2
+            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else float(os.environ.get('F0N',122)) if l['w']=='N' else 262)))*.8-max(0,d/exp-1.6)*2
             if not best or sc>best[0]: best=(sc,k,tx,p)
         y=ld(best[3],sr); e=np.where(abs(y)>.02)[0]; y=y[max(0,e[0]-900):e[-1]+3000].copy(); y[-1500:]*=np.linspace(1,0,1500)
         w=l['w']
