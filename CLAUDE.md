@@ -33,3 +33,8 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - 5 prises par réplique (`clone_ep.py ... 5`). Z et P ont une voix froide automatique, P = voix derrière la porte.
 - Clips découpés en images (30 i/s, ralenti 1,25x, 1080x1920), puis `CLIP=dossier node render_ep.js`.
 - Sous-titres par petits groupes de mots, respirations (`respiri`), montée sonore avant chaque révélation.
+
+## Goûts de l'utilisateur (vidéos de référence qu'il a envoyées ; s'inspirer, ne pas copier)
+- **Réf. 1, tuto « monter ses vidéos avec Claude »** : mot en cours surligné, calé sur la voix.
+- **Réf. 2, « Sans Limites », motivation en français (292 000 likes en 2 jours)** : une métaphore simple dès la première seconde (goutte d'eau et pierre), images réalistes puis silhouettes orange lumineuses sur fond noir, une image nouvelle à chaque phrase, transitions fluides plutôt que coupes, phrases très courtes, une seule couleur d'accent, mot clé en italique coloré, texte en haut de l'écran.
+- À appliquer à la série : sous-titres calés au mot avec Whisper, mot clé en rouge, une image par phrase, mouvements de caméra qui s'enchaînent.
