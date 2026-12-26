@@ -46,8 +46,13 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - `voce/parole.py` est à utiliser aussi pour les prochains épisodes d'horreur.
 
 ### Motivation : corrections de l'utilisateur (modèle à suivre : `generatore/mot2/`)
-- **Voix** : homme agressif, qui engueule comme un coach, au micro. Fichier `voce/coach.wav` (`VOCE=coach`). Ne plus utiliser `narratore.wav`.
+- **Voix** : homme agressif, qui engueule comme un coach, au micro. Ne plus utiliser `narratore.wav` ni `coach.wav` (voir plus bas).
 - **Structure obligatoire** : 1) un vrai phénomène concret (nature, objet) où rien ne se voit au début, puis le résultat éclate ; 2) le lien avec la personne qui fait un petit effort chaque jour ou abandonne trop tôt ; 3) la claque ; 4) question avec réponse courte.
 - S'inspirer de la référence sans reprendre son exemple ni ses images. Déjà utilisés : clés et porte, graine sous l'asphalte.
 - Durée : plus de 60 secondes. Musique dure (`audio_mot2.py`).
-- **Voix du coach à corriger avant la prochaine vidéo de motivation** : l'utilisateur aime la vidéo, mais l'accent italien de `voce/coach.wav` ne va pas. Proposer 2 ou 3 extraits courts de voix à choisir AVANT de fabriquer la vidéo. Ne pas refaire « L'asfalto ».
+- **VOIX DU COACH REFUSÉE : priorité n°1 avant la prochaine vidéo de motivation.** Avis de l'utilisateur sur « L'asfalto » : images, animations et sons parfaits, à garder ; seule la voix ne va pas. Ne pas refaire « L'asfalto ».
+  - Accent : on dirait un étranger qui parle italien. Il faut un vrai Italien natif.
+  - Hauteur : pas assez grave pour motiver. `voce/coach.wav` mesure environ 240 Hz, trop haut pour un homme. Viser environ 100 à 140 Hz, avec une voix grave dès le départ, sans la baisser artificiellement. La mesure faite sur la vidéo de référence était sans doute faussée par la musique : ne plus s'y fier.
+  - Ne plus utiliser `coach.wav`. Essayer aussi d'autres moteurs de voix que Qwen3-TTS (licence commerciale à vérifier).
+  - Whisper vérifie les mots, pas l'accent, et Claude n'entend pas : envoyer 3 extraits courts (10 s) et attendre le choix de l'utilisateur AVANT de fabriquer la vidéo.
+  - Giulia et Luca (horreur) restent validés.
