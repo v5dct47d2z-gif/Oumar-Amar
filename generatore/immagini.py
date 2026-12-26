@@ -8,7 +8,9 @@ p.scheduler=DPMSolverSinglestepScheduler.from_config(p.scheduler.config,use_karr
 p.vae.to(torch.float32); p.vae.enable_tiling(); p.set_progress_bar_config(disable=True)
 q=StableDiffusionXLImg2ImgPipeline(**p.components); q.set_progress_bar_config(disable=True)
 NEG="cartoon, anime, cute, bright, daylight, text, watermark, logo, blood, gore, wound, extra fingers, deformed hands, nude, cleavage, makeup, glamour, blurry"
-ST=", cinematic horror film still, photorealistic, very dark, low key lighting, deep shadows, cold blue tones, film grain, 35mm"
+if __import__("os").environ.get("STILE"): NEG="cartoon, anime, text, watermark, logo, deformed, blurry, illustration"
+import os
+ST=os.environ.get("STILE",", cinematic horror film still, photorealistic, very dark, low key lighting, deep shadows, cold blue tones, film grain, 35mm")
 for j in json.load(open(LS)):
     t=time.time(); g=torch.Generator().manual_seed(j['seed'])
     if 'da' in j:

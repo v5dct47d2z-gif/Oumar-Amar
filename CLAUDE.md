@@ -44,3 +44,9 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - Narrateur : `voce/narratore.wav` (voix synthétique inventée, type jeune et énergique). **Ne jamais cloner la voix d'un créateur réel.**
 - Ordre : `voce/narratore.py`, `voce/scegli.py`, accélération légère, `voce/parole.py` (mots calés avec Whisper), `audio_mot.py`, `render_ep.js`.
 - `voce/parole.py` est à utiliser aussi pour les prochains épisodes d'horreur.
+
+### Motivation : corrections de l'utilisateur (modèle à suivre : `generatore/mot2/`)
+- **Voix** : homme agressif, qui engueule comme un coach, au micro. Fichier `voce/coach.wav` (`VOCE=coach`). Ne plus utiliser `narratore.wav`.
+- **Structure obligatoire** : 1) un vrai phénomène concret (nature, objet) où rien ne se voit au début, puis le résultat éclate ; 2) le lien avec la personne qui fait un petit effort chaque jour ou abandonne trop tôt ; 3) la claque ; 4) question avec réponse courte.
+- S'inspirer de la référence sans reprendre son exemple ni ses images. Déjà utilisés : clés et porte, graine sous l'asphalte.
+- Durée : plus de 60 secondes. Musique dure (`audio_mot2.py`).

@@ -1,8 +1,9 @@
 # uso: narratore.py cartella_modelli episodio.json cartella_prese prese  (crea voce/narratore.wav se manca)
 import sys,os,json,torch,soundfile as sf
 from qwen_tts import Qwen3TTSModel
-torch.set_num_threads(4); D,EP,O,N=sys.argv[1:]; H=os.path.dirname(os.path.abspath(__file__)); W=H+'/narratore.wav'
+torch.set_num_threads(4); D,EP,O,N=sys.argv[1:]; H=os.path.dirname(os.path.abspath(__file__)); W=H+'/'+os.environ.get('VOCE','narratore')+'.wav'
 T="Ascoltami bene. Nessuno ti regalerà niente! Ogni giorno hai una scelta: fermarti, oppure provare ancora una volta."
+if 'coach' in W: T="Ma ti rendi conto o no?! Nessuno verrà a salvarti! Smettila di lamentarti, alzati, e fai quello che devi fare! Adesso!"
 load=lambda p:Qwen3TTSModel.from_pretrained(p,device_map='cpu',dtype=torch.bfloat16)
 if not os.path.exists(W):
     m=load(D+'/qm'); torch.manual_seed(9)

@@ -12,6 +12,9 @@ def rev(x,d,g):
 def band(x,a,b):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/sr); return np.fft.irfft(X/(1+(a/np.maximum(f,1))**6)**.5/(1+(f/b)**6)**.5,len(x))
 slow=lambda x,k:np.interp(np.arange(0,len(x)-1,k),np.arange(len(x)),x)
+def mic(y): # voce vicina al microfono: bassi, compressione, grinta
+    y=y+.55*band(y,70,230)+.35*band(y,2500,6000); y=y/abs(y).max(); n=int(sr*.012)
+    e=np.sqrt(np.convolve(y*y,np.ones(n)/n,'same'))+1e-4; y=y*np.minimum(6,(e/.12)**-.55); return rev(np.tanh(y/abs(y).max()*2.6),.22,.06)
 t=.12
 for i,l in enumerate(L):
     if l['x']:
@@ -32,7 +35,7 @@ for i,l in enumerate(L):
         if w=='X': y=slow(y,.87)
         if w=='Z': y=slow(y,.96)
         l['d']=round(len(y)/sr,3)
-        y={'X':lambda y:rev(y,.9,.45),'Z':lambda y:rev(y+.35*np.pad(slow(y,.9),(0,0))[:len(y)],.6,.25),'P':lambda y:rev(band(y,60,900),.8,.35),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:rev(np.tanh(band(slow(y,.88),220,3000)*2.5),.7,.4)}.get(w,lambda y:rev(y,.35,.16))(y)
+        y={'X':lambda y:rev(y,.9,.45),'Z':lambda y:rev(y+.35*np.pad(slow(y,.9),(0,0))[:len(y)],.6,.25),'P':lambda y:rev(band(y,60,900),.8,.35),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:rev(np.tanh(band(slow(y,.88),220,3000)*2.5),.7,.4)}.get(w,lambda y:mic(y) if w=='N' else rev(y,.35,.16))(y)
         a=abs(y)>.03; y=np.tanh(y/np.sqrt((y[a]**2).mean())*.17*1.3)/1.3
         q=wave.open(f'{O}/v{i:02d}.wav','wb'); q.setparams((1,2,sr,0,'NONE','')); q.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); q.close()
         print(i,w,f"t {t:.1f} d {l['d']:.2f} presa {best[1]}",l['x'],'=>',best[2])
