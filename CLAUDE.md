@@ -56,3 +56,5 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
   - Ne plus utiliser `coach.wav`. Essayer aussi d'autres moteurs de voix que Qwen3-TTS (licence commerciale à vérifier).
   - Whisper vérifie les mots, pas l'accent, et Claude n'entend pas : envoyer 3 extraits courts (10 s) et attendre le choix de l'utilisateur AVANT de fabriquer la vidéo.
   - Giulia et Luca (horreur) restent validés.
+  - **3 voix envoyées, choix de l'utilisateur en attente** : `video/prova-3-voci.mp4`, sons bruts dans `generatore/voce/candidati/`. Voix 1 (122 Hz, posée) et 3 (137 Hz, dure, graffiata) : Qwen3-TTS VoiceDesign, `crea_design.py` graine 13. Voix 2 (90 Hz) : voix prédéfinie italienne `im_nicola` de Kokoro (Apache-2.0, `crea_kokoro.py`), rendue plus vivante avec Qwen3-TTS Base (`crea_clone_kokoro.py`). Aucune n'est baissée artificiellement.
+  - **Réf. 3 (voix)** : créateur italien, face caméra, environ 119 Hz, calme, direct, comme un grand frère, environ 2,4 mots par seconde. Reprendre cet esprit, ne pas cloner sa voix.
