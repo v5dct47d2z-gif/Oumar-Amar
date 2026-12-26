@@ -1,0 +1,184 @@
+{
+"fine": 61.5,
+"L": [
+{
+"w": "G",
+"v": "ward",
+"x": "Nel mio armadio c'è una ragazza.",
+"gap": 0.42,
+"d": 1.738,
+"t": 0.12
+},
+{
+"w": "G",
+"v": "face",
+"x": "E ha la mia faccia.",
+"gap": 1.22,
+"d": 0.906,
+"t": 2.278
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Zitta... Ti sente.",
+"gap": 1.02,
+"d": 1.723,
+"t": 4.404
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "Chi... chi sei?",
+"gap": 0.92,
+"d": 1.266,
+"t": 7.147
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Sono te.",
+"gap": 1.22,
+"d": 0.569,
+"t": 9.333
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Io ho aperto la porta. Tu non farlo.",
+"gap": 0.92,
+"d": 2.893,
+"t": 11.122
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "Ma chi c'è là fuori?",
+"gap": 0.72,
+"d": 0.98,
+"t": 14.935
+},
+{
+"w": "K",
+"v": "door",
+"x": "",
+"d": 3.3,
+"gap": 0.2,
+"t": 16.635
+},
+{
+"w": "Z",
+"v": "face",
+"x": "Non rispondere.",
+"gap": 1.12,
+"d": 0.83,
+"t": 20.135
+},
+{
+"w": "Z",
+"v": "face",
+"x": "E non credere al numero.",
+"gap": 1.12,
+"k": 1,
+"d": 1.142,
+"t": 22.085
+},
+{
+"w": "X",
+"v": "chat",
+"x": "L'hai trovata?",
+"gap": 0.92,
+"d": 0.811,
+"t": 24.347
+},
+{
+"w": "G",
+"v": "chat",
+"x": "È identica a me.",
+"gap": 0.92,
+"d": 0.817,
+"t": 26.078
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Cosa ti ha detto?",
+"gap": 0.92,
+"d": 1.006,
+"t": 27.815
+},
+{
+"w": "G",
+"v": "chat",
+"x": "Di non crederti.",
+"gap": 2.12,
+"d": 0.799,
+"t": 29.741
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Certo che te l'ha detto.",
+"gap": 1.12,
+"d": 1.462,
+"t": 32.66
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Se è davvero te, ha il tuo telefono.",
+"gap": 0.92,
+"d": 2.384,
+"t": 35.242
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Chiedile dov'è.",
+"gap": 1.32,
+"k": 1,
+"d": 0.861,
+"t": 38.546
+},
+{
+"w": "G",
+"v": "giulia",
+"x": "Dov'è... il tuo telefono?",
+"gap": 2.82,
+"d": 1.441,
+"t": 40.727
+},
+{
+"w": "Z",
+"v": "face2",
+"x": "Quale telefono?",
+"gap": 1.72,
+"d": 0.854,
+"t": 44.988
+},
+{
+"w": "X",
+"v": "chat",
+"x": "Quella non sono io.",
+"gap": 1.42,
+"k": 1,
+"d": 1.142,
+"t": 47.562
+},
+{
+"w": "S",
+"v": "smile",
+"x": "",
+"d": 3.4,
+"gap": 0,
+"t": 50.124
+},
+{
+"w": "G",
+"v": "end",
+"x": "Il numero, o la ragazza? Tu di chi ti fidi?",
+"gap": 4.9,
+"d": 3.109,
+"t": 53.524
+}
+]
+}

@@ -1,0 +1,6 @@
+[{"id":"smile1","da":"face1","crop":[130,40,680,1003],"f":0.55,"n":14,"seed":21,"p":"close portrait of a pale 14 year old girl with long dark hair, grey pajama, eerie unnatural wide closed-mouth smile, empty staring eyes, inside a dark wardrobe"},
+{"id":"cold1","da":"face1","crop":[80,20,740,1175],"f":0.4,"n":15,"seed":22,"p":"close portrait of a pale 14 year old girl with long dark hair, grey pajama, blank emotionless face, cold empty stare, inside a dark wardrobe"},
+{"id":"giulia1","da":"face1","f":0.62,"n":13,"seed":23,"p":"terrified 14 year old girl with long dark hair, grey pajama shirt, crying, mouth slightly open, sitting on her bed in a dark bedroom, face lit from below by phone screen glow"},
+{"id":"shh1","da":"face1","f":0.7,"n":12,"seed":24,"p":"frightened 14 year old girl with long dark hair, grey pajama, index finger pressed on her lips, shushing gesture, hiding in a dark wardrobe"},
+{"id":"door2","seed":31,"p":"front view of a closed white bedroom door, dark room, bright orange light glowing through the gap under the door, two dark shadows of feet in the light on the floor, ominous"},
+{"id":"ward2","seed":33,"p":"front view of an old wooden wardrobe with both doors wide open, pitch black empty interior, dark bedroom at night, moonlight"}]
