@@ -80,3 +80,9 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
   - Ne pas afficher de lieu ni de preuve (« Nazaré » refusé). Idée du popcorn refusée.
   - Photo de profil : rien de dessiné (« gamin »), images réalistes.
 - Idées pour plus tard : la glace (« Tu t'es arrêté à -1 », mise de côté par l'utilisateur), la rouille, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
+
+## Applications (vidéos et applis : toujours attendre le « oui »)
+- **Ne rien fabriquer avant d'avoir expliqué l'idée et reçu un « oui » clair**, pour les vidéos comme pour les applis.
+- **Appli « Apprendre le e-commerce »** : page privée https://claude.ai/artifact/R4D7rRhWGGdUPHGJH8NYcd (slug `c2ce06f7-d98b-42b2-b7c6-cce4a794c9e6`). Source dans `app/ecommerce/` : `cours.js` (26 leçons), `guides.js` (étapes, arnaques, fournisseurs, messages, lexique, sources), `app.js`, `style.css`.
+  - Republier avec `publish_files` sur ce slug. Ne jamais changer les identifiants des leçons et des étapes (`d1`, `p1`...) : ils servent à la sauvegarde (collections `fait`, `ventes`, `idees`).
+  - Règles et prix vérifiés le 27/12/2026. À revérifier : loi de budget 2027 (forfettario), INPS 2027, taxes sur les colis hors UE, prix Shopify, commission TikTok Shop.
