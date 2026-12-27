@@ -66,7 +66,8 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - **VOIX OFFICIELLE DE LA MOTIVATION, choisie par l'utilisateur : `voce/mentore.wav`** (« voix 1 » : grave, environ 120 Hz, posée, directe, comme un grand frère). C'est la voix par défaut de `voce/narratore.py`. Ne plus en changer sans qu'il le demande.
   - `voce/scegli.py` choisit les prises proches de 122 Hz et met un effet micro léger. Ne pas baisser ni trop accélérer la voix (débit visé : environ 2,4 mots par seconde).
   - Testée sur 3 phrases nouvelles : elle reste grave (113 à 133 Hz) et les mots sont compris. Faire 4 prises par réplique.
-  - Historique : `coach.wav` (vidéo « L'asfalto ») refusée, car accent étranger et voix trop haute (240 Hz). Images, animations et sons de « L'asfalto » jugés parfaits : garder ce niveau. Ne pas refaire « L'asfalto ».
+  - Historique : `coach.wav` (vidéo « L'asfalto ») refusée, car accent étranger et voix trop haute (240 Hz). Images, animations et sons de « L'asfalto » jugés parfaits : garder ce niveau. Refaite à sa demande avec la voix 1 et un texte plus vrai (point faible, « col tempo ») : `video/motivazione-02-asfalto-v2.mp4`. Accent en attente de son avis.
+  - L'utilisateur vérifie si le phénomène est crédible : rester scientifiquement vrai.
   - Claude n'entend pas l'accent : pour toute nouvelle voix, envoyer 3 extraits courts et attendre le choix de l'utilisateur avant de fabriquer une vidéo.
   - Giulia et Luca (horreur) restent validés.
   - Essais dans `generatore/voce/candidati/` (voix 2 et 3 non retenues).

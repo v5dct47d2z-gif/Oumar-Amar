@@ -1,36 +1,52 @@
 {
-"fine": 60.8,
+"fine": 61.6,
 "L": [
 {
 "w": "N",
-"x": "Un seme è intrappolato sotto l'asfalto!",
+"x": "Un seme può spaccare l'asfalto. Sembra impossibile, ma succede davvero.",
 "gap": 0.3,
-"d": 2.281,
-"t": 0.1,
+"d": 4.859,
+"t": 0.12,
 "p": [
 [
 "Un",
-0.1
+0.12
 ],
 [
 "seme",
-0.24
+0.26
 ],
 [
-"è",
-0.58
+"può",
+0.6
 ],
 [
-"intrappolato",
-0.9
+"spaccare",
+0.78
 ],
 [
-"sotto",
-1.22
+"l'asfalto.",
+1.54
 ],
 [
-"l'asfalto!",
-1.786
+"Sembra",
+2.3
+],
+[
+"impossibile,",
+2.96
+],
+[
+"ma",
+3.9
+],
+[
+"succede",
+4.08
+],
+[
+"davvero.",
+4.46
 ]
 ]
 },
@@ -38,32 +54,32 @@
 "w": "N",
 "x": "Il primo giorno, non succede niente.",
 "gap": 0.3,
-"d": 2.197,
-"t": 2.681,
+"d": 2.02,
+"t": 5.279,
 "p": [
 [
 "Il",
-2.681
+5.279
 ],
 [
 "primo",
-2.821
+5.399
 ],
 [
 "giorno,",
-3.001
+5.619
 ],
 [
 "non",
-3.421
+5.979
 ],
 [
 "succede",
-3.761
+6.399
 ],
 [
 "niente.",
-4.221
+6.799
 ]
 ]
 },
@@ -71,28 +87,28 @@
 "w": "N",
 "x": "Dopo un mese, ancora niente.",
 "gap": 0.3,
-"d": 2.065,
-"t": 5.178,
+"d": 1.957,
+"t": 7.599,
 "p": [
 [
 "Dopo",
-5.178
+7.599
 ],
 [
 "un",
-5.438
+7.939
 ],
 [
 "mese,",
-5.618
+8.039
 ],
 [
 "ancora",
-6.198
+8.699
 ],
 [
 "niente.",
-6.498
+8.959
 ]
 ]
 },
@@ -100,361 +116,377 @@
 "w": "N",
 "x": "La gente ci cammina sopra. Nessuno lo vede.",
 "gap": 0.35,
-"d": 3.568,
-"t": 7.543,
+"d": 2.728,
+"t": 9.856,
 "p": [
 [
 "La",
-7.543
+9.856
 ],
 [
 "gente",
-7.703
+9.956
 ],
 [
 "ci",
-8.063
+10.176
 ],
 [
 "cammina",
-8.363
+10.356
 ],
 [
 "sopra.",
-8.843
+10.756
 ],
 [
 "Nessuno",
-9.803
+11.576
 ],
 [
 "lo",
-10.383
+12.036
 ],
 [
 "vede.",
-10.543
+12.176
 ]
 ]
 },
 {
 "w": "N",
-"x": "Ma lui, sotto, spinge. Ogni giorno!",
+"x": "Ma lui, sotto, spinge. Ogni giorno.",
 "gap": 0.4,
-"d": 3.149,
-"t": 11.461,
+"d": 3.415,
+"t": 12.934,
 "p": [
 [
 "Ma",
-11.461
+12.934
 ],
 [
 "lui,",
-11.621
+13.094
 ],
 [
 "sotto,",
-11.821
+13.274
 ],
 [
 "spinge.",
-12.461
+14.094
 ],
 [
 "Ogni",
-13.241
+15.034
 ],
 [
-"giorno!",
-13.861
+"giorno.",
+15.894
 ]
 ]
 },
 {
 "w": "N",
-"x": "Poi, una mattina, una crepa.",
+"x": "Poi trova un punto debole. Una crepa.",
 "gap": 0.4,
-"d": 1.64,
-"t": 15.01,
+"d": 2.132,
+"t": 16.749,
 "p": [
 [
-"Poi,",
-15.01
+"Poi",
+16.749
 ],
 [
-"una",
-15.19
+"trova",
+16.909
 ],
 [
-"mattina,",
-15.33
+"un",
+17.189
 ],
 [
-"una",
-15.83
+"punto",
+17.269
+],
+[
+"debole.",
+17.449
+],
+[
+"Una",
+18.249
 ],
 [
 "crepa.",
-15.97
+18.389
 ]
 ]
 },
 {
 "w": "N",
-"x": "E l'asfalto si spacca!",
+"x": "E col tempo, l'asfalto si spacca!",
 "gap": 0.7,
-"d": 1.672,
-"t": 17.05,
+"d": 2.098,
+"t": 19.281,
 "p": [
 [
 "E",
-17.05
+19.281
+],
+[
+"col",
+19.381
+],
+[
+"tempo,",
+19.501
 ],
 [
 "l'asfalto",
-17.38
+20.041
 ],
 [
 "si",
-17.71
+20.581
 ],
 [
 "spacca!",
-17.85
+20.741
 ]
 ]
 },
 {
 "w": "N",
-"x": "Una piantina non è più dura dell'asfalto!",
+"x": "Una piantina non è più dura dell'asfalto.",
 "gap": 0.25,
-"d": 2.291,
-"t": 19.422,
+"d": 2.077,
+"t": 22.079,
 "p": [
 [
 "Una",
-19.422
+22.079
 ],
 [
 "piantina",
-19.582
+22.239
 ],
 [
 "non",
-20.062
+22.699
 ],
 [
 "è",
-20.182
+22.839
 ],
 [
 "più",
-20.302
+22.959
 ],
 [
 "dura",
-20.422
+23.079
 ],
 [
-"dell'asfalto!",
-21.012
+"dell'asfalto.",
+23.52
 ]
 ]
 },
 {
 "w": "N",
-"x": "Ha solo spinto ogni giorno, nello stesso punto!",
+"x": "Ha solo spinto ogni giorno, nello stesso punto.",
 "gap": 0.5,
-"d": 3.042,
-"t": 21.963,
+"d": 2.526,
+"t": 24.406,
 "p": [
 [
 "Ha",
-21.963
+24.406
 ],
 [
 "solo",
-22.103
+24.526
 ],
 [
 "spinto",
-22.423
+24.726
 ],
 [
 "ogni",
-22.883
+25.126
 ],
 [
 "giorno,",
-23.123
+25.286
 ],
 [
 "nello",
-23.523
+25.966
 ],
 [
 "stesso",
-23.943
+26.166
 ],
 [
-"punto!",
-24.203
+"punto.",
+26.366
 ]
 ]
 },
 {
 "w": "N",
-"x": "E tu? Tu cosa fai?!",
+"x": "E tu? Tu cosa fai?",
 "gap": 0.3,
-"d": 1.582,
-"t": 25.505,
+"d": 1.384,
+"t": 27.432,
 "p": [
 [
 "E",
-25.505
+27.432
 ],
 [
 "tu?",
-25.625
+27.572
 ],
 [
 "Tu",
-26.065
+28.192
 ],
 [
 "cosa",
-26.285
+28.312
 ],
 [
-"fai?!",
-26.485
+"fai?",
+28.472
 ]
 ]
 },
 {
 "w": "N",
-"x": "Vai in palestra tre giorni, e ti guardi allo specchio!",
+"x": "Vai in palestra tre giorni, e ti guardi allo specchio.",
 "gap": 0.25,
-"d": 3.313,
-"t": 27.387,
+"d": 3.154,
+"t": 29.116,
 "p": [
 [
 "Vai",
-27.387
+29.116
 ],
 [
 "in",
-27.587
+29.316
 ],
 [
 "palestra",
-27.727
+29.436
 ],
 [
 "tre",
-28.147
+29.816
 ],
 [
 "giorni,",
-28.347
+30.036
 ],
 [
 "e",
-29.047
+30.976
 ],
 [
 "ti",
-29.147
+31.056
 ],
 [
 "guardi",
-29.267
+31.176
 ],
 [
 "allo",
-29.707
+31.556
 ],
 [
-"specchio!",
-29.867
+"specchio.",
+31.716
 ]
 ]
 },
 {
 "w": "N",
-"x": "Pubblichi due video, e controlli i numeri!",
+"x": "Pubblichi due video, e controlli i numeri.",
 "gap": 0.25,
-"d": 2.415,
-"t": 30.95,
+"d": 2.429,
+"t": 32.52,
 "p": [
 [
 "Pubblichi",
-30.95
+32.52
 ],
 [
 "due",
-31.43
+32.98
 ],
 [
 "video,",
-31.53
+33.08
 ],
 [
 "e",
-31.87
+33.4
 ],
 [
 "controlli",
-32.19
+33.96
 ],
 [
 "i",
-32.73
+34.48
 ],
 [
-"numeri!",
-32.83
+"numeri.",
+34.58
 ]
 ]
 },
 {
 "w": "N",
-"x": "Studi una settimana, e dici: non sono portato!",
+"x": "Studi una settimana, e dici: non sono portato.",
 "gap": 0.4,
-"d": 3.14,
-"t": 33.615,
+"d": 3.474,
+"t": 35.199,
 "p": [
 [
 "Studi",
-33.615
+35.199
 ],
 [
 "una",
-33.995
+35.539
 ],
 [
 "settimana,",
-34.095
+35.639
 ],
 [
 "e",
-34.615
+36.179
 ],
 [
 "dici:",
-34.775
+36.759
 ],
 [
 "non",
-35.035
+37.139
 ],
 [
 "sono",
-35.455
+37.779
 ],
 [
-"portato!",
-35.835
+"portato.",
+38.059
 ]
 ]
 },
@@ -462,122 +494,122 @@
 "w": "N",
 "x": "Ma svegliati!",
 "gap": 0.6,
-"d": 1.188,
-"t": 37.155,
+"d": 0.904,
+"t": 39.073,
 "p": [
 [
 "Ma",
-37.155
+39.073
 ],
 [
 "svegliati!",
-37.415
+39.193
 ]
 ]
 },
 {
 "w": "N",
-"x": "Non è che non funziona. È che non si vede ancora!",
+"x": "Non è che non funziona. È che non si vede ancora.",
 "gap": 0.45,
-"d": 3.29,
-"t": 38.943,
+"d": 2.789,
+"t": 40.577,
 "p": [
 [
 "Non",
-38.943
+40.577
 ],
 [
 "è",
-39.163
+40.717
 ],
 [
 "che",
-39.343
+40.877
 ],
 [
 "non",
-39.483
+40.977
 ],
 [
 "funziona.",
-39.603
+41.097
 ],
 [
 "È",
-40.463
+42.057
 ],
 [
 "che",
-40.863
+42.277
 ],
 [
 "non",
-40.963
+42.377
 ],
 [
 "si",
-41.103
+42.517
 ],
 [
 "vede",
-41.283
+42.677
 ],
 [
-"ancora!",
-41.503
+"ancora.",
+42.877
 ]
 ]
 },
 {
 "w": "N",
-"x": "Un'ora al giorno sembra niente. In un anno sono trecentosessantacinque ore!",
+"x": "Un'ora al giorno sembra niente. In un anno sono trecentosessantacinque ore.",
 "gap": 0.45,
-"d": 4.648,
-"t": 42.683,
+"d": 4.876,
+"t": 43.816,
 "p": [
 [
 "Un'ora",
-42.683
+43.816
 ],
 [
 "al",
-43.003
+44.136
 ],
 [
 "giorno",
-43.123
+44.276
 ],
 [
 "sembra",
-43.383
+44.556
 ],
 [
 "niente.",
-43.803
+45.016
 ],
 [
 "In",
-44.503
+46.236
 ],
 [
 "un",
-44.683
+46.396
 ],
 [
 "anno",
-44.823
+46.556
 ],
 [
 "sono",
-45.063
+46.776
 ],
 [
 "trecentosessantacinque",
-45.633
+47.286
 ],
 [
-"ore!",
-46.203
+"ore.",
+47.796
 ]
 ]
 },
@@ -585,40 +617,40 @@
 "w": "N",
 "x": "E quando uscirai, diranno che hai avuto fortuna.",
 "gap": 0.4,
-"d": 2.782,
-"t": 47.781,
+"d": 2.524,
+"t": 49.142,
 "p": [
 [
 "E",
-47.781
+49.142
 ],
 [
 "quando",
-47.981
+49.242
 ],
 [
 "uscirai,",
-48.221
+49.442
 ],
 [
 "diranno",
-48.781
+49.982
 ],
 [
 "che",
-49.301
+50.502
 ],
 [
 "hai",
-49.441
+50.662
 ],
 [
 "avuto",
-49.581
+50.802
 ],
 [
 "fortuna.",
-49.821
+51.042
 ]
 ]
 },
@@ -626,61 +658,61 @@
 "w": "N",
 "x": "Lasciali parlare. E tu, spingi!",
 "gap": 1.3,
-"d": 2.697,
-"t": 50.963,
+"d": 2.836,
+"t": 52.066,
 "p": [
 [
 "Lasciali",
-50.963
+52.066
 ],
 [
 "parlare.",
-51.583
+52.566
 ],
 [
 "E",
-52.203
+53.206
 ],
 [
 "tu,",
-52.583
+53.726
 ],
 [
 "spingi!",
-52.783
+53.966
 ]
 ]
 },
 {
 "w": "N",
-"x": "Da quanti giorni stai spingendo? Scrivilo!",
+"x": "Da quanti giorni stai spingendo? Scrivilo.",
 "gap": 3.0,
-"d": 2.835,
-"t": 54.96,
+"d": 2.448,
+"t": 56.202,
 "p": [
 [
 "Da",
-54.96
+56.202
 ],
 [
 "quanti",
-55.1
+56.302
 ],
 [
 "giorni",
-55.54
+56.622
 ],
 [
 "stai",
-55.94
+56.902
 ],
 [
 "spingendo?",
-56.1
+57.082
 ],
 [
-"Scrivilo!",
-56.9
+"Scrivilo.",
+57.962
 ]
 ]
 }
