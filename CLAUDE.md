@@ -40,6 +40,13 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - L'utilisateur va envoyer une voix en exemple : en reprendre le jeu et l'intonation, sans cloner la personne. Faire écouter un extrait court de Giulia terrifiée avant l'épisode.
 - Épisodes 1 à 3 : déjà faits, l'utilisateur a déjà publié. Ne pas refaire l'épisode 1.
 
+### Épisode 4 : fait (modèle à suivre : `generatore/ep4/`)
+- Giulia refaite avec un accent plus italien : `voce/giulia2/` (calma, sussurro, terrore, pianto, mamma). Prises : `voce/clone_emo.py` (émotion `e` par réplique), score d'accent : `voce/pronuncia.py`, choix : `PRON=pron.json voce/scegli.py`. **Accent en attente de l'avis de l'utilisateur.**
+- Les phrases courtes ont un score bas même avec une voix de référence : comparer sur la même phrase. Éviter « apro » (souvent mal articulé).
+- Fille de l'armoire : vrai chuchotement, sans écho.
+- **Vitesse** : l'utilisateur trouve 3 h beaucoup trop long. Sur ce processeur (sans bf16), les scripts passent seuls en float32, 4 fois plus rapide. Un seul gros modèle à la fois (15 Go de mémoire). Réutiliser les images existantes et recadrer. Les plans nouveaux de l'épisode 4 sont des images fixes avec mouvement de caméra, pas animées.
+- Donner une estimation de temps avant de commencer.
+
 ## Goûts de l'utilisateur (vidéos de référence qu'il a envoyées ; s'inspirer, ne pas copier)
 - **Réf. 1, tuto « monter ses vidéos avec Claude »** : mot en cours surligné, calé sur la voix.
 - **Réf. 2, « Sans Limites », motivation en français (292 000 likes en 2 jours)** : une métaphore simple dès la première seconde (goutte d'eau et pierre), images réalistes puis silhouettes orange lumineuses sur fond noir, une image nouvelle à chaque phrase, transitions fluides plutôt que coupes, phrases très courtes, une seule couleur d'accent, mot clé en italique coloré, texte en haut de l'écran.

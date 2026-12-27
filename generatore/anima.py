@@ -19,8 +19,9 @@ from diffusers.utils import export_to_video
 class Sch(FlowMatchEulerDiscreteScheduler): # passi del modello distillato
     def set_timesteps(self,num_inference_steps=None,device=None,sigmas=None,mu=None,timesteps=None):
         super().set_timesteps(sigmas=[1,.99375,.9875,.98125,.975,.909375,.725,.421875],device=device)
-tr=LTXVideoTransformer3DModel.from_single_file(M+'/ltx.safetensors',torch_dtype=torch.bfloat16)
-va=AutoencoderKLLTXVideo.from_single_file(M+'/ltx.safetensors',torch_dtype=torch.bfloat16)
+DT=torch.bfloat16 if any(k in open('/proc/cpuinfo').read() for k in ('avx512_bf16','amx_bf16')) else torch.float32 # senza bf16 nel processore, float32 e' 4 volte piu' veloce
+tr=LTXVideoTransformer3DModel.from_single_file(M+'/ltx.safetensors',torch_dtype=DT)
+va=AutoencoderKLLTXVideo.from_single_file(M+'/ltx.safetensors',torch_dtype=DT)
 p=LTXImageToVideoPipeline(scheduler=Sch(),vae=va,text_encoder=None,tokenizer=None,transformer=tr); va.enable_tiling()
 for j in J:
     t=time.time(); a,b=emb[j['p']]

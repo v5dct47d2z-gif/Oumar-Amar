@@ -13,7 +13,7 @@ function pic(n,z,cx=384,cy=600,flip){const s=H/1344*z;g.save();if(flip){g.transl
 
 const COL={G:'#FFFFFF',Z:'#FFB3B3',M:'#FFD27A'};
 // parole chiave in rosso
-const KEY=new Set('mamma voce aprire nessuno spioncino capelli spalle giri giro mano messaggio autostrada vera scritto sei apri aprirai aperto apro'.split(' '));
+const KEY=new Set('mamma voce aprire nessuno spioncino capelli spalle giri giro mano messaggio autostrada vera scritto apri aprirai aperto apro vattene'.split(' '));
 const nz=w=>w.toLowerCase().replace(/[^a-zàèéìòù]/g,'');
 // sottotitoli: gruppi corti, ogni parola si accende quando la voce la dice
 const CH=L.map(l=>{const R=[];if(!l.x||!l.p)return R;let c=[];const len=a=>a.reduce((n,w)=>n+w[0].length+1,0);for(const w of l.p){if(c.length&&len(c)+w[0].length>17){R.push(c);c=[]}c.push(w);if(/[.!?]$/.test(w[0])){R.push(c);c=[]}}if(c.length)R.push(c);return R});
@@ -37,13 +37,13 @@ const pp=(x,m)=>{x=x%(2*m);return x>m?2*m-x:x};
 function idx(t){let i=0;for(let k=0;k<L.length;k++)if(t>=L[k].t-.06)i=k;return i}
 function what(t){const i=idx(t),l=L[i],u=t-l.t+.06;
  if(l.v=='shock'){const f=FL[Math.min(3,Math.floor(u/l.d*4))];return{i,u,c:f[0],n:Math.floor(pp(f[1]+u%.33,CL[f[0]]/30-.05)*30),z:f[2],cx:540,cy:760,mx:0,my:0}}
- const q=USE[i];return q?{i,u,c:q[0],n:Math.floor(pp(q[1]+u,CL[q[0]]/30-.05)*30),z:q[2]+.045*u,cx:q[3],cy:q[4],mx:q[5],my:q[6]}:{i,u}}
+ const q=USE[i];return q?{i,u,c:q[0],n:Math.floor(pp(q[1]+u,CL[q[0]]/30-.05)*30),z:q[2]+(CL[q[0]]>=200?.075:.045)*u,cx:q[3],cy:q[4],mx:q[5],my:q[6]}:{i,u}}
 window.need=t=>{const w=what(t);return w.c?[w.c,w.n]:null};
 function bubble(s,y,a,name='Mamma'){g.save();g.globalAlpha=cl(a);const k=.8+.2*out(a);g.translate(540,y);g.scale(k,k);g.translate(-540,-y);rr(80,y-105,860,210,54,'rgba(38,44,61,.96)');rr(116,y-62,124,124,62,'#E8A23A');T('M',178,y+3,800,70,'#fff','center');T(name,272,y-36,800,50,'#fff');T('ora',890,y-36,500,36,'#98A0B5','right');F(500,46);T(s,272,y+34,500,46,'#E6E9F2');g.restore()}
 // telefono: schermata di blocco con la notifica di mamma
 function lock(t,u){g.fillStyle='#070A12';g.fillRect(-90,-90,W+180,H+180);const G=g.createRadialGradient(540,700,50,540,800,1000);G.addColorStop(0,'rgba(70,100,170,.55)');G.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=G;g.fillRect(-90,-90,W+180,H+180);T('02:58',540,520,300,230,'#fff','center');T('domenica',540,680,500,52,'#C9CEDB','center');const m=L[13].p[4]?L[13].p[4][1]:L[13].t+1;bubble('Nuovo messaggio',900,(t-m)/.22);const b=t>m?Math.exp(-(t-m)*5):0;g.fillStyle=`rgba(180,205,255,${.25*b})`;g.fillRect(-90,-90,W+180,H+180);vig(.75)}
 // vista dallo spioncino
-function peep(r,t){const R=430*r;g.save();g.fillStyle='#000';g.beginPath();g.rect(-90,-90,W+180,H+180);g.arc(540,800,R,0,7,true);g.fill();const G=g.createRadialGradient(540,800,R*.55,540,800,R);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(.8,'rgba(0,0,0,.45)');G.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=G;g.beginPath();g.arc(540,800,R+2,0,7);g.fill();g.strokeStyle='rgba(150,120,70,.55)';g.lineWidth=10;g.beginPath();g.arc(540,800,R+6,0,7);g.stroke();g.restore()}
+function peep(r,t){const R=430*r;g.save();g.fillStyle='#000';g.beginPath();g.rect(-90,-90,W+180,H+180);g.moveTo(540+R,800);g.arc(540,800,R,0,Math.PI*2,true);g.fill();const G=g.createRadialGradient(540,800,R*.55,540,800,R);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(.8,'rgba(0,0,0,.45)');G.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=G;g.beginPath();g.arc(540,800,R+2,0,7);g.fill();g.strokeStyle='rgba(150,120,70,.55)';g.lineWidth=10;g.beginPath();g.arc(540,800,R+6,0,7);g.stroke();g.restore()}
 window.draw=(t,img)=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const w=what(t),{i,u}=w,l=L[i];let a=0;
  if(i==0)for(const k of[.06,.36,.66])if(u>=k)a=Math.max(a,30*Math.exp(-(u-k)*11));
  if(l.w=='K')for(const k of[.4,1.1,1.8])if(u>=k)a=Math.max(a,(26+(k>1.5?16:0))*Math.exp(-(u-k)*11));if(l.k&&i)a=Math.max(a,18*Math.exp(-u*7));if(l.v=='shock')a=16;
