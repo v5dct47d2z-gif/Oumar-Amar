@@ -58,9 +58,8 @@ async function connecter() {
     rinfresca();
   }, () => { clearTimeout(alarme); pret[c] = false; etat('Hors ligne : gardé sur ce téléphone'); });
 }
-let sample = null, tts = null;
+let sample = null;
 window.claude?.use?.('sample').then(x => { sample = x; if (x) rinfresca(true); }).catch(() => {});
-window.claude?.use?.('tts').then(x => { tts = x; if (x && route === 'progressi') rinfresca(); }).catch(() => {});
 
 // ---------- Cartes et révisions ----------
 const FISSE = PERCORSI.flatMap(p => p.c.map((c, i) => ({ id: p.id + (i + 1), p, it: c[0], pr: c[1], fr: c[2], es: c[3], ef: c[4], no: c[5], tg: c[6] })));
@@ -93,26 +92,25 @@ const prossima = (a, k) => a.find(x => !D('fatti')[k + x[0]]) || delGiorno(a);
 const n1 = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 
 // ---------- Voix ----------
-let voci = [];
-const carica = () => { voci = (window.speechSynthesis?.getVoices() || []).filter(v => /^it/i.test(v.lang)); if (route === 'progressi') rinfresca(); };
-const vota = v => (/premium|enhanced|migliorat|ottimizzat|natural|google/i.test(v.name + v.voiceURI) ? 5 : 0) + (/luca|diego|cosimo/i.test(v.name) ? 9 : /alice|federica|emma|paola/i.test(v.name) ? 2 : 0) - (/eddy|flo\b|grand|reed|rocko|sandy|shelley/i.test(v.name) ? 9 : 0);
-const voceScelta = () => { const u = lire('it-voce', ''); return u === 'claude' && tts ? 'claude' : voci.find(v => v.voiceURI === u) || [...voci].sort((a, b) => vota(b) - vota(a))[0] || (tts ? 'claude' : null); };
-let parlando = null;
-async function ascolta(t, lento) {
-  const v = voceScelta(), r = lento ? .6 : .95;
-  zitto();
-  if (v === 'claude') { try { await tts.speak(t, { language: 'it', rate: lento ? .7 : 1 }); } catch (e) { if (!['replaced', 'cancelled', 'viewer_stopped', 'superseded'].includes(e?.code)) dire('La voix n’a pas démarré. Réessaie.'); } return; }
-  if (!window.speechSynthesis) return dire('Pas de voix italienne sur cet appareil.');
-  const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; if (v) u.voice = v; u.rate = r;
-  return new Promise(ok => {
-    let parti = false; const m = setTimeout(() => { if (!parti && parlando === u) dire('Pas de son ? Monte le volume et enlève le mode silencieux.'); }, 3500);
-    u.onstart = () => { parti = true; }; u.onend = () => { clearTimeout(m); ok(); };
-    u.onerror = e => { clearTimeout(m); if (!/interrupted|canceled/.test(e.error)) dire('La voix n’a pas démarré. Réessaie.'); ok(); };
-    parlando = u; speechSynthesis.speak(u);
+// Enregistrements de l'appli (voce.js : VOCE = texte -> fichier). Secours : seulement une voix italienne d'homme de l'appareil.
+const REG = typeof VOCE === 'object' ? VOCE : {};
+const pulito = t => String(t).replace(/[«»]/g, '').replace(/…/g, '...').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+let uomo = null;
+const carica = () => { uomo = (window.speechSynthesis?.getVoices() || []).find(v => /^it/i.test(v.lang) && /\b(luca|diego|cosimo)\b/i.test(v.name)) || null; };
+const siSente = t => !!(REG[pulito(t)] || uomo);
+let suono = null, fineSuono = null, parlando = null;
+function ascolta(t, lento) {
+  zitto(); const f = REG[pulito(t)];
+  if (f) return new Promise(ok => {
+    suono ??= new Audio(); fineSuono = ok; suono.src = 'voce/' + f + '.mp3'; suono.playbackRate = suono.defaultPlaybackRate = lento ? .7 : 1; suono.preservesPitch = suono.webkitPreservesPitch = true;
+    suono.onended = ok; suono.onerror = () => { if (fineSuono === ok) dire('Le son ne se charge pas. Vérifie ta connexion.'); ok(); };
+    suono.play().catch(e => { if (e?.name !== 'AbortError') dire('Le son n’a pas démarré. Réessaie.'); ok(); });
   });
+  if (!uomo) { dire('Pas encore d’enregistrement pour cette phrase.'); return Promise.resolve(); }
+  return new Promise(ok => { const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.voice = uomo; u.rate = lento ? .6 : .95; u.onend = u.onerror = ok; parlando = u; speechSynthesis.speak(u); });
 }
-const zitto = () => { parlando = null; window.speechSynthesis?.cancel(); try { tts?.stop?.(); } catch {} };
-const bs = (t, l) => `<button class="tondo v" data-a="di" data-t="${esc(t)}" aria-label="${l || 'Ascolta'}">${I.suono}</button>`;
+const zitto = () => { if (parlando) { parlando = null; window.speechSynthesis?.cancel(); } if (suono) { suono.pause(); fineSuono?.(); fineSuono = null; } };
+const bs = (t, l) => !siSente(t) ? '' : `<button class="tondo v" data-a="di" data-t="${esc(t)}" aria-label="${l || 'Ascolta'}">${I.suono}</button>`;
 
 // ---------- Enregistrement (reste sur le téléphone, jamais envoyé) ----------
 let ctx = null, reg = null, mia = null, fonte = null, micNo = !(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
@@ -147,7 +145,7 @@ function retro(c) {
 ${c.es ? `<div class="riga no"><div class="sez f1"><h3>Esempio</h3><p>${esc(c.es)}</p>${c.ef ? `<em lang="fr">${esc(c.ef)}</em>` : ''}</div>${bs(c.es.replace(/[«»]/g, ''), 'Ascolta l’esempio')}</div>` : ''}
 ${c.no ? `<div class="sugg" lang="fr"><h3 lang="it">Suggerimento</h3><p>${esc(c.no)}</p></div>` : ''}`;
 }
-const testa = c => `<div class="riga tra">${etichetta(c)}${cuore(c.id)}</div><div class="parola"><h2 class="${c.it.length > 16 ? 'lungo' : ''}">${esc(c.it)}</h2>${c.pr ? `<p class="pron mou">${pron(c.pr)}</p>` : ''}<div class="riga">${bs(c.it.replace('…', ''))}<button data-a="di" data-t="${esc(c.it)}" data-l="1">Lento</button></div></div>`;
+const testa = c => `<div class="riga tra">${etichetta(c)}${cuore(c.id)}</div><div class="parola"><h2 class="${c.it.length > 16 ? 'lungo' : ''}">${esc(c.it)}</h2>${c.pr ? `<p class="pron mou">${pron(c.pr)}</p>` : ''}<div class="riga">${bs(c.it.replace('…', ''))}${siSente(c.it) ? `<button data-a="di" data-t="${esc(c.it)}" data-l="1">Lento</button>` : ''}</div></div>`;
 const rigaC = c => `<div class="voce"><span class="punto ${sa(c.id) ? 'b' : vista(c.id) ? 'a' : ''}"></span><a href="#c-${c.id}"><b>${esc(c.it)}</b><small lang="fr">${esc(c.fr)}</small></a>${bs(c.it, 'Ascolta ' + esc(c.it))}</div>`;
 const rigaP = p => { const l = del(p.id), n = l.filter(c => sa(c.id)).length; return `<a class="foto" href="#p-${p.id}"><img src="img/${p.img}.jpg" alt=""><span><b>${p.t}</b><small lang="fr">${p.d}</small><span class="riga no"><span class="f1">${barra(pct(n, l.length))}</span><small style="margin:0">${n}/${l.length}</small></span></span>${I.giu}</a>`; };
 
@@ -238,7 +236,7 @@ ${x.fase === 2 && n ? `<a class="btn verde" href="#s-${n[0]}">Prossima: ${n[1]}<
   k(id) {
     const k = CHIACCHIERE.find(x => x[0] === id); if (!k || !sample) return PAGES.parla();
     const t = S.chat[id] ??= [{ r: 'a', t: k[4] }];
-    return cima(k[1], 'parla', t.length > 1 ? `<button class="tondo" data-a="chatZero" data-id="${id}" aria-label="Ricomincia">${I.gira}</button>` : '') + `<div class="chat" id="chat">${t.map(m => `<div class="m ${m.r === 'u' ? 'io' : ''}">${esc(m.t)}</div>${m.c ? `<div class="c"><b>${esc(m.c)}</b>${m.p ? `<br><span lang="fr">${esc(m.p)}</span>` : ''}</div>` : ''}`).join('')}${S.occ ? '<div class="m mou" role="status">Sta scrivendo…</div>' : `<button data-a="di" data-t="${esc(t.filter(m => m.r === 'a').at(-1).t)}" style="justify-self:start">${I.suono}Ascolta</button>`}</div>
+    return cima(k[1], 'parla', t.length > 1 ? `<button class="tondo" data-a="chatZero" data-id="${id}" aria-label="Ricomincia">${I.gira}</button>` : '') + `<div class="chat" id="chat">${t.map(m => `<div class="m ${m.r === 'u' ? 'io' : ''}">${esc(m.t)}</div>${m.c ? `<div class="c"><b>${esc(m.c)}</b>${m.p ? `<br><span lang="fr">${esc(m.p)}</span>` : ''}</div>` : ''}`).join('')}${S.occ ? '<div class="m mou" role="status">Sta scrivendo…</div>' : siSente(t.filter(m => m.r === 'a').at(-1).t) ? `<button data-a="di" data-t="${esc(t.filter(m => m.r === 'a').at(-1).t)}" style="justify-self:start">${I.suono}Ascolta</button>` : ''}</div>
 <section class="carta"><textarea id="msg" lang="it" aria-label="La tua risposta" placeholder="Rispondi in italiano" maxlength="1000">${fr('msg')}</textarea><div class="${Ric ? 'duo' : ''}" style="${Ric ? '' : 'display:grid'}">${Ric ? `<button data-a="detta">${ric ? I.stop + 'Ferma' : I.mic + 'Parla'}</button>` : ''}<button class="verde" data-a="invia" data-id="${id}" ${S.occ ? 'disabled' : ''}>Invia</button></div>${Ric ? '' : '<small lang="fr">Pour répondre à l’oral, touche le micro de ton clavier italien.</small>'}</section>`;
   },
   accento() {
@@ -263,15 +261,13 @@ ${a[4].length ? `<section class="carta"><div><h2>Senti la differenza</h2><small 
     return cima('Orecchio fino', 'accento', `<small>${g.i + 1} / 10</small>`) + barra(g.i * 10) + `<section class="carta"><div class="duo"><button class="verde" data-a="di" data-t="${x.g}">${I.suono}Ascolta</button><button data-a="di" data-l="1" data-t="${x.g}">${I.suono}Lento</button></div><div class="coppia">${x.o.map(o => `<button data-a="giocoR" data-o="${o}" ${x.r ? 'disabled' : ''} class="${x.r ? o === x.g ? 'giusto' : o === x.r ? 'sbagliato' : '' : ''}">${o}<small lang="fr">${SENSI[o]}</small></button>`).join('')}</div>${x.r ? '<button class="verde" data-a="giocoA">Avanti</button>' : ''}</section>`;
   },
   progressi() {
-    const g = D('giorni'), t = tutte(), im = t.filter(c => sa(c.id)).length, vi = t.filter(c => vista(c.id)).length, N = S.per, v = voceScelta();
+    const g = D('giorni'), t = tutte(), im = t.filter(c => sa(c.id)).length, vi = t.filter(c => vista(c.id)).length, N = S.per;
     const gg = [...Array(N)].map((_, i) => { const k = dans(i - N + 1); return [k, tot(g[k])]; }), mx = Math.max(8, ...gg.map(x => x[1]));
     const somma = k => Object.values(g).reduce((a, x) => a + (x[k] || 0), 0);
     return cima('Progressi') + `<section class="carta serie" style="margin:0">${cerchio(pct(im, t.length), pct(im, t.length) + '%', 'pic')}<dl class="dati"><div><dt>Imparate</dt><dd>${im}</dd></div><div><dt>In corso</dt><dd>${vi - im}</dd></div><div><dt>Totale</dt><dd>${t.length}</dd></div></dl></section>
 <section class="carta"><div class="riga tra"><h2>Il tuo andamento</h2><div class="filtri">${[7, 30].map(n => `<button data-a="per" data-n="${n}" aria-pressed="${N === n}">${n} giorni</button>`).join('')}</div></div><small lang="fr">Exercices faits par jour</small>
 <div class="graf ${N > 7 ? 'mese' : ''}" role="img" aria-label="${gg.filter(x => x[1]).map(x => x[0] + ' : ' + x[1]).join(', ') || 'Aucun exercice pour l’instant'}">${gg.map(([k, n], i) => { const d = new Date(k + 'T12:00'); return `<div><span>${N === 7 && n ? n : ''}</span><i style="height:${n / mx * 100}%"></i><span>${N === 7 ? d.toLocaleDateString('it-IT', { weekday: 'short' }) : i % 7 === 1 ? d.getDate() : ''}</span></div>`; }).join('')}</div>
 <dl class="dati"><div><dt>Giorni di fila</dt><dd>${serie()}</dd></div><div><dt>Risposte nel ripasso</dt><dd>${somma('r')}</dd></div><div><dt>Volte che hai parlato</dt><dd>${somma('o')}</dd></div><div><dt>Esercizi di accento</dt><dd>${somma('a')}</dd></div></dl></section>
-<section class="carta" lang="fr"><h2>La voix que tu écoutes</h2>${voci.length || tts ? `<select id="voce" aria-label="Voix">${voci.map(x => `<option value="${esc(x.voiceURI)}" ${v === x ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}${tts ? `<option value="claude" ${v === 'claude' ? 'selected' : ''}>Voix de Claude</option>` : ''}</select><button data-a="di" data-t="Allora, com’è andata ieri sera? Dai, racconta!">${I.suono}Essayer</button>` : '<p>Aucune voix italienne trouvée sur cet appareil.</p>'}
-<details><summary>Avoir une voix plus naturelle sur iPhone</summary><p>Ouvre Impostazioni, puis Accessibilità, et cherche la partie qui lit le texte à voix haute. Dans Voci, choisis Italiano et télécharge une voix marquée « migliorata » ou « premium ». Rouvre l’appli : si la voix apparaît dans la liste ici, choisis-la. Safari ne les montre pas toujours toutes.</p></details></section>
 <section class="carta" lang="fr"><h2>Bon à savoir</h2><p>Un mot est « imparato » quand tu l’as su deux fois de suite, à plusieurs jours d’écart. L’argot change vite et dépend des villes : écoute tes amis avant d’utiliser un mot nouveau.</p><p class="mou" id="etat">${esc(txtEtat)}</p><details><summary>Sources</summary><ul class="piano">${FONTI.map(f => `<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul></details><a href="#consigli">Conseils pour progresser</a></section>`;
   },
   consigli() {
@@ -428,7 +424,7 @@ Rispondi SOLO con JSON: {"meglio":"la sua risposta riscritta come la direbbe un 
   }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a]?.(b.dataset, b); });
-vue.addEventListener('input', e => { const i = e.target.id; if (!i) return; if (i === 'voce') { garder('it-voce', e.target.value); return; } S.f[i] = e.target.value; if (i === 'cerca') lista(); });
+vue.addEventListener('input', e => { const i = e.target.id; if (!i) return; S.f[i] = e.target.value; if (i === 'cerca') lista(); });
 vue.addEventListener('submit', e => {
   e.preventDefault(); const v = k => (S.f[k] || '').trim(), it = v('mit'), f = v('mfr');
   if (!it || !f) { $('merr').textContent = !f ? 'Écris le sens en français.' : 'Écris le mot en italien.'; return; }
