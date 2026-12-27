@@ -17,6 +17,7 @@ def mic(y): # voce vicina al microfono; leggera, per lasciare il timbro scelto d
         y=y+.25*band(y,70,180); y=y/abs(y).max(); n=int(sr*.02); e=np.sqrt(np.convolve(y*y,np.ones(n)/n,'same'))+1e-4; y=y*np.minimum(2.5,(e/.12)**-.35); return np.tanh(y/abs(y).max()*1.2)
     y=y+.55*band(y,70,230)+.35*band(y,2500,6000); y=y/abs(y).max(); n=int(sr*.012)
     e=np.sqrt(np.convolve(y*y,np.ones(n)/n,'same'))+1e-4; y=y*np.minimum(6,(e/.12)**-.55); return rev(np.tanh(y/abs(y).max()*2.6),.22,.06)
+PR=json.load(open(os.environ['PRON'])) if os.environ.get('PRON') else {} # punteggi di pronuncia.py
 t=.12
 for i,l in enumerate(L):
     if l['x']:
@@ -30,7 +31,8 @@ for i,l in enumerate(L):
                 c=np.correlate(w,w,'full')[1023:]; j=32+c[32:260].argmax()
                 if c[j]>.5*c[0]: f.append(16000/j)
             e=np.where(abs(x)>.03)[0]; d=(e[-1]-e[0])/16000; exp=len(l['x'])*.075+.35
-            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else float(os.environ.get('F0N',122)) if l['w']=='N' else 262)))*.8-max(0,d/exp-1.6)*2
+            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else float(os.environ.get('F0N',122)) if l['w']=='N' else 190 if l['w']=='M' else 262)))*.8-max(0,d/exp-1.6)*2
+            sc+=4*PR.get(p.split('/')[-1],0)
             if not best or sc>best[0]: best=(sc,k,tx,p)
         y=ld(best[3],sr); e=np.where(abs(y)>.02)[0]; y=y[max(0,e[0]-900):e[-1]+3000].copy(); y[-1500:]*=np.linspace(1,0,1500)
         w=l['w']
@@ -38,7 +40,7 @@ for i,l in enumerate(L):
         if w=='Z': y=slow(y,.96)
         l['d']=round(len(y)/sr,3)
         # NESSUNA ECO sulle voci (richiesta dell'utente): X lenta, Z rallentata, P ovattata dietro la porta, L al telefono, D distorta
-        y={'X':lambda y:y,'Z':lambda y:y,'P':lambda y:band(y,60,900),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:np.tanh(band(slow(y,.88),220,3000)*2.5)}.get(w,lambda y:mic(y) if w=='N' else y)(y)
+        y={'X':lambda y:y,'M':lambda y:.45*y+band(y,60,1300),'Z':lambda y:y,'P':lambda y:band(y,60,900),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:np.tanh(band(slow(y,.88),220,3000)*2.5)}.get(w,lambda y:mic(y) if w=='N' else y)(y)
         a=abs(y)>.03; y=np.tanh(y/np.sqrt((y[a]**2).mean())*.17*1.3)/1.3
         q=wave.open(f'{O}/v{i:02d}.wav','wb'); q.setparams((1,2,sr,0,'NONE','')); q.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); q.close()
         print(i,w,f"t {t:.1f} d {l['d']:.2f} presa {best[1]}",l['x'],'=>',best[2])

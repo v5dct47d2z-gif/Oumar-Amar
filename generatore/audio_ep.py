@@ -21,7 +21,13 @@ for i,l in enumerate(L):
     elif i and L[i-1]['v']!=l['v'] and l['v']!='end': add(l['t']-.05,boom(),.16)
     if l.get('k'): add(l['t'],boom(),.4)
     if l['w']=='K':
-        for q in (.4,.85,1.3,2.5): add(l['t']+q,knock(),1.0 if q<2 else 1.4)
+        for q in l.get('q',(.4,.85,1.3,2.5)): add(l['t']+q,knock(),1.0 if q<2 else 1.4)
+    if l.get('colpi'):
+        for q in l['colpi']: add(l['t']+q,knock(),.8)
+    if l['v']=='mamma_chat' and len(l.get('p',[]))>4:
+        for f,q in((880,0),(1174,.13)): add(l['p'][4][1]+q,(lambda t:np.sin(2*np.pi*f*t)*np.exp(-t*9)*np.minimum(1,t*300))(tt(.6)),.3)
+    if l['v']=='auto':
+        d=l['d']+l['gap']; s=lp(r.standard_normal(int(sr*d)),25)*np.minimum(1,np.minimum(tt(d)[:int(sr*d)]*6,(d-tt(d)[:int(sr*d)])*6)); add(l['t'],s,.9)
     if l['gap']>2 and l['v']!='end': mute.append((l['t']+l['d'],l['t']+l['d']+l['gap']))
 def bp(s,a,b):
     X=np.fft.rfft(s); f=np.fft.rfftfreq(len(s),1/sr); return np.fft.irfft(X*np.exp(-((f-a)/b)**2),len(s))
