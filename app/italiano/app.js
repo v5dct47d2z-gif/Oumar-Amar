@@ -92,17 +92,22 @@ const prossima = (a, k) => a.find(x => !D('fatti')[k + x[0]]) || delGiorno(a);
 const n1 = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 
 // ---------- Voix ----------
-// Enregistrements de l'appli (voce.js : VOCE = texte -> fichier). Secours : seulement une voix italienne d'homme de l'appareil.
+// Enregistrements de l'appli (voce.js : VOCE = texte -> [paquet, nom] ; un paquet voce/<paquet>.js est chargé quand un écran en a besoin). Secours : seulement une voix italienne d'homme de l'appareil.
 const REG = typeof VOCE === 'object' ? VOCE : {};
 const pulito = t => String(t).replace(/[«»]/g, '').replace(/…/g, '...').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
 let uomo = null;
 const carica = () => { uomo = (window.speechSynthesis?.getVoices() || []).find(v => /^it/i.test(v.lang) && /\b(luca|diego|cosimo)\b/i.test(v.name)) || null; };
 const siSente = t => !!(REG[pulito(t)] || uomo);
+const suoni = {}, pacchi = {};
+window.SUONI = o => Object.assign(suoni, o);
+const pacco = q => pacchi[q] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'voce/' + q + '.js'; s.onload = ok; s.onerror = () => { delete pacchi[q]; s.remove(); no(); }; document.head.append(s); });
+const prepara = () => { const q = new Set([...vue.querySelectorAll('[data-t]')].map(b => REG[pulito(b.dataset.t)]?.[0])); if (S.sess) S.sess.ids.slice(S.sess.i, S.sess.i + 2).forEach(i => q.add(REG[pulito(carta(i)?.it)]?.[0])); q.forEach(x => x && pacco(x).catch(() => {})); };
 let suono = null, fineSuono = null, parlando = null;
 function ascolta(t, lento) {
   zitto(); const f = REG[pulito(t)];
+  if (f && !suoni[f[1]]) { dire('Le son se charge…'); return pacco(f[0]).then(() => { $('bulle').hidden = true; if (suoni[f[1]]) return ascolta(t, lento); }, () => dire('Le son ne se charge pas. Vérifie ta connexion.')); }
   if (f) return new Promise(ok => {
-    suono ??= new Audio(); fineSuono = ok; suono.src = 'voce/' + f + '.mp3'; suono.playbackRate = suono.defaultPlaybackRate = lento ? .7 : 1; suono.preservesPitch = suono.webkitPreservesPitch = true;
+    suono ??= new Audio(); fineSuono = ok; suono.src = 'data:audio/mpeg;base64,' + suoni[f[1]]; suono.playbackRate = suono.defaultPlaybackRate = lento ? .7 : 1; suono.preservesPitch = suono.webkitPreservesPitch = true;
     suono.onended = ok; suono.onerror = () => { if (fineSuono === ok) dire('Le son ne se charge pas. Vérifie ta connexion.'); ok(); };
     suono.play().catch(e => { if (e?.name !== 'AbortError') dire('Le son n’a pas démarré. Réessaie.'); ok(); });
   });
@@ -303,7 +308,7 @@ const SOTTO = { p: 'parole', c: 'parole', studia: 'parole', ripasso: 'parole', m
 let arg = '';
 function dipingi() {
   const att = document.activeElement, k = att?.dataset?.a ? `[data-a="${att.dataset.a}"]${att.dataset.v ? `[data-v="${att.dataset.v}"]` : ''}${att.dataset.f ? `[data-f="${att.dataset.f}"]` : ''}` : '';
-  vue.innerHTML = PAGES[route](arg); if (route === 'parole') lista();
+  vue.innerHTML = PAGES[route](arg); if (route === 'parole') lista(); prepara();
   if (k) vue.querySelector(k)?.focus({ preventScroll: true });
 }
 function vai(alto = true) {
