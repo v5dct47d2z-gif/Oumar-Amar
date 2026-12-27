@@ -1,0 +1,68 @@
+[
+{
+"w": "N",
+"x": "In mezzo all'oceano, un'onda che sembra niente.",
+"e": "calma",
+"gap": 0.2
+},
+{
+"w": "N",
+"x": "Lei va avanti. Per giorni. Nessuno la guarda.",
+"e": "calma",
+"gap": 0.3
+},
+{
+"w": "N",
+"x": "Poi arriva alla costa. E si alza! Come un palazzo!",
+"e": "calma",
+"gap": 0.55
+},
+{
+"w": "N",
+"x": "E tu?! Tu ti fermi in mezzo al mare!",
+"e": "rabbia",
+"gap": 0.2
+},
+{
+"w": "N",
+"x": "Due settimane di sforzi, e molli tutto!",
+"e": "rabbia",
+"gap": 0.25
+},
+{
+"w": "N",
+"x": "Ma cosa volevi?! Gli applausi alla partenza?!",
+"e": "rabbia",
+"gap": 0.25
+},
+{
+"w": "N",
+"x": "L'onda non ha chiesto il permesso a nessuno!",
+"e": "rabbia",
+"gap": 0.7
+},
+{
+"w": "N",
+"x": "Nessuno ti vede? Meglio così.",
+"e": "calma",
+"gap": 0.3
+},
+{
+"w": "N",
+"x": "Ogni giorno che vai avanti, sei più vicino alla costa.",
+"e": "calma",
+"gap": 0.35
+},
+{
+"w": "N",
+"x": "E il giorno in cui ti alzerai, dovranno alzare la testa per guardarti.",
+"e": "calma",
+"gap": 0.5
+},
+{
+"w": "N",
+"x": "Ti fermi, o vai avanti? Scrivi: avanti.",
+"e": "calma",
+"gap": 1.8
+}
+]
