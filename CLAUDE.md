@@ -41,7 +41,7 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - Épisodes 1 à 3 : déjà faits, l'utilisateur a déjà publié. Ne pas refaire l'épisode 1.
 
 ### Épisode 4 : fait (modèle à suivre : `generatore/ep4/`)
-- Giulia refaite avec un accent plus italien : `voce/giulia2/` (calma, sussurro, terrore, pianto, mamma). Prises : `voce/clone_emo.py` (émotion `e` par réplique), score d'accent : `voce/pronuncia.py`, choix : `PRON=pron.json voce/scegli.py`. **Accent en attente de l'avis de l'utilisateur.**
+- Giulia refaite avec un accent plus italien : `voce/giulia2/` (calma, sussurro, terrore, pianto, mamma). Prises : `voce/clone_emo.py` (émotion `e` par réplique), score d'accent : `voce/pronuncia.py`, choix : `PRON=pron.json voce/scegli.py`. Interrogé sur cet accent et sur la voix 1, l'utilisateur a répondu « tout est carré » : garder ces voix.
 - Les phrases courtes ont un score bas même avec une voix de référence : comparer sur la même phrase. Éviter « apro » (souvent mal articulé).
 - Fille de l'armoire : vrai chuchotement, sans écho.
 - **Vitesse** : l'utilisateur trouve 3 h beaucoup trop long. Sur ce processeur (sans bf16), les scripts passent seuls en float32, 4 fois plus rapide. Un seul gros modèle à la fois (15 Go de mémoire). Réutiliser les images existantes et recadrer. Les plans nouveaux de l'épisode 4 sont des images fixes avec mouvement de caméra, pas animées.
@@ -66,7 +66,7 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - **VOIX OFFICIELLE DE LA MOTIVATION, choisie par l'utilisateur : `voce/mentore.wav`** (« voix 1 » : grave, environ 120 Hz, posée, directe, comme un grand frère). C'est la voix par défaut de `voce/narratore.py`. Ne plus en changer sans qu'il le demande.
   - `voce/scegli.py` choisit les prises proches de 122 Hz et met un effet micro léger. Ne pas baisser ni trop accélérer la voix (débit visé : environ 2,4 mots par seconde).
   - Testée sur 3 phrases nouvelles : elle reste grave (113 à 133 Hz) et les mots sont compris. Faire 4 prises par réplique.
-  - Historique : `coach.wav` (vidéo « L'asfalto ») refusée, car accent étranger et voix trop haute (240 Hz). Images, animations et sons de « L'asfalto » jugés parfaits : garder ce niveau. Refaite à sa demande avec la voix 1 et un texte plus vrai (point faible, « col tempo ») : `video/motivazione-02-asfalto-v2.mp4`. Accent en attente de son avis.
+  - Historique : `coach.wav` (vidéo « L'asfalto ») refusée, car accent étranger et voix trop haute (240 Hz). Images, animations et sons de « L'asfalto » jugés parfaits : garder ce niveau. Refaite à sa demande avec la voix 1 et un texte plus vrai (point faible, « col tempo ») : `video/motivazione-02-asfalto-v2.mp4`. **Validée (« tout est carré »)** : même voix, même rythme pour les prochaines. Il a fait enlever la phrase « Pubblichi due video, e controlli i numeri » : ne pas la remettre.
   - L'utilisateur vérifie si le phénomène est crédible : rester scientifiquement vrai.
   - Claude n'entend pas l'accent : pour toute nouvelle voix, envoyer 3 extraits courts et attendre le choix de l'utilisateur avant de fabriquer une vidéo.
   - Giulia et Luca (horreur) restent validés.

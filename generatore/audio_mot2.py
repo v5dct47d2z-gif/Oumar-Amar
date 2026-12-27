@@ -40,6 +40,7 @@ def crack(d=.5): t=tt(d); x=r.standard_normal(len(t))*(r.random(len(t))>.985)*4;
 def passo(): t=tt(.12); return lp(r.standard_normal(len(t)),14)*np.exp(-t*40)*2
 W=lambda i,k:L[i]['p'][k][1]
 for i,l in enumerate(L):
+    if not l['x']: continue
     if i: add(fx,l['t']-.2,whoosh(.4),.15)
     if i in(1,2,7,9,10,11,12): add(fx,l['t'],boom(),.4)
     if i==3:
@@ -58,6 +59,7 @@ for A in(6,16):
     e=L[A]['t']; d=1.6; t=tt(d); add(fx,e-d,(np.sin(2*np.pi*(120*t+110*t*t/d))+lp(r.standard_normal(len(t)),4))*(t/d)**3,.2)
 add(fx,W(17,4),boom(),1.2); add(fx,W(17,4),crack(.8),.6)
 for i,l in enumerate(L):
+    if not l['x']: continue
     q=wave.open(f'{V}/v{i:02d}.wav'); add(v,l['t'],np.frombuffer(q.readframes(q.getnframes()),'<i2')/32768)
 k=int(.15*sr); e=np.minimum(1,2*np.convolve((abs(v)>.02).astype(float),np.ones(k)/k,'same'))
 mu=np.tanh(mu*1.2); y=np.tanh(mu*.55*(1-.62*e)+fx*.8*(1-.35*e)+v*1.55)[:n]; y[-int(.8*sr):]*=np.linspace(1,0,int(.8*sr)); y*=.89/abs(y).max()
