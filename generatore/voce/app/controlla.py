@@ -20,5 +20,6 @@ for f in sorted(glob.glob(sys.argv[3]+'/*.wav')):
     t=T[i]; h,d=f0(f)
     try: a=p.score(f,(t+" "+t) if len(t)<=16 and t.count(" ")<=2 else t)[0]
     except Exception: a=-9
+    if len(R)%40==0: json.dump(R,open(sys.argv[4],'w'),ensure_ascii=False)
     R[k]=[round(h),round(d,2),round(a,3) if a==a and a>-99 else -9,t]
 json.dump(R,open(sys.argv[4],'w'),ensure_ascii=False)
