@@ -72,4 +72,11 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
   - Giulia et Luca (horreur) restent validés.
   - Essais dans `generatore/voce/candidati/` (voix 2 et 3 non retenues).
   - **Réf. 3 (voix)** : créateur italien, face caméra, environ 119 Hz, calme, direct, comme un grand frère, environ 2,4 mots par seconde. Reprendre cet esprit, ne pas cloner sa voix.
+- **Demandes de l'utilisateur pour toutes les prochaines vidéos** (modèle : `generatore/mot3/`, « L'onda », 40 s) :
+  - Raconter l'histoire et attendre son « oui » avant de fabriquer quoi que ce soit.
+  - Intro courte (environ 10 secondes). Durée de 40 secondes acceptée (prévenu que la rémunération TikTok demande plus d'une minute).
+  - Au moment « E tu?! », la voix hausse le ton comme une engueulade, puis redevient calme. Voix choisie : `voce/mentore2/rabbia.wav` (grave, colère retenue ; `rabbia2.wav` non retenue). Script : `voce/narratore_emo.py` avec `e` = calma ou rabbia. Garder les prises énervées vers 150-190 Hz (`F0N=150`), sinon le tri prend les plus calmes.
+  - Priorité à l'accent : 4 à 5 prises, score `pronuncia.py`.
+  - Ne pas afficher de lieu ni de preuve (« Nazaré » refusé). Idée du popcorn refusée.
+  - Photo de profil : rien de dessiné (« gamin »), images réalistes.
 - Idées pour plus tard : la glace (« Tu t'es arrêté à -1 », mise de côté par l'utilisateur), la rouille, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
