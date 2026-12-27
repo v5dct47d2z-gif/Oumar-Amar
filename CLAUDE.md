@@ -86,3 +86,10 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - **Appli « Apprendre le e-commerce »** : page privée https://claude.ai/artifact/R4D7rRhWGGdUPHGJH8NYcd (slug `c2ce06f7-d98b-42b2-b7c6-cce4a794c9e6`). Source dans `app/ecommerce/` : `cours.js` (26 leçons), `guides.js` (étapes, arnaques, fournisseurs, messages, lexique, sources), `app.js`, `style.css`.
   - Republier avec `publish_files` sur ce slug. Ne jamais changer les identifiants des leçons et des étapes (`d1`, `p1`...) : ils servent à la sauvegarde (collections `fait`, `ventes`, `idees`).
   - Règles et prix vérifiés le 27/12/2026. À revérifier : loi de budget 2027 (forfettario), INPS 2027, taxes sur les colis hors UE, prix Shopify, commission TikTok Shop.
+- **Appli « Italiano vero » (apprendre l'italien)** : page privée ADRESSE. Source dans `app/italiano/` : `parole.js` (233 mots et expressions en 10 parcours), `orale.js` (16 défis de 30 secondes, 6 dialogues, 6 discussions, 8 points d'accent, conseils, sources), `app.js`, `style.css`, `img/`.
+  - L'utilisateur parle très bien italien mais n'est pas à l'aise à l'oral et manque de vocabulaire. Il veut la vraie langue des jeunes, l'accent, des conseils. Pas de leçons de débutant.
+  - Style demandé (ses 3 images) : fond crème, vert foncé et terre cuite, titres avec serif, cartes blanches arrondies, photos réalistes. Titres en italien, explications en français. Ne pas afficher de faux chiffres.
+  - L'identifiant d'une carte est sa position (`g1`, `g2`...) : ajouter seulement à la fin d'une liste, ne rien insérer ni supprimer. Collections : `carte`, `giorni`, `fatti`, `mie`.
+  - Capacités : `db`, `sample` (discussions et corrections par Claude), `microphone`, `speech`, `tts`. Les enregistrements de l'utilisateur ne sont jamais envoyés ni gardés.
+  - Voix : celle de l'iPhone par défaut. Trois voix envoyées (Giulia, Luca, mentore) : attendre son choix avant d'enregistrer tous les mots.
+  - L'argot change : « aura » mot des jeunes 2026, « chill » 2025. À revérifier en 2027.
