@@ -37,7 +37,8 @@ for i,l in enumerate(L):
         if w=='X': y=slow(y,.87)
         if w=='Z': y=slow(y,.96)
         l['d']=round(len(y)/sr,3)
-        y={'X':lambda y:rev(y,.9,.45),'Z':lambda y:rev(y+.35*np.pad(slow(y,.9),(0,0))[:len(y)],.6,.25),'P':lambda y:rev(band(y,60,900),.8,.35),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:rev(np.tanh(band(slow(y,.88),220,3000)*2.5),.7,.4)}.get(w,lambda y:mic(y) if w=='N' else rev(y,.35,.16))(y)
+        # NESSUNA ECO sulle voci (richiesta dell'utente): X lenta, Z rallentata, P ovattata dietro la porta, L al telefono, D distorta
+        y={'X':lambda y:y,'Z':lambda y:y,'P':lambda y:band(y,60,900),'L':lambda y:np.tanh(band(y,320,3200)*2.2),'D':lambda y:np.tanh(band(slow(y,.88),220,3000)*2.5)}.get(w,lambda y:mic(y) if w=='N' else y)(y)
         a=abs(y)>.03; y=np.tanh(y/np.sqrt((y[a]**2).mean())*.17*1.3)/1.3
         q=wave.open(f'{O}/v{i:02d}.wav','wb'); q.setparams((1,2,sr,0,'NONE','')); q.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); q.close()
         print(i,w,f"t {t:.1f} d {l['d']:.2f} presa {best[1]}",l['x'],'=>',best[2])

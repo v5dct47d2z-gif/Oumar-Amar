@@ -34,6 +34,12 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - Clips découpés en images (30 i/s, ralenti 1,25x, 1080x1920), puis `CLIP=dossier node render_ep.js`.
 - Sous-titres par petits groupes de mots, respirations (`respiri`), montée sonore avant chaque révélation.
 
+### Horreur : corrections de l'utilisateur, à appliquer dès l'épisode 4
+- **Aucun écho sur les voix**, ni derrière elles. Déjà retiré de `voce/scegli.py` : ne pas en remettre, même pour le numéro ou la fille de l'armoire.
+- **Giulia doit jouer selon la scène** : terrifiée quand elle a peur (souffle court, voix qui tremble, chuchotement), plus calme sinon. Indiquer l'émotion de chaque réplique dans `episodio.json`. Garder son timbre (`giulia.wav`).
+- L'utilisateur va envoyer une voix en exemple : en reprendre le jeu et l'intonation, sans cloner la personne. Faire écouter un extrait court de Giulia terrifiée avant l'épisode.
+- Épisodes 1 à 3 : déjà faits, l'utilisateur a déjà publié. Ne pas refaire l'épisode 1.
+
 ## Goûts de l'utilisateur (vidéos de référence qu'il a envoyées ; s'inspirer, ne pas copier)
 - **Réf. 1, tuto « monter ses vidéos avec Claude »** : mot en cours surligné, calé sur la voix.
 - **Réf. 2, « Sans Limites », motivation en français (292 000 likes en 2 jours)** : une métaphore simple dès la première seconde (goutte d'eau et pierre), images réalistes puis silhouettes orange lumineuses sur fond noir, une image nouvelle à chaque phrase, transitions fluides plutôt que coupes, phrases très courtes, une seule couleur d'accent, mot clé en italique coloré, texte en haut de l'écran.
@@ -58,4 +64,4 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
   - Giulia et Luca (horreur) restent validés.
   - Essais dans `generatore/voce/candidati/` (voix 2 et 3 non retenues).
   - **Réf. 3 (voix)** : créateur italien, face caméra, environ 119 Hz, calme, direct, comme un grand frère, environ 2,4 mots par seconde. Reprendre cet esprit, ne pas cloner sa voix.
-- Idées proposées, pas encore choisies : la rouille, la glace, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
+- Idées pour plus tard : la glace (« Tu t'es arrêté à -1 », mise de côté par l'utilisateur), la rouille, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
