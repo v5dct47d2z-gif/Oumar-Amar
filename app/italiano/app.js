@@ -95,7 +95,7 @@ const n1 = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 // ---------- Voix ----------
 let voci = [];
 const carica = () => { voci = (window.speechSynthesis?.getVoices() || []).filter(v => /^it/i.test(v.lang)); if (route === 'progressi') rinfresca(); };
-const vota = v => (/premium|enhanced|migliorat|ottimizzat|natural|google/i.test(v.name + v.voiceURI) ? 5 : 0) + (/alice|federica|emma|luca|paola/i.test(v.name) ? 2 : 0);
+const vota = v => (/premium|enhanced|migliorat|ottimizzat|natural|google/i.test(v.name + v.voiceURI) ? 5 : 0) + (/luca|diego|cosimo/i.test(v.name) ? 9 : /alice|federica|emma|paola/i.test(v.name) ? 2 : 0) - (/eddy|flo\b|grand|reed|rocko|sandy|shelley/i.test(v.name) ? 9 : 0);
 const voceScelta = () => { const u = lire('it-voce', ''); return u === 'claude' && tts ? 'claude' : voci.find(v => v.voiceURI === u) || [...voci].sort((a, b) => vota(b) - vota(a))[0] || (tts ? 'claude' : null); };
 let parlando = null;
 async function ascolta(t, lento) {
