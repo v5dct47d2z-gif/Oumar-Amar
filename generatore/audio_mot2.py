@@ -45,7 +45,7 @@ for i,l in enumerate(L):
     if i==3:
         for k in range(8): add(fx,l['t']+k*.36,passo(),.3)
     if i==4: add(fx,W(4,3),boom(),.6)
-    if i==5: add(fx,W(5,4),crack(),.7)
+    if i==5: add(fx,W(5,-1),crack(),.7)
     if i in(6,16): add(fx,l['t'],crack(1.2),1.0); add(fx,l['t'],boom(),1.1)
     if i==8:
         for k in range(7): add(fx,l['t']+.17+k*.349,boom()[:int(sr*.3)],.35)
