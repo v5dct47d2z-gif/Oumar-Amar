@@ -79,6 +79,8 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
   - Priorité à l'accent : 4 à 5 prises, score `pronuncia.py`.
   - Ne pas afficher de lieu ni de preuve (« Nazaré » refusé). Idée du popcorn refusée.
   - Photo de profil : rien de dessiné (« gamin »), images réalistes.
+- **Réf. 4 (28/12/2026), voix voulue pour les prochaines motivations** : vidéo d'un autre compte TikTok, voix d'homme vive et directe, environ 157 Hz (100 à 254), environ 2,9 mots par seconde, phrases du quotidien (« 3,40 €, è tutto quello che hai »). Il a demandé de la copier exactement : refusé, ne pas cloner. Proposé à la place : une voix inventée avec la même énergie, 3 extraits à choisir avant la vidéo.
+- Idée proposée, en attente du « oui » : « Giorno 40 » (lenticchia d'acqua, double tous les 2 jours : 0,1 % au jour 40, moitié au jour 58, plein au jour 60).
 - Idées pour plus tard : la glace (« Tu t'es arrêté à -1 », mise de côté par l'utilisateur), la rouille, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
 
 ## Applications (vidéos et applis : toujours attendre le « oui »)
