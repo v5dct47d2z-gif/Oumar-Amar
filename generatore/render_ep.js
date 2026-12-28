@@ -1,7 +1,7 @@
 // uso: node render_ep.js cartella_episodio numero audio.wav uscita.mp4 cartella_temp [t1,t2,... solo anteprima]
 const {chromium}=require('playwright'),fs=require('fs'),{spawn,execFileSync}=require('child_process');
 const [,,EP,N,AU,OUT,TMP,PV]=process.argv,D=JSON.parse(fs.readFileSync(EP+'/tempi.json')),NF=Math.round(D.fine*30),K=4;
-const im=Object.fromEntries(fs.readdirSync(EP+'/img').map(f=>[f.split('.')[0],'data:image/jpeg;base64,'+fs.readFileSync(EP+'/img/'+f).toString('base64')]));
+const im=Object.fromEntries(fs.readdirSync(EP+'/img').filter(f=>f[0]!='.').map(f=>[f.split('.')[0],'data:image/jpeg;base64,'+fs.readFileSync(EP+'/img/'+f).toString('base64')]));
 async function pg(b){const p=await b.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.setContent('<canvas width=1080 height=1920></canvas>');
  await p.exposeFunction('clipFrame',(c,n)=>'data:image/jpeg;base64,'+fs.readFileSync(`${CLD}/${c}/${String(Math.max(1,Math.min(CL[c],n+1))).padStart(4,'0')}.jpg`).toString('base64'));
  await p.evaluate(async([D,N,im,CL])=>{window.D=D;window.N=N;window.CL=CL;window.IM={};for(const k in im){const i=new Image();i.src=im[k];await i.decode();IM[k]=i}},[D,+N,im,CL]);await p.addScriptTag({path:EP+'/scene.js'});return p}
