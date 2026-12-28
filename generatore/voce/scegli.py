@@ -41,7 +41,7 @@ for i,l in enumerate(L):
                 c=np.correlate(w,w,'full')[1023:]; j=32+c[32:260].argmax()
                 if c[j]>.5*c[0]: f.append(16000/j)
             e=np.where(abs(x)>.03)[0]; d=(e[-1]-e[0])/16000; exp=len(l['x'])*.075+.35
-            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else float(os.environ.get('F0N',122)) if l['w']=='N' else 190 if l['w']=='M' else 262)))*.8-max(0,d/exp-1.6)*2
+            sc=difflib.SequenceMatcher(None,nz(l['x']),nz(tx)).ratio()*3+np.mean([z.avg_logprob for z in s] or [-3])*.6-abs(np.log(np.median(f or [100])/(140 if l['w'] in 'LD' else float(l.get('f0') or os.environ.get('F0N',122)) if l['w']=='N' else 190 if l['w']=='M' else 262)))*.8-max(0,d/exp-1.6)*2
             sc+=4*PR.get(p.split('/')[-1],0)
             if not best or sc>best[0]: best=(sc,k,tx,p)
         y=ld(best[3],sr); e=np.where(abs(y)>.02)[0]; y=y[max(0,e[0]-900):e[-1]+3000].copy(); y[-1500:]*=np.linspace(1,0,1500)

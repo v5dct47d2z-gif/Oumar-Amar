@@ -1,0 +1,79 @@
+[
+ {
+  "w": "N",
+  "x": "Domenica, ventitré e quarantasette. Sei a letto, e lo stai dicendo di nuovo: da lunedì inizio!",
+  "e": "amico",
+  "gap": 0.3,
+  "f0": 165
+ },
+ {
+  "w": "N",
+  "x": "Lunedì ti svegli tardi. Martedì sei stanco. Mercoledì dici: ormai la settimana è andata.",
+  "e": "amico",
+  "gap": 0.2,
+  "f0": 165
+ },
+ {
+  "w": "N",
+  "x": "E ricominci: da lunedì!",
+  "e": "amico",
+  "gap": 0.35,
+  "f0": 170
+ },
+ {
+  "w": "N",
+  "x": "Sono due anni che lo dici. Due anni sono centoquattro lunedì.",
+  "e": "amico",
+  "gap": 0.2,
+  "f0": 165
+ },
+ {
+  "w": "N",
+  "x": "E sai quanti ne hai usati? Zero.",
+  "e": "amico",
+  "gap": 0.6,
+  "f0": 155
+ },
+ {
+  "w": "N",
+  "x": "E mi dici pure che non hai tempo?!",
+  "e": "amico",
+  "gap": 0.2,
+  "f0": 205
+ },
+ {
+  "w": "N",
+  "x": "Tre ore al giorno su questo telefono! In due anni sono novantuno giorni!",
+  "e": "amico",
+  "gap": 0.2,
+  "f0": 205
+ },
+ {
+  "w": "N",
+  "x": "Tre mesi interi, giorno e notte, a guardare la vita degli altri!",
+  "e": "amico",
+  "gap": 0.8,
+  "f0": 200
+ },
+ {
+  "w": "N",
+  "x": "Guarda l'ora. È mezzanotte.",
+  "e": "amico",
+  "gap": 0.35,
+  "f0": 145
+ },
+ {
+  "w": "N",
+  "x": "È già lunedì. Non domani. Adesso.",
+  "e": "amico",
+  "gap": 0.5,
+  "f0": 145
+ },
+ {
+  "w": "N",
+  "x": "Tu cosa rimandi da più tempo? Scrivilo in una parola.",
+  "e": "amico",
+  "gap": 1.8,
+  "f0": 165
+ }
+]
