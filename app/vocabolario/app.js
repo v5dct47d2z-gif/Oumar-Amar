@@ -157,13 +157,14 @@ const tipoPer = x => {   // le type d'exercice dépend de ce que tu sais déjà 
   const g = l + Math.max(0, a) >= 2.5 ? ['scrivi', 'sino', 'rico', 'contesto', 'completa', 'scrivi'] : l + Math.max(0, a) >= 1 ? ['completa', 'rico', 'sino', 'frit', 'ascolto', 'contesto'] : ['def', 'itfr', 'completa', 'ascolto', 'frit'];
   return uno(g.filter(t => puo(x, t))) || 'itfr';
 };
-function scegliParole(n, src) {
+function scegliParole(n, src, t) {
   let l = src === 'viste' ? TUTTO.filter(x => vista(x.i)) : src === 'difficili' ? TUTTO.filter(x => st(x.i)?.h || (st(x.i)?.e || 0) > 1) : src === 'esp' ? EXP : src?.startsWith('lista:') ? (D('liste')[src.slice(6)]?.w || []).map(i => MAPPA[i]).filter(Boolean) : src ? delCat(src) : PAR;
+  if (t && t !== 'mix') l = l.filter(x => puo(x, t));
   const a = abil(), oggi = jour();
   return l.map(x => { const s = st(x.i); return [Math.random() * (x.k === 'x' || src && src.length > 3 ? 1 : Math.exp(-((x.li - a) ** 2) * .9)) * (s?.d ? (s.d <= oggi ? 3 : 1.6) : 1) * (s?.h ? 1.5 : 1), x]; }).sort((p, q) => q[0] - p[0]).slice(0, n).map(p => p[1]);
 }
 function nuovaSerie(o) {   // o : { t: type ou 'mix', src, n, parole }
-  let P = o.parole?.map(i => MAPPA[i]) || scegliParole(o.t === 'mix' ? o.n : 60, o.src);
+  let P = o.parole?.map(i => MAPPA[i]) || scegliParole(o.n, o.src, o.t);
   if (o.t !== 'mix') P = P.filter(x => puo(x, o.t)).slice(0, o.n);
   S.ex = { t: o.t, src: o.src || '', tit: o.tit || (o.t === 'mix' ? 'Allenamento misto' : TIPI[o.t][0]), back: o.back || 'esercizi', q: P.map(x => domanda(x, o.t === 'mix' ? tipoPer(x) : o.t)), i: 0, r: null, ok: 0, sb: [], x2: false, dopo: o.dopo || '' };
 }
