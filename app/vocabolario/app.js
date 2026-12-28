@@ -321,7 +321,7 @@ function sessione(k, prendi, sotto, su) {
   if (S.ses?.k !== k) S.ses = { k, ids: prendi().map(x => x.i), i: 0, su };
   const s = S.ses, x = MAPPA[s.ids[s.i]];
   if (!s.ids.length) return cima('Capitolo studiato', su) + vuoto('Hai già visto tutto', 'Ces mots sont dans tes révisions. Continue avec le chapitre suivant.', `<a class="btn pri" href="#${su}">Torna al dominio</a>`);
-  if (!x) return cima('Ben fatto!', su, sotto) + `<section class="carta vuoto"><h2>${n1(s.ids.length, 'scheda vista', 'schede viste')}</h2><p lang="fr">Fixe-les tout de suite avec quelques questions. Elles reviendront demain dans tes révisions.</p><p class="chips">${s.ids.map(i => `<a href="#w-${i}">${esc(MAPPA[i].it)}</a>`).join('')}</p><button class="btn pri largo" data-a="serie" data-t="mix" data-parole="${s.ids.join()}" data-tit="Mini quiz" data-back="${su}">${I.play}Fai il mini quiz</button><a class="btn largo" href="#${su}">Più tardi</a></section>`;
+  if (!x) return cima('Ben fatto!', su, sotto) + `<section class="carta vuoto"><h2>${n1(s.ids.length, 'scheda vista', 'schede viste')}</h2><p lang="fr">Fixe ces mots tout de suite avec quelques questions. Ils reviendront demain dans tes révisions.</p><p class="chips">${s.ids.map(i => `<a href="#w-${i}">${esc(MAPPA[i].it)}</a>`).join('')}</p><button class="btn pri largo" data-a="serie" data-t="mix" data-parole="${s.ids.join()}" data-tit="Mini quiz" data-back="${su}">${I.play}Fai il mini quiz</button><a class="btn largo" href="#${su}">Più tardi</a></section>`;
   return cima('La tua progressione', su, sotto, `<small>${s.i + 1} / ${s.ids.length}</small>`) + barra(s.i / s.ids.length * 100, 'g') + scheda(x) + `<div class="fondo">${s.i ? `<button class="tondo" data-a="indietro" aria-label="Precedente">${I.su}</button>` : ''}<button class="btn" data-a="laSo">La so già</button><button class="btn pri f1" data-a="capito">${I.ok}Ho capito</button></div>`;
 }
 function esercizio() {
@@ -349,7 +349,7 @@ const creaLista = (n, w) => { const id = 'l' + Date.now().toString(36); ecrire('
 const ACT = {
   di: d => ascolta(d.t, d.l),
   pref: d => { cambia(d.id, { p: st(d.id)?.p ? 0 : 1 }); vai(false); }, diff: d => { cambia(d.id, { h: st(d.id)?.h ? 0 : 1 }); vai(false); }, apriListe: () => { S.lp = !S.lp; vai(false); },
-  impara: d => { voto(d.id, 0); cambia(d.id, { e: 0 }); conta('n'); dire('Elle revient demain dans tes révisions.'); vai(false); },
+  impara: d => { voto(d.id, 0); cambia(d.id, { e: 0 }); conta('n'); dire('Ce mot revient demain dans tes révisions.'); vai(false); },
   capito: () => { const id = S.ses.ids[S.ses.i]; const e = st(id)?.e || 0, nuova = !vista(id); passa(1); if (nuova) cambia(id, { l: 0, e }); }, laSo: () => passa(9), indietro: () => { S.ses.i--; vai(); },
   mostra: () => { S.ses.v = true; vai(); }, voto: d => { const s = S.ses; voto(s.ids[s.i], +d.v); conta('r'); if (+d.v) s.ok++; s.i++; s.v = false; vai(); }, ancora: () => { S.ses = null; vai(); },
   serie: d => { S.ses = null; nuovaSerie({ t: d.t, src: d.src, n: 10, tit: d.tit, back: d.back, parole: d.parole ? mescola(d.parole.split(',')) : null }); S.ex.o = { ...d }; vaiA('gara'); },
