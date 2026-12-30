@@ -10,11 +10,11 @@ const PRINCIPALI = {
 };
 // foto, sexe, tranche (g 18-28, a 30-60, v 65+), voix, âges possibles, description avant de connaître le nom
 const VOLTI = [
-  ['g1', 'm', 'g', 'g1', 19, 23, 'Ragazzo con il bomber verde'], ['g2', 'm', 'g', 'g2', 22, 27, 'Ragazzo con la barba corta'], ['g3', 'm', 'g', 'g1', 18, 22, 'Studente con gli occhiali'], ['g4', 'm', 'g', 'g2', 20, 25, 'Ragazzo con la giacca rossa'],
-  ['f1', 'f', 'g', 'f1', 20, 25, 'Ragazza con il trench'], ['f2', 'f', 'g', 'f2', 21, 27, 'Ragazza con la coda'], ['f3', 'f', 'g', 'f1', 18, 22, 'Ragazza con le cuffie'], ['f4', 'f', 'g', 'f2', 21, 26, 'Ragazza con i capelli rossi'],
-  ['a1', 'm', 'a', 'a1', 43, 55, 'Uomo con il cappotto scuro'], ['a2', 'm', 'a', 'a2', 38, 50, 'Uomo in giacca da lavoro'], ['a3', 'm', 'a', 'a1', 32, 42, 'Uomo in giacca e telefono in mano'], ['a4', 'm', 'a', 'a2', 34, 46, 'Uomo con il guinzaglio'],
+  ['g1', 'm', 'g', 'g1', 19, 23, 'Ragazzo con il bomber verde'], ['g2', 'm', 'g', 'g2', 22, 27, 'Ragazzo con la barba corta'], ['g3', 'f', 'g', 'f1', 18, 22, 'Studentessa con gli occhiali'], ['g4', 'm', 'g', 'g2', 20, 25, 'Ragazzo con la giacca rossa'],
+  ['f1', 'f', 'g', 'f1', 20, 25, 'Ragazza con il trench'], ['f2', 'f', 'g', 'f2', 21, 27, 'Ragazza con i ricci'], ['f3', 'f', 'g', 'f1', 18, 22, 'Ragazza con le cuffie'], ['f4', 'f', 'g', 'f2', 21, 26, 'Ragazza con i capelli rossi'],
+  ['a1', 'm', 'a', 'a1', 43, 55, 'Uomo con il cappotto scuro'], ['a2', 'm', 'a', 'a2', 38, 50, 'Uomo con la giacca beige'], ['a3', 'm', 'a', 'a1', 32, 42, 'Uomo in giacca e cravatta'], ['a4', 'm', 'a', 'a2', 34, 46, 'Uomo con il cane'],
   ['d1', 'f', 'a', 'd1', 36, 48, 'Signora con il cappotto chiaro'], ['d2', 'f', 'a', 'd2', 30, 38, 'Donna con la giacca di pelle'], ['d3', 'f', 'a', 'd2', 50, 62, 'Signora elegante con la sciarpa'], ['d4', 'f', 'a', 'd1', 32, 44, 'Donna con gli occhiali'],
-  ['v1', 'm', 'v', 'v1', 70, 84, 'Anziano con la coppola'], ['v2', 'm', 'v', 'v1', 66, 78, 'Signore con i baffi bianchi'], ['n1', 'f', 'v', 'n1', 68, 82, 'Signora con le perle'], ['n2', 'f', 'v', 'n1', 66, 78, 'Signora con il cagnolino'],
+  ['v1', 'm', 'v', 'v1', 70, 84, 'Anziano con la coppola'], ['v2', 'm', 'v', 'v1', 66, 78, 'Signore con i baffi bianchi'], ['n1', 'f', 'v', 'n1', 68, 82, 'Signora con il cappotto blu'], ['n2', 'f', 'v', 'n1', 66, 78, 'Signora con il cagnolino'],
 ];
 const NOMI = {
   mg: 'Andrea Matteo Luca Davide Riccardo Tommaso Edoardo Samuele Nicolò Simone Gabriele Filippo Alessio Diego Mattia Youssef Pietro Leonardo Jacopo Cosimo Niccolò Federico Emanuele Daniel'.split(' '),
