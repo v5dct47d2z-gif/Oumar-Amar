@@ -65,10 +65,10 @@ const tenu = (d, r) => part(d, r) >= .5;
 const serie = r => { let n = 0, k = tenu(jour(), r) ? 0 : 1; while (tenu(jour(-k), r)) { n++; k++; } return n; };
 
 // ---------- Photos : fichier, zoom et cadrage de chaque zone ----------
-const FOTO = { mascella: ['mascella'], capelli: ['capelli'], denti: ['denti'], look: ['look'], salute: ['salute'], fiducia: ['fiducia'], pelle: ['viso', 330, '26% 60%'], sopracciglia: ['viso', 215, '50% 37%'], occhi: ['viso', 330, '28% 42%'], naso: ['viso', 330, '50% 53%'], labbra: ['viso', 330, '50% 68%'] };
+const FOTO = { mascella: ['mascella', 170, '22% 45%'], capelli: ['capelli'], denti: ['denti', 220, '50% 80%'], look: ['look'], salute: ['salute'], fiducia: ['fiducia'], pelle: ['viso', 420, '39% 53%'], sopracciglia: ['viso', 260, '52% 36%'], occhi: ['viso', 420, '66% 40%'], naso: ['viso', 400, '52% 51%'], labbra: ['viso', 400, '52% 65%'] };
 const sfondo = z => { const [f, s, p] = FOTO[z]; return `background-image:url(img/${f}.jpg);background-size:${s ? s + '% auto' : 'cover'};background-position:${p || 'center 25%'}`; };
 // zone, point sur le visage (x, y en %), hauteur de l’étiquette, côté
-const PUNTI = [['capelli', 40, 15, 14, 's'], ['sopracciglia', 37, 38, 36, 's'], ['pelle', 33, 57, 58, 's'], ['mascella', 36, 72, 78, 's'], ['occhi', 62, 43, 32, 'd'], ['naso', 51, 53, 52, 'd'], ['labbra', 53, 66, 70, 'd']];
+const PUNTI = [['capelli', 38, 12, 14, 's'], ['sopracciglia', 41, 38, 35, 's'], ['pelle', 37, 54, 55, 's'], ['mascella', 36, 65, 75, 's'], ['occhi', 63, 42, 32, 'd'], ['naso', 52, 51, 51, 'd'], ['labbra', 54, 62, 70, 'd']];
 
 // ---------- Pages ----------
 let S = { rep: {}, edit: false, forme: null, sch: null };
