@@ -8,7 +8,7 @@ small { font-size: 14px; } [hidden] { display: none !important; } :focus-visible
 .i { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .mou, .nota { color: var(--mou); } .nota { font-size: 14px; } .oro { color: var(--oro); } .via { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #scena, #velo { position: fixed; inset: 0; } #scena { background: var(--notte) center / cover; transition: background-image .6s; }
-#velo { background: linear-gradient(#0e0c0bb8, #0e0c0b1a 24%, #0e0c0b1a 42%, #0e0c0be0 78%, #0e0c0bf5); } body:not([data-p=vita]) #velo { background: #0e0c0be8; } body[data-p=citta] #velo { background: none; }
+#velo { background: linear-gradient(#0e0c0bb8, #0e0c0b1a 24%, #0e0c0b1a 42%, #0e0c0be0 78%, #0e0c0bf5); } body:not([data-p=vita], [data-p=inizio], :not([data-p])) #velo { background: #0e0c0be8; } body[data-p=citta] #velo { background: none; }
 .piove #scena::after { content: ''; position: absolute; inset: -100% 0 0; background: repeating-linear-gradient(101deg, #0000 0 23px, #d6e4f02e 23px 24px, #0000 24px 41px, #d6e4f01f 41px 42px); -webkit-mask: repeating-linear-gradient(#000 0 34px, #0000 34px 78px); mask: repeating-linear-gradient(#000 0 34px, #0000 34px 78px); animation: piove .55s linear infinite; } @keyframes piove { to { transform: translate(-9px, 78px); } }
 main { position: relative; padding: calc(16px + var(--su)) 16px calc(108px + var(--giu)); max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
 body[data-p=vita] main { min-height: 100%; grid-template-rows: auto 1fr auto; padding-bottom: calc(96px + var(--giu)); }
