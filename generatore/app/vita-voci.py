@@ -9,7 +9,7 @@ RF=RG.replace("rimasto","rimasta"); RA="Guarda, stamattina non ne va dritta una.
 RV="Eh, una volta era tutta un'altra cosa. Si usciva la sera, ci si conosceva tutti. Adesso vedo solo gente che corre, e mi domando dove va."
 V={
 'marco':("Italian man, 24, warm lively medium-low voice, cheerful and talkative, smiling.",RG),
-'giulia':("Italian woman, 23, bright warm voice, playful and curious, slightly teasing.",RF),
+'giulia':("Italian woman, 25, warm mid-low female voice, relaxed low register, playful and curious.",RF),
 'lorenzo':("Italian man, 22, low relaxed streetwise voice from Rome, laid back, few words.",RG),
 'rossi':("Italian man, 74, gentle old voice, warm, slightly hoarse, slow and kind.",RV),
 'elena':("Italian woman, 27, calm low voice, dry humour, quiet and direct.",RF),
@@ -19,22 +19,25 @@ V={
 'f1':("Italian woman, 22, light quick voice, a little anxious, sincere.",RF),
 'f2':("Italian woman, 25, warm full voice from Sicily, energetic, laughing.",RF),
 'a1':("Italian man, 45, deep serious voice, tired, a bit brusque.",RA),
-'a2':("Italian man, 42, warm low voice from Puglia, talkative and good-natured.",RA),
+'a2':("Italian man, 48, deep low bass male voice, warm chest voice, low pitch, talkative and good-natured.",RA),
 'd1':("Italian woman, 41, soft adult voice, polite, slightly worried.",RA),
-'d2':("Italian woman, 38, firm low adult voice, bold and ironic.",RA),
+'d2':("Italian woman, 42, deep low contralto female voice, low pitch, slightly husky, firm and ironic.",RA),
 'v1':("Italian man, 76, old hoarse grumpy voice, slow, ironic.",RV),
 'n1':("Italian woman, 72, old gentle elegant voice, slow and clear.",RV),
 }
+# Queste tre erano uscite troppo acute: si riusano voci inventate gia' pronte in generatore/voce (marco = la voce scelta dall'utente per le motivazioni)
+AM="Domenica, ventitré e quarantasette, sei a letto e lo stai dicendo di nuovo: da lunedì inizio. Sono due anni che lo dici, due anni, centoquattro lunedì, e sai quanti ne hai usati? Zero. E poi mi dici che non hai tempo! Ma se stai tre ore al giorno su quel telefono!"
+GV=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/voce/'; PRONTE={'marco':(GV+'amico.wav',AM),'g1':(GV+'candidati/amico6.wav',AM)}
 t0=time.time()
 if F=='1':
-    m=Qwen3TTSModel.from_pretrained(D+'/qm',device_map='cpu',dtype=torch.float32); K=[k for k in V if not os.path.exists(f'{O}/rif_{k}.wav')]
+    m=Qwen3TTSModel.from_pretrained(D+'/qm',device_map='cpu',dtype=torch.float32); K=[k for k in V if k not in PRONTE and not os.path.exists(f'{O}/rif_{k}.wav')]
     for i in range(0,len(K),4):
         G=K[i:i+4]; torch.manual_seed(70+i)
         with torch.inference_mode(): w,sr=m.generate_voice_design(text=[V[k][1] for k in G],language=['Italian']*len(G),instruct=[V[k][0]+B for k in G],max_new_tokens=190)
         for k,x in zip(G,w): sf.write(f'{O}/rif_{k}.wav',x,sr); print(k,round(len(x)/sr,1),'s',round(time.time()-t0),flush=True)
 else:
     m=Qwen3TTSModel.from_pretrained(D+'/qb',device_map='cpu',dtype=torch.float32); J=sorted([(len(t),v,t) for v in T for t in T[v] if not os.path.exists(f'{O}/{ID(t)}_1.wav')])
-    P={v:m.create_voice_clone_prompt(ref_audio=f'{O}/rif_{v}.wav',ref_text=V[v][1])[0] for v in {j[1] for j in J}}; n=0
+    P={v:m.create_voice_clone_prompt(ref_audio=PRONTE[v][0] if v in PRONTE else f'{O}/rif_{v}.wav',ref_text=PRONTE[v][1] if v in PRONTE else V[v][1])[0] for v in {j[1] for j in J}}; n=0
     while J:
         G=[J.pop(0)]
         while J and len(G)<6 and (len(G)+1)*J[0][0]<=420: G.append(J.pop(0))
