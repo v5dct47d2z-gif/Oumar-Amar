@@ -1,8 +1,9 @@
 {
 const $ = i => document.getElementById(i), vue = $('vue');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ICO = {
   home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', piano: '<path d="M12 3l8 4v10l-8 4-8-4V7zM8.500 12l2.500 2.500 4.500-5"/>', vero: '<path d="M4 8l3 3 5-6M14 14l6 6M20 14l-6 6"/>', prod: '<path d="M9 3h6v4H9zM8 7h8l2 4v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8zM6 13h12"/>',
+  coach: '<path d="M4 5h16v11H11l-5 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/>', prog: '<path d="M4 20h16M6 16l4-5 4 3 5-8"/>', cuore: '<path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/>', invia: '<path d="M12 20V5M6 11l6-6 6 6"/>', giu: '<path d="m6 9 6 6 6-6"/>',
   viso: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 6.500c2.800 0 4.200 1.800 4.200 5S14.500 18 12 18s-4.200-3.300-4.200-6.500 1.400-5 4.200-5zM10 11.500h.01M14 11.500h.01M10.500 15c1 .5 2 .5 3 0"/>',
   siero: '<path d="M10 9V6h4v3M11 6V3.500h2V6M9 9h6l1 3v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8zM8 14h8"/>', capelli: '<path d="M4 20c1-8 6-14 16-16-4 2-6 5-7 8M8 20c0-6 3-10 9-12M12 20c0-3 1.500-6 5-8"/>', denti: '<path d="M7.500 4C5 4 4 6 4.300 8.500 4.700 12 6 20 8 20c1.800 0 1.500-6 4-6s2.200 6 4 6c2 0 3.300-8 3.700-11.500C20 6 19 4 16.500 4c-2 0-3 1.200-4.500 1.200S9.500 4 7.500 4z"/>',
   look: '<path d="M10 7a2 2 0 1 1 2.500 2c-.4.200-.5.500-.5 1v1l8.500 5.500c1 .7.500 2.500-1 2.500h-15c-1.500 0-2-1.800-1-2.500L12 11"/>', salute: '<path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11zM5 12h4l1.500-3 2.500 6 1.500-3H19"/>',
@@ -18,34 +19,38 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 const base = () => { const d = new Date(); d.setHours(d.getHours() - 4); d.setHours(12, 0, 0, 0); return d; };
 const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const jour = (n = 0) => iso(plus(base(), n));
-const deIso = s => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j, 12); };
+const deIso = s => { const [a, m, j] = String(s).split('-').map(Number); return new Date(a, m - 1, j, 12); };
 const lundi = () => { const d = base(); return iso(plus(d, -((d.getDay() + 6) % 7))); };
+const entre = (a, b) => Math.round((deIso(b) - deIso(a)) / 864e5);
+const dataFr = s => deIso(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace('.', '');
 
 // ---------- Sauvegarde : téléphone tout de suite, en ligne dès que possible ----------
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const COLS = ['jours', 'semaines', 'profil'];
+const COLS = ['jours', 'semaines', 'profil', 'selfie'];
 const serveur = Object.fromEntries(COLS.map(c => [c, {}])), files = {}, pret = {};
-let attente = lire('gl-attente', {}), db = null, txtEtat = '', charge = false;
+let attente = lire('gl-attente', {}), modifs = lire('gl-modifs', {}), db = null, assets = null, sample = null, txtEtat = '', charge = false;
 const D = c => { const o = { ...serveur[c] }; for (const k in attente) { const [a, id] = k.split('/'); if (a === c) o[id] = attente[k]; } return o; };
 const etat = t => { txtEtat = t; if ($('etat')) $('etat').textContent = t; };
-// Tant que la sauvegarde n’a pas répondu, on n’écrit que ce qui change ; la fusion se fait à l’envoi.
-function ecrire(col, id, ch) { const k = col + '/' + id; attente[k] = { ...D(col)[id], ...ch }; modifs[k] = { ...modifs[k], ...ch }; garder('gl-attente', attente); garder('gl-modifs', modifs); envoyer(k); }
-let modifs = lire('gl-modifs', {});
+const lib = k => { delete modifs[k]; delete attente[k]; garder('gl-attente', attente); garder('gl-modifs', modifs); };
+// On n’envoie que ce qui change, ajouté à ce qui est déjà en ligne.
+function ecrire(col, id, ch) { const k = col + '/' + id; attente[k] = { ...D(col)[id], ...ch }; modifs[k] = { ...modifs[k], ...ch }; garder('gl-attente', attente); garder('gl-modifs', modifs); return envoyer(k); }
 function envoyer(k) {
   const [col, id] = k.split('/');
   if (!db || !pret[col]) return;
-  files[k] = (files[k] || Promise.resolve()).then(async () => {
+  return files[k] = (files[k] || Promise.resolve()).then(async () => {
     if (!modifs[k]) return;
     const m = modifs[k], v = { ...serveur[col][id], ...m };
-    try { await db.doc(k).set(v); serveur[col][id] = v; if (modifs[k] === m) { delete modifs[k]; delete attente[k]; garder('gl-attente', attente); garder('gl-modifs', modifs); } etat('Enregistré en ligne'); }
+    try { await db.doc(k).set(v); serveur[col][id] = v; if (modifs[k] === m) lib(k); etat('Enregistré en ligne'); }
     catch { etat('Gardé sur ce téléphone, pas encore en ligne'); }
   });
 }
 async function connecter() {
   const fini = () => { charge = true; rafraichir(); };
   const alarme = setTimeout(() => { etat('Pas de connexion : gardé sur ce téléphone'); fini(); }, 10000);
-  try { db = window.claude?.use ? await window.claude.use('db') : null; } catch { db = null; }
+  const usa = async n => { try { return window.claude?.use ? await window.claude.use(n) : null; } catch { return null; } };
+  usa('sample').then(async x => { fotoOk = !!(x && (await x.limits().catch(() => null))?.images); sample = x; provato = true; rafraichir(); }); usa('assets').then(x => { assets = x; });
+  db = await usa('db');
   if (!db) { clearTimeout(alarme); etat('Gardé sur ce téléphone seulement'); return fini(); }
   for (const c of COLS) db.collection(c).onSnapshot(s => {
     const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); serveur[c] = o;
@@ -57,113 +62,225 @@ async function connecter() {
   }, () => { clearTimeout(alarme); pret[c] = false; etat('Hors ligne : gardé sur ce téléphone'); fini(); });
 }
 
-// ---------- Suivi : de vrais chiffres, calculés sur les cases cochées ----------
+
+// ---------- Profil, suivi, selfies ----------
 const prof = () => D('profil').moi || {};
-const complet = p => QUESTIONS.every(q => p[q.id]);
+const complet = p => !!(p.peau && p.boutons && p.barbe);
+const pieno = p => ({ sensible: 'non', teint: 'mat', fil: 'non', sommeil: 'moyen', ...p });
+const rout = () => routine(pieno(prof()));
 const part = (d, r) => { const l = [...r.matin, ...r.soir], j = D('jours')[d] || {}; return l.filter(x => j[x.id]).length / l.length; };
 const tenu = (d, r) => part(d, r) >= .5;
 const serie = r => { let n = 0, k = tenu(jour(), r) ? 0 : 1; while (tenu(jour(-k), r)) { n++; k++; } return n; };
+const urls = {}; // photos de cette visite
+const src = s => urls[s.id] || (/^[\w-]{8,64}$/.test(s.img || '') ? '/_blob/' + s.img : '');
+const selfie = () => Object.entries(D('selfie')).map(([id, s]) => ({ ...s, id })).filter(s => s.a && s.d).sort((a, b) => a.id.localeCompare(b.id));
+const ultimo = () => selfie().pop();
 
-// ---------- Photos : fichier, zoom et cadrage de chaque zone ----------
+// ---------- Photos : modèle ou selfie, avec le bon cadrage ----------
 const FOTO = { mascella: ['mascella', 170, '22% 45%'], capelli: ['capelli'], denti: ['denti', 220, '50% 80%'], look: ['look'], salute: ['salute'], fiducia: ['fiducia'], pelle: ['viso', 420, '39% 53%'], sopracciglia: ['viso', 260, '52% 36%'], occhi: ['viso', 420, '66% 40%'], naso: ['viso', 400, '52% 51%'], labbra: ['viso', 400, '52% 65%'] };
 const sfondo = z => { const [f, s, p] = FOTO[z]; return `background-image:url(img/${f}.jpg);background-size:${s ? s + '% auto' : 'cover'};background-position:${p || 'center 25%'}`; };
-// zone, point sur le visage (x, y en %), hauteur de l’étiquette, côté
-const PUNTI = [['capelli', 38, 12, 14, 's'], ['sopracciglia', 41, 38, 35, 's'], ['pelle', 37, 54, 55, 's'], ['mascella', 36, 65, 75, 's'], ['occhi', 63, 42, 32, 'd'], ['naso', 52, 51, 51, 'd'], ['labbra', 54, 62, 70, 'd']];
+const LARGO = { occhi: .5, sopracciglia: 1, naso: .5, labbra: .55, denti: .55, pelle: .5, mascella: .75, capelli: 1.25 };
+function centro(z, P) { return { occhi: P.occhioD, naso: P.naso, labbra: P.bocca, denti: P.bocca, pelle: P.guancia, mascella: P.mascella, capelli: P.capelli, sopracciglia: [(P.occhioS[0] + P.occhioD[0]) / 2, (P.occhioS[1] + P.occhioD[1]) / 2 - (P.naso[1] - P.occhioS[1]) * .3] }[z]; }
+function ritaglio(z, s) { // gros plan d’une zone de SA photo
+  const u = src(s); if (!u) return sfondo(z);
+  const P = s.a.punti, R = s.r || .75; if (!P) return `background-image:url('${u}');background-size:cover;background-position:center 35%`;
+  const [cx, cy] = centro(z, P).map(v => v / 100), k = Math.max(1.02, R / 1.3 + .02, Math.min(7, 100 / ((P.destra - P.sinistra) * LARGO[z]))), f = R / (1.3 * k), q = v => Math.min(100, Math.max(0, v * 100)).toFixed(1);
+  return `background-image:url('${u}');background-size:${(k * 100).toFixed(0)}% auto;background-position:${q((cx - .5 / k) / (1 - 1 / k))}% ${q((cy - f / 2) / (1 - f))}%`;
+}
+
+// ---------- Morceaux de page ----------
+let S = { rep: {}, domande: false, sch: null, tab: 'analisi', aperto: {}, via: null, cfr: 50 };
+let scan = null, chat = null, provato = false, fotoOk = false; // en cours, jamais sauvegardés
+const zona = id => ZONES.find(z => z.id === id);
+const testa = (t, p = '', d = '') => `<header class="testa"><div class="ligne"><h1 lang="it">${t}</h1>${d}</div>${p ? `<p class="mou">${p}</p>` : ''}</header>`;
+const btnFoto = (t, c = 'pri') => `<label class="btn ${c}" for="foto">${ic('foto')}${t}</label>`;
+const tache = (x, col, fait) => `<div class="tache"><button class="apri" data-a="apri" data-n="${x.id}" aria-expanded="${!!S.aperto[x.id]}">${ic(x.o)}<b lang="it">${x.i}</b></button><button class="segna" data-a="coche" data-c="${col}" data-n="${x.id}" aria-pressed="${!!fait}" aria-label="${x.i}"><span class="spu">${ic('ok')}</span></button>${S.aperto[x.id] ? `<p class="mou">${x.d}</p>` : ''}</div>`;
+const banda = (h, i, t, d) => `<a class="vetro banda" href="#${h}"><span class="ligne">${ic(i)}<span><span lang="it">${t}</span><br><span class="mou">${d}</span></span></span><span class="fr">${ic('va')}</span></a>`;
+const anello = tn => { const C = 2 * Math.PI * 44; return `<div class="anello"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#f4cda6"/><stop offset=".35" stop-color="#a98cff"/><stop offset="1" stop-color="#d9ccff"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="#2c2935" stroke-width="7"/>${tn ? `<circle cx="50" cy="50" r="44" fill="none" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * tn / 56} ${C}" transform="rotate(-90 50 50)"/>` : ''}</svg><div><span class="num">${Math.round(tn / 56 * 100)}%</span>du programme</div></div>`; };
 
 // ---------- Pages ----------
-let S = { rep: {}, edit: false, forme: null, sch: null };
-const zona = id => ZONES.find(z => z.id === id);
-const tache = (x, col, fait) => `<button class="tache" data-a="coche" data-c="${col}" data-n="${x.id}" aria-pressed="${!!fait}">${ic(x.o)}<span><b lang="it">${x.i}</b><span>${x.d}</span></span><span class="spu">${ic('ok')}</span></button>`;
-
 function pHome() {
-  const p = prof(), ok = complet(p), r = ok && routine(p), s = ok ? serie(r) : 0, j = D('jours')[jour()] || {}, l = ok ? [...r.matin, ...r.soir] : [], f = l.filter(x => j[x.id]).length;
-  return `<div class="eroe"><div class="logo">${STELLA}Glow</div><h1>Ciao</h1><p class="mou">${ok ? (s > 1 ? `${s} jours de suite. Continue comme ça.` : 'Ta peau change en 6 à 8 semaines. Un jour à la fois.') : 'Ton guide pour la peau, le visage et le style.'}</p></div>
-  <div class="tuili">${[['analisi', 'viso', 'Analisi del viso'], ['pelle', 'siero', 'Skincare'], ['capelli', 'capelli', 'Capelli'], ['denti', 'denti', 'Denti'], ['look', 'look', 'Look e stile']].map(([h, i, t]) => `<a class="vetro" href="#${h}">${ic(i)}${t}</a>`).join('')}</div>
-  <a class="vetro banda" href="#salute"><span class="ligne">${ic('salute')}<span>Salute<br><span class="mou">Sommeil, sport, repas</span></span></span><span class="fr">${ic('va')}</span></a>
-  <a class="vetro banda" href="#${ok ? 'piano' : 'analisi'}"><svg class="scia" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1"><stop stop-color="#7d5fe0" stop-opacity="0"/><stop offset=".6" stop-color="#a98cff"/><stop offset="1" stop-color="#f4cda6"/></linearGradient></defs><path d="M0 90C90 84 150 60 200 0 165 66 95 90 0 90z" fill="url(#g1)" opacity=".55"/></svg><span><span class="num" style="font-size:22px">Il tuo piano</span><span class="mou">${ok ? `Aujourd’hui : ${f} sur ${l.length}` : '7 questions, une minute'}</span></span><span class="fr">${ic('va')}</span></a>
-  <a class="vetro banda" href="#fiducia"><span>Fiducia<br><span class="mou">Les rejets, et comment aborder quelqu’un</span></span><span class="fr">${ic('va')}</span></a>
-  <section class="vetro carte piatta"><h2 lang="it">Consiglio del giorno</h2><p>${CONSEILS[Math.round(deIso(jour()) / 864e5) % CONSEILS.length]}</p></section>`;
+  const p = prof(), ok = complet(p), u = ultimo(), r = ok && rout(), s = ok ? serie(r) : 0, j = D('jours')[jour()] || {}, l = ok ? [...r.matin, ...r.soir] : [], f = l.filter(x => j[x.id]).length;
+  return `<div class="eroe"><div class="ligne"><div class="logo">${STELLA}Glow</div>${u && src(u) ? `<a class="avatar" href="#progressi" aria-label="Tes selfies" style="${ritaglio('sopracciglia', u)}"></a>` : ''}</div><h1>Ciao</h1><p class="mou">${u ? esc(u.a.sintesi) : 'Un selfie, et je te dis quoi changer sur ton visage.'}</p></div>
+  ${u ? '' : btnFoto('Fai un selfie')}
+  <a class="vetro banda" href="#${ok ? 'piano' : 'analisi'}"><svg class="scia" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1"><stop stop-color="#7d5fe0" stop-opacity="0"/><stop offset=".6" stop-color="#a98cff"/><stop offset="1" stop-color="#f4cda6"/></linearGradient></defs><path d="M0 90C90 84 150 60 200 0 165 66 95 90 0 90z" fill="url(#g1)" opacity=".55"/></svg><span><span class="num" style="font-size:22px" lang="it">Il tuo piano</span><span class="mou">${ok ? `Aujourd’hui : ${f} sur ${l.length}${s > 1 ? `, ${s} jours de suite` : ''}` : 'Il se crée avec ton selfie'}</span></span><span class="fr">${ic('va')}</span></a>
+  <div class="tuili">${[['analisi', 'viso', 'Analisi del viso'], ['coach', 'coach', 'Coach'], ['pelle', 'siero', 'Skincare'], ['capelli', 'capelli', 'Capelli'], ['look', 'look', 'Look e stile'], ['denti', 'denti', 'Denti'], ['salute', 'salute', 'Salute'], ['fiducia', 'cuore', 'Fiducia']].map(([h, i, t]) => `<a class="vetro" href="#${h}">${ic(i)}<span lang="it">${t}</span></a>`).join('')}</div>
+  ${banda('verita', 'vero', 'Vero o falso', 'Les conseils TikTok, triés')}${banda('prodotti', 'prod', 'Prodotti', 'Quoi demander à la farmacia')}`;
 }
-const viso = () => `<div class="viso"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d9ccff" stroke-width=".7"><path vector-effect="non-scaling-stroke" d="M4 14V7h7M89 7h7v7M4 82v7h7M89 89h7v-7" stroke-width="2"/>${PUNTI.map(([, x, y, h, l]) => `<path vector-effect="non-scaling-stroke" stroke-width="1" d="M${x} ${y}L${l === 's' ? 12 : 88} ${h}"/>`).join('')}</svg>${PUNTI.map(([z, x, y, h, l]) => `<i style="left:${x}%;top:${y}%"></i><a href="#${z}" style="${l === 's' ? 'left' : 'right'}:16px;top:${h}%"><span lang="it">${zona(z).t}</span></a>`).join('')}</div>`;
+const LINEE = { capelli: 's', sopracciglia: 's', pelle: 's', mascella: 's', occhi: 'd', naso: 'd', labbra: 'd' };
+const MODELLO = { capelli: [38, 12], sopracciglia: [41, 38], pelle: [37, 54], mascella: [36, 65], occhi: [63, 42], naso: [52, 51], labbra: [54, 62] };
+function viso(s) {
+  const P = s?.a.punti, c = {}; for (const z in LINEE) c[z] = P ? centro(z, P) : MODELLO[z];
+  const et = {}; for (const lato of ['s', 'd']) { let min = 9; const l = Object.keys(c).filter(z => LINEE[z] === lato).sort((a, b) => c[a][1] - c[b][1]); l.forEach((z, i) => { et[z] = min = Math.min(88 - 15 * (l.length - 1 - i), Math.max(min, c[z][1])); min += 15; }); }
+  const pt = !s || P;
+  return `<div class="viso" style="${s ? `background-image:url('${src(s)}');aspect-ratio:${s.r || .75}` : ''}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d9ccff"><path vector-effect="non-scaling-stroke" d="M4 12V5h7M89 5h7v7M4 84v7h7M89 91h7v-7" stroke-width="2"/>${pt ? Object.keys(c).map(z => `<path vector-effect="non-scaling-stroke" d="M${c[z]}L${LINEE[z] === 's' ? 12 : 88} ${et[z]}"/>`).join('') : ''}</svg>${Object.keys(c).map(z => `${pt ? `<i style="left:${c[z][0]}%;top:${c[z][1]}%"></i>` : ''}<a href="#${z}" style="${LINEE[z] === 's' ? 'left' : 'right'}:16px;top:${et[z]}%"><span lang="it">${zona(z).t}</span></a>`).join('')}</div>`;
+}
 const domande = () => {
   const p = { ...prof(), ...S.rep }, n = QUESTIONS.filter(q => !p[q.id]).length;
-  return QUESTIONS.map(q => `<section class="vetro carte piatta" id="q-${q.id}"><h2>${q.q}</h2>${q.d ? `<p class="mou">${q.d}</p>` : ''}<div class="choix">${q.r.map(([v, t]) => `<button class="btn" data-a="rep" data-q="${q.id}" data-v="${v}" aria-pressed="${p[q.id] === v}">${t}</button>`).join('')}</div></section>`).join('') + `<button class="btn pri" data-a="valider">${n ? `Encore ${n} réponse${n > 1 ? 's' : ''}` : 'Voir mon analyse'}</button>`;
+  return QUESTIONS.map(q => `<section class="vetro carte piatta" id="q-${q.id}"><h2>${q.q}</h2>${q.d ? `<p class="mou">${q.d}</p>` : ''}<div class="choix">${q.r.map(([v, t]) => `<button class="btn" data-a="rep" data-q="${q.id}" data-v="${v}" aria-pressed="${p[q.id] === v}">${t}</button>`).join('')}</div></section>`).join('') + `<button class="btn pri" data-a="valider">${n ? `Encore ${n} réponse${n > 1 ? 's' : ''}` : 'Enregistrer'}</button>`;
 };
+const area = (l, s) => l.map(x => `<a class="area" href="#${x.z}"><i style="${s ? ritaglio(x.z, s) : sfondo(x.z)}"></i><span><b lang="it">${esc(x.t)}</b><span>${esc(x.d)}</span></span></a>`).join('');
+const blocco = (t, i, c, h) => h ? `<section class="vetro carte piatta"><div class="tit ${c}"><span class="spu">${ic(i)}</span><h2 lang="it">${t}</h2></div>${h}</section>` : '';
+const azioni = u => { const f = D('profil').azioni || {}; return u.a.azioni.map((x, i) => { const k = u.id + '-' + i; return `<div class="azione"><i style="${ritaglio(x.z, u)}"></i><div><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p class="mou">${esc(x.d)}</p></div><button class="segna" data-a="azione" data-n="${k}" aria-pressed="${!!f[k]}" aria-label="Fait"><span class="spu">${ic('ok')}</span></button></div>`; }).join(''); };
+const CONSIGLI_FOTO = '<ul class="li"><li>' + ['Face à une fenêtre, en plein jour.', 'Sans filtre, sans lunettes, sans casquette.', 'Téléphone à hauteur des yeux, à bout de bras.'].map(t => ic('ok') + `<span>${t}</span>`).join('</li><li>') + '</li></ul>';
+const PRIVATO = '<p class="mou">Ton selfie est envoyé à Claude pour l’analyse, puis gardé dans ton appli privée. Tu peux le supprimer quand tu veux.</p>';
 function pAnalisi() {
-  const p = prof(), testa = t => `<header class="testa"><h1 lang="it">Analisi del viso</h1><p class="mou">${t}</p></header>`;
-  if (!complet(p) && !charge && !Object.keys(S.rep).length) return testa('Ouverture…') + viso();
-  if (!complet(p) || S.edit) return testa('Touche une zone du visage, ou réponds aux 7 questions pour avoir ton plan.') + viso() + domande();
-  const { f, a } = bilan(p), area = ([z, t, d]) => `<a class="area" href="#${z}"><i style="${sfondo(z)}"></i><span><b lang="it">${t}</b><span>${d}</span></span></a>`;
-  return testa('Touche une zone pour savoir quoi faire.') + viso() +
-    (p.boutons === 'fort' ? '<section class="vetro carte"><h2>Vois un médecin pour les boutons</h2><p class="mou">Nombreux ou douloureux, ils peuvent laisser des cicatrices. Demande au medico di base de t’envoyer chez un dermatologue. En attendant, garde la routine douce.</p></section>' : '') +
-    (f.length ? `<section class="vetro carte piatta"><div class="tit"><span class="spu">${ic('ok')}</span><h2 lang="it">Punti di forza</h2></div>${f.map(area).join('')}</section>` : '') +
-    (a.length ? `<section class="vetro carte piatta"><div class="tit m"><span class="spu">${ic('su')}</span><h2 lang="it">Aree da migliorare</h2></div>${a.map(area).join('')}</section>` : '') +
-    `<p class="mou">Basé sur tes réponses, pas sur une photo. Pas de note : aucune appli ne mesure la beauté.</p><a class="btn pri" href="#piano">Vai al piano</a><button class="btn" data-a="modifier">Changer mes réponses</button>`;
+  if (scan) return testa('Analisi del viso') + `<div class="viso scan" style="background-image:url('${scan.url}');aspect-ratio:${scan.r}">${scan.err ? '' : '<b class="raggio"></b>'}</div>` +
+    (scan.err ? `<section class="vetro carte"><p>${esc(scan.err)}</p><div class="choix l">${scan.ripeti ? '<button class="btn" data-a="riprova">Réessayer</button>' : ''}${btnFoto('Autre photo', '')}<button class="btn" data-a="ferma">Fermer</button></div></section>` : `<section class="vetro carte"><h2>Je regarde ton visage…</h2><p class="mou">Ça prend souvent moins d’une minute. Si Claude te demande l’autorisation, accepte.</p><button class="btn" data-a="ferma">Arrêter</button></section>`);
+  if (S.domande) return testa('Le tue risposte', 'Corrige ce qui n’est pas juste, ton plan s’adapte.') + domande();
+  const p = prof(), u = ultimo();
+  if (!u) return testa('Analisi del viso') + viso() + (complet(p) ? (b => { const l = m => m.map(([z, t, d]) => ({ z, t, d })); return blocco('Punti di forza', 'ok', '', area(l(b.f))) + blocco('Aree da migliorare', 'su', 'm', area(l(b.a))); })(bilan(pieno(p))) : '') +
+    `<section class="vetro carte"><h2>Ton selfie</h2>${CONSIGLI_FOTO}${provato && !fotoOk ? '<p>L’analyse de photo ne marche pas ici. Ouvre l’appli depuis Claude, ou réponds aux questions.</p>' : btnFoto('Fai un selfie') + PRIVATO}<button class="btn" data-a="domande">${complet(p) ? 'Changer mes réponses' : 'Faire sans photo'}</button></section>`;
+  const a = u.a, vecchio = entre(u.d, jour());
+  return testa('Analisi del viso', `Selfie du ${dataFr(u.d)}. Touche une zone.`) + viso(u) +
+    `<div class="tabs">${[['analisi', 'Analisi'], ['consigli', 'Consigli']].map(([k, t]) => `<button data-a="tab" data-v="${k}" aria-pressed="${S.tab === k}" lang="it">${t}</button>`).join('')}</div>` +
+    (S.tab === 'analisi' ? `${a.sintesi ? `<p class="sint">${esc(a.sintesi)}</p>` : ''}${a.cambi.length ? blocco('Cosa è cambiato', 'su', '', `<ul class="li">${a.cambi.map(x => `<li>${ic('ok')}<span>${esc(x)}</span></li>`).join('')}</ul>`) : ''}` + blocco('Punti di forza', 'ok', '', area(a.forza, u)) + blocco('Aree da migliorare', 'su', 'm', area(a.aree, u)) + '<button class="btn pri" data-a="tab" data-v="consigli" data-su="1">Voir mes 3 actions</button>'
+      : `<section class="vetro carte"><h2 lang="it">Le tue 3 azioni</h2>${azioni(u)}</section>${a.taglio.d ? `<section class="vetro carte"><h2 lang="it">Il tuo taglio</h2><p>${esc(a.taglio.d)}</p>${a.taglio.frase ? `<h3>À dire au coiffeur</h3><p class="it" lang="it">${esc(a.taglio.frase)}</p><button class="btn" data-a="copier" data-t="${esc(a.taglio.frase)}">Copier la phrase</button>` : ''}</section>` : ''}<a class="btn pri" href="#piano">Vai al piano</a>`) +
+    `<div class="choix l">${btnFoto(vecchio >= 6 ? 'Selfie de la semaine' : 'Nouveau selfie', '')}<button class="btn" data-a="domande">Corriger mon profil</button></div><p class="mou">L’IA peut se tromper, surtout si la lumière est mauvaise. Pour un problème de peau, montre-le à un médecin.</p>`;
 }
 function pPiano() {
-  const p = prof(), testa = '<header class="testa"><h1 lang="it">Il tuo piano</h1>';
-  if (!complet(p)) return testa + `<p class="mou">${charge ? 'Réponds d’abord aux 7 questions : ton plan en dépend.' : 'Ouverture…'}</p></header>` + (charge ? '<a class="btn pri" href="#analisi">Répondre aux questions</a>' : '');
-  const r = routine(p), j = D('jours')[jour()] || {}, sm = D('semaines'), w = sm[lundi()] || {}, deb = deIso(p.debut || jour()), n = Math.max(1, Math.round((deIso(jour()) - deb) / 864e5) + 1);
-  const h = new Date().getHours(), sch = S.sch || (h >= 16 || h < 4 ? 'soir' : 'matin'), sem = sch === 'semaine', l = r[sch], o = sem ? w : j, fatti = l.filter(x => o[x.id]).length;
-  let tn = 0; for (let k = 0; k < Math.min(n, 56); k++) if (tenu(iso(plus(deb, k)), r)) tn++;
-  const pc = Math.round(tn / 56 * 100), C = 2 * Math.PI * 44, m = Math.min(n, 14), pts = Array.from({ length: m }, (_, k) => [m === 1 ? 6 : 6 + k * 288 / (m - 1), 84 - 72 * part(jour(k - m + 1), r)]), der = pts[m - 1];
-  const avis = Object.entries(sm).filter(([, v]) => v.avis).sort((a, b) => b[0].localeCompare(a[0]));
-  return testa + `<p class="mou">Jour ${n}${n <= 56 ? ' sur 56' : ''}. La peau change en 6 à 8 semaines.</p></header>
-  <div class="schede">${[['matin', 'Mattina', r.matin, j], ['soir', 'Sera', r.soir, j], ['semaine', 'Settimana', r.semaine, w]].map(([k, t, x, y]) => `<button data-a="scheda" data-v="${k}" aria-pressed="${k === sch}"><span lang="it">${t}</span><small>${x.filter(i => y[i.id]).length} sur ${x.length}</small></button>`).join('')}</div>
-  <section class="vetro carte"><div class="ligne"><h2 lang="it">${sem ? 'Questa settimana' : 'Routine di oggi'}</h2><span class="mou">${fatti}/${l.length}</span></div><div>${l.map(x => tache(x, sem ? 'semaines' : 'jours', o[x.id])).join('')}</div></section>
-  <section class="vetro carte"><div class="prog"><div class="anello"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#f4cda6"/><stop offset=".35" stop-color="#a98cff"/><stop offset="1" stop-color="#d9ccff"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="#2c2935" stroke-width="7"/>${tn ? `<circle cx="50" cy="50" r="44" fill="none" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * tn / 56} ${C}" transform="rotate(-90 50 50)"/>` : ''}</svg><div><span class="num">${pc}%</span>du programme</div></div>
-  <div><h2 lang="it">Progressi</h2><p class="mou">${tn} jour${tn > 1 ? 's' : ''} tenu${tn > 1 ? 's' : ''} sur 56. Un jour compte dès la moitié de la routine.</p></div></div>
-  <svg class="curva" viewBox="0 0 300 92" role="img" aria-label="Part de la routine faite, ${m} derniers jours"><defs><linearGradient id="g3" x2="0" y2="1"><stop stop-color="#a98cff" stop-opacity=".6"/><stop offset="1" stop-color="#a98cff" stop-opacity="0"/></linearGradient></defs><path d="M6 84H294" stroke="#36333f"/>${m > 1 ? `<path d="M${pts.map(q => q.join(' ')).join('L')}L${der[0]} 84L6 84z" fill="url(#g3)"/><path d="M${pts.map(q => q.join(' ')).join('L')}" fill="none" stroke="#c5b0ff" stroke-width="2" stroke-linejoin="round"/>` : ''}${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#efe9ff"/>`).join('')}</svg><p class="mou">${m > 1 ? `Ta routine sur les ${m} derniers jours` : 'Ta courbe commence aujourd’hui'}</p></section>
-  <section class="vetro carte piatta"><h2>Ta peau, comparée à la semaine dernière ?</h2><div class="choix l">${[['mieux', 'Mieux'], ['pareil', 'Pareil'], ['pire', 'Pire']].map(([v, t]) => `<button class="btn" data-a="avis" data-v="${v}" aria-pressed="${w.avis === v}">${t}</button>`).join('')}</div>${w.avis === 'pire' ? `<p class="mou">${p.boutons !== 'non' ? 'Un gel anti-boutons peut empirer un peu les choses au début. Si ça brûle ou si ça pèle beaucoup, arrête-le quelques jours.' : 'Arrête le dernier produit ajouté.'} Garde seulement nettoyant et crème. Si ça gonfle ou si ça dure, vois un médecin.</p>` : ''}${n >= 56 && avis.length && avis[0][1].avis !== 'mieux' ? '<p>Après 8 semaines sans vrai mieux, passe voir un médecin ou un dermatologue.</p>' : ''}</section>
-  <p class="mou" id="etat">${txtEtat}</p>`;
+  const p = prof(), u = ultimo();
+  if (!complet(p)) return testa('Il tuo piano', charge ? 'Il se crée avec ton selfie.' : 'Ouverture…') + (charge ? `<section class="vetro carte">${CONSIGLI_FOTO}${btnFoto('Fai un selfie')}<button class="btn" data-a="domande">Faire sans photo</button></section>` : '');
+  const r = rout(), j = D('jours')[jour()] || {}, w = D('semaines')[lundi()] || {}, n = Math.max(1, entre(p.debut || jour(), jour()) + 1), h = new Date().getHours(), sch = S.sch || (h >= 16 || h < 4 ? 'soir' : 'matin'), sem = sch === 'semaine', l = r[sch], o = sem ? w : j;
+  return testa('Il tuo piano', `Jour ${n}${n <= 56 ? ' sur 56' : ''}. Touche une ligne pour voir comment faire.`) +
+    `<div class="schede">${[['matin', 'Mattina', r.matin, j], ['soir', 'Sera', r.soir, j], ['semaine', 'Settimana', r.semaine, w]].map(([k, t, x, y]) => `<button data-a="scheda" data-v="${k}" aria-pressed="${k === sch}"><span lang="it">${t}</span><small>${x.filter(i => y[i.id]).length} sur ${x.length}</small></button>`).join('')}</div>
+  <section class="vetro carte"><div class="ligne"><h2 lang="it">${sem ? 'Questa settimana' : 'Routine di oggi'}</h2><span class="mou">${l.filter(x => o[x.id]).length}/${l.length}</span></div><div>${l.map(x => tache(x, sem ? 'semaines' : 'jours', o[x.id])).join('')}</div></section>` +
+    (p.sensible ? '' : '<section class="vetro carte piatta"><h2>Ta peau rougit ou pique facilement ?</h2><p class="mou">La photo ne peut pas le voir, et ça change ta routine.</p><div class="choix l"><button class="btn" data-a="sensibile" data-v="oui">Oui</button><button class="btn" data-a="sensibile" data-v="non">Non</button></div></section>') +
+    (u ? `<section class="vetro carte"><h2 lang="it">Le tue 3 azioni</h2>${azioni(u)}</section>` : '') +
+    (p.boutons === 'fort' ? '<section class="vetro carte piatta"><h2>Vois un médecin pour les boutons</h2><p class="mou">Nombreux ou douloureux, ils peuvent laisser des cicatrices. Demande au medico di base de t’envoyer chez un dermatologue.</p></section>' : '') + banda('prodotti', 'prod', 'Prodotti', 'Ce qu’il te faut pour cette routine') + `<p class="mou" id="etat">${esc(txtEtat)}</p>`;
+}
+function pProgressi() {
+  const p = prof(), l = selfie(), v = l.filter(src), ok = complet(p), r = ok && rout(), u = ultimo();
+  let suivi = '';
+  if (ok) {
+    const deb = deIso(p.debut || jour()), n = Math.max(1, entre(p.debut || jour(), jour()) + 1), m = Math.min(n, 14); let tn = 0; for (let k = 0; k < Math.min(n, 56); k++) if (tenu(iso(plus(deb, k)), r)) tn++;
+    const pts = Array.from({ length: m }, (_, k) => [m === 1 ? 6 : 6 + k * 288 / (m - 1), 84 - 72 * part(jour(k - m + 1), r)]), der = pts[m - 1], d = pts.map(q => q.join(' ')).join('L');
+    suivi = `<section class="vetro carte"><div class="prog">${anello(tn)}<div><h2 lang="it">La tua routine</h2><p class="mou">${tn} jour${tn > 1 ? 's' : ''} tenu${tn > 1 ? 's' : ''} sur 56. Un jour compte dès la moitié des cases.</p></div></div><svg class="curva" viewBox="0 0 300 92" role="img" aria-label="Part de la routine faite, ${m} derniers jours"><defs><linearGradient id="g3" x2="0" y2="1"><stop stop-color="#a98cff" stop-opacity=".6"/><stop offset="1" stop-color="#a98cff" stop-opacity="0"/></linearGradient></defs><path d="M6 84H294" stroke="#36333f"/>${m > 1 ? `<path d="M${d}L${der[0]} 84L6 84z" fill="url(#g3)"/><path d="M${d}" fill="none" stroke="#c5b0ff" stroke-width="2" stroke-linejoin="round"/>` : ''}${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#efe9ff"/>`).join('')}</svg><p class="mou">${m > 1 ? `Tes ${m} derniers jours` : 'Ta courbe commence aujourd’hui'}</p></section>`;
+  }
+  const pr = v[0], du = v[v.length - 1], manca = u ? 7 - entre(u.d, jour()) : 0;
+  return testa('Progressi', v.length ? 'Même endroit, même lumière : la comparaison sera juste.' : 'Fais ton premier selfie. La semaine prochaine, tu verras la différence.') +
+    (v.length > 1 && pr.d !== du.d ? `<section class="vetro carte"><h2 lang="it">Prima e dopo</h2><div class="cfr" style="--x:${S.cfr}%"><i style="background-image:url('${src(du)}')"></i><i class="p" style="background-image:url('${src(pr)}')"></i><span>${dataFr(pr.d)}</span><span class="d">${dataFr(du.d)}</span></div><input type="range" id="cfr" min="0" max="100" value="${S.cfr}" aria-label="Avant et après"></section>` : '') +
+    (v.length ? `<section class="vetro carte"><h2 lang="it">I tuoi selfie</h2><div class="griglia">${[...v].reverse().map(s => `<div><i style="background-image:url('${src(s)}');background-size:cover;background-position:center 30%"></i>${dataFr(s.d)}<button class="lk" data-a="elimina" data-n="${esc(s.id)}">${S.via === s.id ? 'Confirmer' : 'Supprimer'}</button></div>`).join('')}</div><p class="mou">${manca > 0 ? `Prochain selfie dans ${manca} jour${manca > 1 ? 's' : ''}. La peau change lentement, plus souvent ne sert à rien.` : 'C’est le jour du selfie.'}</p></section>` : '') + (manca > 0 ? '' : btnFoto(v.length ? 'Selfie de la semaine' : 'Fai un selfie')) + suivi;
+}
+const CHIPS = ['J’ai un date ce soir, je fais quoi ?', 'J’ai un gros bouton, je fais quoi ?', 'Comment aborder quelqu’un sans être lourd ?', 'Je me suis fait rejeter, comment je rebondis ?'];
+const storia = () => (D('profil').coach?.m || []).filter(x => x && typeof x.t === 'string');
+function pCoach() {
+  const m = storia();
+  return testa('Coach', m.length ? '' : 'Demande-moi ce que tu veux : peau, barbe, style, confiance.', m.length && !chat ? '<button class="lk" data-a="svuota">Effacer</button>' : '') +
+    `<div class="msgs" id="msgs">${m.map(x => `<p class="msg ${x.r === 'u' ? 'io' : ''}">${esc(x.t)}</p>`).join('')}${chat ? `<p class="msg" id="viva">${esc(chat.t || 'Je réfléchis…')}</p>` : ''}</div>` +
+    (m.length || chat ? '' : `<div class="choix">${CHIPS.map(c => `<button class="btn" data-a="chiedi" data-t="${esc(c)}">${c}</button>`).join('')}</div>`) +
+    (provato && !sample ? '<p class="mou">Le coach ne marche pas ici. Ouvre l’appli depuis Claude.</p>' : `<form class="scrivi" id="fc"><textarea id="testo" rows="1" maxlength="800" placeholder="Écris ta question" aria-label="Ta question">${esc(S.bozza || '')}</textarea>${chat ? `<button type="button" class="tondo" data-a="zitto" aria-label="Arrêter">${ic('non')}</button>` : `<button class="tondo" aria-label="Envoyer">${ic('invia')}</button>`}</form>`);
 }
 function pZona(z) {
-  const p = prof(), li = (l, c, i) => `<ul class="li ${c}">${l.map(x => `<li>${ic(i)}<span>${x}</span></li>`).join('')}</ul>`, f = FORMES.find(x => x.id === (S.forme || p.forme));
-  return `<div class="foto" style="${sfondo(z.id)}"><a class="ret" href="#analisi">${ic('ret')}Viso</a><div><h1 lang="it">${z.t}</h1><p>${z.q}</p></div></div><p>${z.v}</p>` +
-    (z.id === 'capelli' ? `<section class="vetro carte"><h2>La forme de ton visage</h2><p class="mou">Cheveux tirés en arrière, face au miroir.</p><div class="choix l">${FORMES.map(x => `<button class="btn" data-a="forme" data-v="${x.id}" aria-pressed="${f === x}">${x.t}</button>`).join('')}</div>${f ? `<p>${f.c} ${f.b}</p><h3>À dire au coiffeur</h3><p class="it" lang="it">${f.i}</p><button class="btn" data-a="copier" data-t="${esc(f.i)}">Copier la phrase</button>` : ''}</section>` : '') +
-    `<section class="vetro carte"><h2 lang="it">Cosa fare</h2>${li(z.f, '', 'ok')}</section><section class="vetro carte piatta"><h2 lang="it">Da evitare</h2>${li(z.e, 'non', 'non')}</section>` +
-    (z.id === 'pelle' && p.teint === 'fonce' ? '<section class="vetro carte piatta"><h2>Pour ton teint</h2><p>Sur une peau foncée, une irritation laisse plus facilement une tache. Va doucement avec le gel anti-boutons, et ne perce rien. Pour les taches qui restent, un dermatologue a de bons traitements.</p></section>' : '') +
-    (z.id === 'mascella' && p.barbe !== 'non' ? '<section class="vetro carte piatta"><h2>Boutons de rasage ?</h2><p>Rase après la douche, dans le sens du poil, sans tendre la peau. S’ils restent, laisse pousser une barbe courte : tu devrais en voir moins en un mois. S’ils durent, vois un dermatologue.</p></section>' : '') +
-    (z.n ? `<section class="vetro carte"><p>${z.n}</p></section>` : '') +
-    `<h2 lang="it">Altre zone</h2><div class="griglia">${ZONES.filter(x => x !== z).map(x => `<a href="#${x.id}"><i style="${sfondo(x.id)}"></i><span lang="it">${x.t}</span></a>`).join('')}</div>`;
+  const p = prof(), u = ultimo(), su = u ? [...u.a.aree, ...u.a.forza].filter(x => x.z === z.id) : [], az = u ? u.a.azioni.filter(x => x.z === z.id) : [], li = (l, c, i) => `<ul class="li ${c}">${l.map(x => `<li>${ic(i)}<span>${x}</span></li>`).join('')}</ul>`, f = FORMES.find(x => x.id === p.forme);
+  return `<div class="foto" style="${sfondo(z.id)}"><a class="ret" href="#analisi">${ic('ret')}Viso</a><div><h1 lang="it">${z.t}</h1><p>${z.q}</p></div></div>` +
+    (su.length || az.length ? `<section class="vetro carte"><h2 lang="it">Su di te</h2>${area(su, u)}${az.map(x => `<div><b>${esc(x.t)}</b><p class="mou">${esc(x.d)}</p></div>`).join('')}</section>` : '') +
+    (z.id === 'capelli' ? `<section class="vetro carte"><h2>La forme de ton visage</h2><div class="choix l">${FORMES.map(x => `<button class="btn" data-a="forme" data-v="${x.id}" aria-pressed="${f === x}">${x.t}</button>`).join('')}</div>${f ? `<p>${f.c} ${f.b}</p><h3>À dire au coiffeur</h3><p class="it" lang="it">${f.i}</p><button class="btn" data-a="copier" data-t="${esc(f.i)}">Copier la phrase</button>` : ''}</section>` : '') +
+    `<section class="vetro carte"><h2 lang="it">Cosa fare</h2>${li(z.f.slice(0, 3), '', 'ok')}</section>${z.n ? `<section class="vetro carte piatta"><p>${z.n}</p></section>` : ''}
+    <details class="vetro carte piatta"><summary>${ic('giu')}Tout savoir</summary><p>${z.v}</p>${li(z.f.slice(3), '', 'ok')}<h3 lang="it">Da evitare</h3>${li(z.e, 'non', 'non')}${z.id === 'pelle' && p.teint === 'fonce' ? '<p>Sur une peau foncée, une irritation laisse plus facilement une tache : va doucement avec le gel anti-boutons, et ne perce rien.</p>' : ''}${z.id === 'mascella' ? '<p>Boutons de rasage ? Rase après la douche, dans le sens du poil, sans tendre la peau. S’ils durent, vois un dermatologue.</p>' : ''}</details>
+    <button class="btn" data-a="chiedi" data-t="${esc('Donne-moi ton meilleur conseil pour : ' + { pelle: 'ma peau', mascella: 'ma mâchoire', sopracciglia: 'mes sourcils', occhi: 'mon regard', naso: 'mon nez', labbra: 'mes lèvres', capelli: 'mes cheveux', denti: 'mes dents', look: 'mon style', salute: 'mon énergie', fiducia: 'ma confiance' }[z.id])}">${ic('coach')}Demander au coach</button>`;
 }
-const pVerita = () => `<header class="testa"><h1 lang="it">Vero o falso</h1><p class="mou">Les conseils looksmaxxing de TikTok, triés.</p></header>${MYTHES.map(([g, t, d]) => `<section class="vetro carte piatta" style="gap:6px"><p class="verd ${g}" lang="it">${VERDICT[g]}</p><h2>${t}</h2><p class="mou">${d}</p></section>`).join('')}<section class="vetro carte piatta"><h2 lang="it">Fonti</h2><div class="src">${SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="mou">Conseils généraux, décembre 2026. Ils ne remplacent pas un médecin.</p></section>`;
+const pVerita = () => testa('Vero o falso', 'Touche un conseil pour savoir pourquoi.') + MYTHES.map(([g, t, d]) => `<details class="vetro carte piatta mito"><summary><span><span class="verd ${g}" lang="it">${VERDICT[g]}</span><b>${t}</b></span>${ic('giu')}</summary><p class="mou">${d}</p></details>`).join('') + `<details class="vetro carte piatta"><summary>${ic('giu')}Sources</summary><div class="src">${SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="mou">Conseils généraux, décembre 2026. Ils ne remplacent pas un médecin.</p></details>`;
 const phrase = x => x.i + (x.id === 'p3' && prof().teint === 'fonce' ? ', invisibile, senza scia bianca' : '');
 function pProdotti() {
   const p = prof(), ok = complet(p), a = D('profil').achats || {}, l = PRODUITS.filter(x => x.g === 'base' || x.g === 'plus' || (x.g === 'boutons' && ok && p.boutons !== 'non') || (x.g === 'barbe' && p.barbe === 'courte') || (x.g === 'rase' && p.barbe === 'rase'));
-  const bloc = (t, d, g) => { const m = l.filter(x => g.includes(x.g)); return m.length ? `<section class="vetro carte"><h2 lang="it">${t}</h2><p class="mou">${d}</p><div>${m.map(x => `<button class="tache" data-a="achat" data-n="${x.id}" aria-pressed="${!!a[x.id]}">${ic(x.o)}<span><b>${x.t}</b><span class="it" lang="it">${phrase(x)}</span><span>${x.w}</span></span><span class="spu">${ic('ok')}</span></button>`).join('')}</div></section>` : ''; };
-  return `<header class="testa"><h1 lang="it">Prodotti</h1><p class="mou">En violet, la phrase à dire à la farmacia. Coche ce que tu as déjà.</p></header>` + bloc('Prima questi tre', 'Ils font presque tout le travail. Le supermarché en a aussi, et une petite marque suffit.', ['base']) + bloc('Contro i brufoli', 'À ajouter après deux semaines de routine de base.', ['boutons']) + bloc('Dopo, con calma', 'Un à la fois.', ['barbe', 'rase', 'plus']) +
+  const bloc = (t, d, g) => { const m = l.filter(x => g.includes(x.g)); return m.length ? `<section class="vetro carte"><h2 lang="it">${t}</h2><p class="mou">${d}</p><div>${m.map(x => `<div class="tache"><button class="apri" data-a="apri" data-n="${x.id}" aria-expanded="${!!S.aperto[x.id]}">${ic(x.o)}<b>${x.t}</b></button><button class="segna" data-a="achat" data-n="${x.id}" aria-pressed="${!!a[x.id]}" aria-label="J’ai déjà : ${x.t}"><span class="spu">${ic('ok')}</span></button><p class="it" lang="it">${phrase(x)}</p>${S.aperto[x.id] ? `<p class="mou">${x.w}</p>` : ''}</div>`).join('')}</div></section>` : ''; };
+  return testa('Prodotti', 'En violet, la phrase à dire à la farmacia. Coche ce que tu as déjà.') + bloc('Prima questi tre', 'Une petite marque du supermarché suffit.', ['base']) + bloc('Contro i brufoli', 'À ajouter après deux semaines de routine de base.', ['boutons']) + bloc('Dopo, con calma', 'Un à la fois.', ['barbe', 'rase', 'plus']) +
     `<button class="btn pri" data-a="copier" data-t="${esc(l.filter(x => !a[x.id]).map(x => '- ' + phrase(x)).join('\n'))}">Copier ma liste en italien</button>`;
 }
 
-// ---------- Navigation et actions ----------
-const NAV = [['home', 'Home', 'home', pHome], ['piano', 'Piano', 'piano', pPiano], ['analisi', 'Analisi', '', pAnalisi], ['verita', 'Verità', 'vero', pVerita], ['prodotti', 'Prodotti', 'prod', pProdotti]];
-function aller(haut = true) {
-  const h = location.hash.slice(1), z = zona(h), pg = NAV.find(n => n[0] === h) || NAV[0], foc = document.activeElement?.dataset, y = scrollY;
-  vue.innerHTML = z ? pZona(z) : pg[3]();
-  $('nav').innerHTML = NAV.map(([r, t, i]) => `<a href="#${r}" ${(z ? 'analisi' : pg[0]) === r ? 'aria-current="page"' : ''}>${i ? ic(i) : `<span class="sfera">${STELLA}</span>`}${t}</a>`).join('');
-  scrollTo(0, haut ? 0 : y);
-  if (!haut && foc?.a) [...vue.querySelectorAll('[data-a]')].find(b => ['a', 'n', 'v', 'q', 'c'].every(k => b.dataset[k] === foc[k]))?.focus({ preventScroll: true });
+// ---------- Analyse d’un selfie ----------
+const carica = u => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; });
+async function prepara(file) { // JPEG léger, dans le bon sens, sans les infos cachées de la photo (lieu, appareil)
+  const u = URL.createObjectURL(file); let i;
+  try { i = await carica(u); } finally { setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  const k = Math.min(1, 1500 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+  c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86)); if (!blob) throw 0;
+  return { blob, r: +(c.width / c.height).toFixed(3), url: URL.createObjectURL(blob) };
 }
-const rafraichir = () => aller(false);
-let tb; const dire = t => { const b = $('bulle'); b.textContent = t; b.hidden = false; clearTimeout(tb); tb = setTimeout(() => { b.hidden = true; }, 2200); };
+async function analizza(f) {
+  const ctl = new AbortController(), io = scan = { ...f, ctl }; mostra('analisi');
+  const fallo = (err, ripeti) => { if (scan === io) { scan = { ...f, err, ripeti }; aller(false); } };
+  const inizio = Date.now(); while (!provato && Date.now() - inizio < 15000) await new Promise(r => setTimeout(r, 200));
+  if (!fotoOk) return fallo(ERRORI.images_unavailable, true);
+  const v = ultimo(); let prima = null;
+  if (v && src(v)) try { prima = await (await fetch(src(v))).blob(); if (!/^image\//.test(prima.type)) prima = null; } catch {}
+  if (ctl.signal.aborted) return;
+  let a;
+  try { a = controllo(await sample.json(consigne(prima ? JSON.stringify({ aree: v.a.aree, azioni: v.a.azioni.map(x => x.t) }) : ''), { images: prima ? [prima, f.blob] : [f.blob], signal: ctl.signal, cache: false })); }
+  catch (e) { return e?.code === 'cancelled' ? null : fallo(e?.code === 'invalid_json' ? 'La réponse est arrivée coupée. Réessaie.' : errore(e), true); }
+  if (scan !== io) return;
+  if (!a) return fallo('L’analyse n’était pas complète. Réessaie.', true);
+  if (!a.ok) return fallo(a.motivo, false);
+  const id = 's' + Date.now(), { peau, boutons, barbe, teint, forme } = a, p = prof(); urls[id] = f.url; scan = null; S.tab = 'analisi';
+  ecrire('profil', 'moi', { peau, boutons, barbe, teint, ...(forme ? { forme } : {}), ...(p.debut ? {} : { debut: jour() }) });
+  ecrire('selfie', id, { d: jour(), r: f.r, a }); mostra('analisi');
+  if (!assets) return dire('Analyse gardée, mais pas la photo');
+  try { const x = await assets.upload(f.blob, { type: 'image/jpeg' }); ecrire('selfie', id, { img: x.id }); dire('Analyse enregistrée'); } catch { dire('Analyse gardée, mais pas la photo'); }
+}
+$('foto').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (scan?.ctl) scan.ctl.abort(); try { analizza(await prepara(f)); } catch { dire('Cette photo ne s’ouvre pas. Essaie un selfie normal.'); } });
+
+// ---------- Coach ----------
+async function chiedi(t) {
+  t = t.trim(); if (!t || chat) return;
+  if (!sample) return dire(provato ? 'Ouvre l’appli depuis Claude' : 'Un instant, ça se connecte');
+  const p = pieno(prof()), u = ultimo(), ctl = new AbortController(), m = [...storia(), { r: 'u', t }].slice(-20), io = chat = { t: '', ctl }; S.bozza = '';
+  ecrire('profil', 'coach', { m }); mostra('coach'); setTimeout(fondo, 60);
+  const ctx = complet(p) ? JSON.stringify({ peau: p.peau, boutons: p.boutons, sensible: p.sensible, barbe: p.barbe, forme_visage: p.forme, ...(u ? { dernier_selfie: u.d, a_ameliorer: u.a.aree, points_forts: u.a.forza, actions: u.a.azioni.map(x => x.t) } : {}) }) : 'rien pour le moment.';
+  const parla = r => { if (chat === io) chat = null; if (r && storia().slice(-1)[0]?.r === 'u') ecrire('profil', 'coach', { m: [...storia(), { r: 'a', t: r }] }); if (location.hash === '#coach') { aller(false); fondo(); } };
+  try { const { text } = await sample([{ role: 'user', content: coachRegole(ctx) }, ...m.map(x => ({ role: x.r === 'u' ? 'user' : 'assistant', content: x.t }))], { cache: false, signal: ctl.signal, onText: ({ text }) => { io.t = text; if ($('viva') && chat === io) { $('viva').textContent = text; fondo(); } } }); parla(text); }
+  catch (e) { parla(e?.text || ''); if (e?.code !== 'cancelled') dire(errore(e)); }
+}
+const fondo = () => scrollTo(0, document.documentElement.scrollHeight);
+
+// ---------- Navigation et actions ----------
+const NAV = [['home', 'Home', 'home', pHome], ['piano', 'Piano', 'piano', pPiano], ['analisi', 'Analisi', '', pAnalisi], ['coach', 'Coach', 'coach', pCoach], ['progressi', 'Progressi', 'prog', pProgressi]], ALTRE = { verita: pVerita, prodotti: pProdotti };
+const mostra = h => { if (location.hash.slice(1) === h) aller(); else location.hash = h; };
+function aller(haut = true) {
+  const h = location.hash.slice(1), z = zona(h), pg = NAV.find(n => n[0] === h) || NAV[0], foc = document.activeElement, fd = foc?.dataset, fi = vue.contains(foc) ? foc.id : '', sel = foc?.selectionStart, y = scrollY, aperti = haut ? [] : [...vue.querySelectorAll('details')].map(d => d.open);
+  vue.innerHTML = z ? pZona(z) : ALTRE[h] ? ALTRE[h]() : pg[3]();
+  $('nav').innerHTML = NAV.map(([r, t, i]) => `<a href="#${r}" ${(z ? 'analisi' : ALTRE[h] ? '' : pg[0]) === r ? 'aria-current="page"' : ''}>${i ? ic(i) : `<span class="sfera">${STELLA}</span>`}${t}</a>`).join('');
+  vue.querySelectorAll('details').forEach((d, i) => { if (aperti[i]) d.open = true; });
+  scrollTo(0, haut ? 0 : y);
+  if (haut) return;
+  if (fi && $(fi)) { $(fi).focus({ preventScroll: true }); try { $(fi).setSelectionRange(sel, sel); } catch {} }
+  else if (fd?.a) [...vue.querySelectorAll('[data-a]')].find(b => ['a', 'n', 'v', 'q', 'c'].every(k => b.dataset[k] === fd[k]))?.focus({ preventScroll: true });
+}
+const rafraichir = () => { if (document.activeElement?.id !== 'cfr') aller(false); };
+let tb; const dire = t => { const b = $('bulle'); b.textContent = t; b.hidden = false; clearTimeout(tb); tb = setTimeout(() => { b.hidden = true; }, 2600); };
 const ACT = {
   rep: d => { S.rep[d.q] = d.v; aller(false); },
   valider: () => {
     const p = { ...prof(), ...S.rep }, q = QUESTIONS.find(x => !p[x.id]);
     if (q) { $('q-' + q.id).scrollIntoView({ block: 'center' }); return dire('Il manque cette réponse'); }
-    ecrire('profil', 'moi', { ...S.rep, ...(prof().debut ? {} : { debut: jour() }) }); S.rep = {}; S.edit = false; aller(); dire('Ton plan est prêt');
+    ecrire('profil', 'moi', { ...S.rep, ...(prof().debut ? {} : { debut: jour() }) }); S.rep = {}; S.domande = false; mostra('piano'); dire('Ton plan est prêt');
   },
-  modifier: () => { S.edit = true; aller(false); $('q-peau').scrollIntoView(); },
+  domande: () => { S.domande = true; mostra('analisi'); },
+  tab: d => { S.tab = d.v; aller(false); if (d.su) vue.querySelector('.tabs').scrollIntoView(); },
   scheda: d => { S.sch = d.v; aller(false); },
+  apri: d => { S.aperto[d.n] = !S.aperto[d.n]; aller(false); },
   coche: d => { const id = d.c === 'jours' ? jour() : lundi(); ecrire(d.c, id, { [d.n]: D(d.c)[id]?.[d.n] ? 0 : 1 }); aller(false); },
-  avis: d => { ecrire('semaines', lundi(), { avis: d.v }); aller(false); },
-  forme: d => { S.forme = d.v; ecrire('profil', 'moi', { forme: d.v }); aller(false); },
+  azione: d => { ecrire('profil', 'azioni', { [d.n]: D('profil').azioni?.[d.n] ? 0 : 1 }); aller(false); },
   achat: d => { ecrire('profil', 'achats', { [d.n]: D('profil').achats?.[d.n] ? 0 : 1 }); aller(false); },
+  forme: d => { ecrire('profil', 'moi', { forme: d.v }); aller(false); },
+  sensibile: d => { ecrire('profil', 'moi', { sensible: d.v }); aller(false); },
+  ferma: () => { scan?.ctl?.abort(); scan = null; aller(); },
+  riprova: () => analizza({ blob: scan.blob, r: scan.r, url: scan.url }),
+  chiedi: d => chiedi(d.t), zitto: () => chat?.ctl.abort(),
+  svuota: () => { ecrire('profil', 'coach', { m: [] }); aller(); },
+  elimina: async d => {
+    if (S.via !== d.n) { S.via = d.n; return aller(false); }
+    const s = D('selfie')[d.n], k = 'selfie/' + d.n; S.via = null;
+    try { await files[k]; if (s?.img && assets) await assets.delete(s.img); if (db) await db.doc(k).delete(); lib(k); delete serveur.selfie[d.n]; delete urls[d.n]; dire('Selfie supprimé'); } catch { dire('Suppression impossible pour le moment. Réessaie.'); }
+    aller(false);
+  },
   copier: async d => { if (!d.t) return dire('Tu as déjà tout'); try { await navigator.clipboard.writeText(d.t); dire('Copié'); } catch { dire('Copie impossible ici'); } },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a]({ ...b.dataset }); });
-addEventListener('hashchange', () => { S.edit = false; aller(); });
+vue.addEventListener('input', e => { if (e.target.id === 'cfr') { S.cfr = +e.target.value; vue.querySelector('.cfr').style.setProperty('--x', S.cfr + '%'); } if (e.target.id === 'testo') { S.bozza = e.target.value; e.target.style.height = 'auto'; e.target.style.height = Math.min(140, e.target.scrollHeight + 2) + 'px'; } });
+vue.addEventListener('submit', e => { e.preventDefault(); chiedi($('testo').value); });
+addEventListener('hashchange', () => { if (location.hash !== '#analisi') S.domande = false; S.via = null; aller(); });
 let vu = jour(); document.addEventListener('visibilitychange', () => { if (!document.hidden && jour() !== vu) { vu = jour(); S.sch = null; rafraichir(); } });
 window.claude?.hot?.snapshot?.(() => ({ S }));
 const lancer = d => { if (d?.S) S = { ...S, ...d.S }; aller(!d?.S); connecter(); };
