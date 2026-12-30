@@ -22,7 +22,7 @@ elif FA=='testi':
             if 'da' in j:
                 im=Image.open(f"{O}/{j['da']}.png").convert('RGB')
                 if 'crop' in j: im=im.crop(j['crop'])
-                R['da_'+j['id']]=p.vae.encode(p.image_processor.preprocess(im.resize((768,1344)))).latent_dist.mode()*p.vae.config.scaling_factor
+                R['da_'+j['id']]=p.vae.encode(p.image_processor.preprocess(im.resize((j.get('w',768),j.get('h',1344))))).latent_dist.mode()*p.vae.config.scaling_factor
     torch.save(R,O+'/testi.pt')
 elif FA=='disegno':
     EMB=torch.load(O+'/testi.pt')
@@ -33,7 +33,7 @@ elif FA=='disegno':
         if os.path.exists(f"{O}/{j['id']}.lat"): continue
         t=time.time(); g=torch.Generator().manual_seed(j['seed']); e=[x.to(DT) for x in EMB[j['id']]]
         e=dict(prompt_embeds=e[0],negative_prompt_embeds=e[1],pooled_prompt_embeds=e[2],negative_pooled_prompt_embeds=e[3],guidance_scale=2,generator=g,output_type='latent')
-        l=(q(**e,image=EMB['da_'+j['id']].to(DT),strength=j['f'],num_inference_steps=j.get('n',12)) if 'da' in j else p(**e,width=j.get('w',768),height=j.get('h',1344),num_inference_steps=8)).images
+        l=(q(**e,image=EMB['da_'+j['id']].to(DT),strength=j['f'],num_inference_steps=j.get('n',12)) if 'da' in j else p(**e,width=j.get('w',768),height=j.get('h',1344),num_inference_steps=j.get('n',8))).images
         torch.save(l.float(),f"{O}/{j['id']}.lat"); print(j['id'],round(time.time()-t),'s',flush=True)
 else:
     from diffusers.image_processor import VaeImageProcessor

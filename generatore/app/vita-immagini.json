@@ -1,0 +1,401 @@
+[
+{
+"id": "hero",
+"w": 640,
+"h": 1024,
+"seed": 11,
+"p": "young man with short afro hair in a brown hoodie seen from behind leaning on a balcony railing above a cobblestone street of Florence Italy, warm windows, shutters, green plants, people walking below, italian flag, dusk, golden light",
+"da": "o_hero",
+"f": 0.5,
+"n": 10
+},
+{
+"id": "via_t",
+"w": 640,
+"h": 1024,
+"seed": 12,
+"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, old man with flat cap and cane walking, golden sunset light, orange clouds",
+"da": "o_via",
+"f": 0.5,
+"n": 10
+},
+{
+"id": "via_g",
+"w": 640,
+"h": 1024,
+"seed": 13,
+"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, old man with flat cap and cane walking, clear morning light, pale blue sky, soft shadows",
+"da": "o_via",
+"f": 0.68,
+"n": 10
+},
+{
+"id": "via_n",
+"w": 640,
+"h": 1024,
+"seed": 14,
+"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, night, dark blue sky, warm street lamps and lit windows",
+"da": "o_via",
+"f": 0.72,
+"n": 10
+},
+{
+"id": "via_p",
+"w": 640,
+"h": 1024,
+"seed": 15,
+"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, heavy rain, umbrellas, wet reflections, grey sky, warm lamps",
+"da": "o_via",
+"f": 0.7,
+"n": 10
+},
+{
+"id": "piazza_n",
+"w": 640,
+"h": 1024,
+"seed": 16,
+"p": "wet cobblestone square in Florence Italy, baroque church with dome, trees with street lamps, a young man with short afro hair black hoodie and black backpack seen from behind, people walking, night, moon, warm street lamps reflected on wet stones",
+"da": "o_piazza",
+"f": 0.42,
+"n": 10
+},
+{
+"id": "piazza_g",
+"w": 640,
+"h": 1024,
+"seed": 17,
+"p": "wet cobblestone square in Florence Italy, baroque church with dome, trees with street lamps, a young man with short afro hair black hoodie and black backpack seen from behind, people walking, bright morning, blue sky, dry stones, soft daylight",
+"da": "o_piazza",
+"f": 0.75,
+"n": 10
+},
+{
+"id": "casa_t",
+"w": 640,
+"h": 1024,
+"seed": 18,
+"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, golden sunset light",
+"da": "o_casa",
+"f": 0.5,
+"n": 10
+},
+{
+"id": "casa_g",
+"w": 640,
+"h": 1024,
+"seed": 19,
+"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, early morning light, pale blue sky, coffee cup on a table",
+"da": "o_casa",
+"f": 0.68,
+"n": 10
+},
+{
+"id": "casa_n",
+"w": 640,
+"h": 1024,
+"seed": 20,
+"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, night, city lights outside, warm lamp inside, dark room",
+"da": "o_casa",
+"f": 0.72,
+"n": 10
+},
+{
+"id": "bar_g",
+"w": 640,
+"h": 1024,
+"seed": 21,
+"p": "interior of a traditional italian cafe in Florence Italy, wood and marble counter, barman in white shirt and black apron, shelves with bottles, glass domes with pastries, espresso machine, morning, warm daylight",
+"da": "o_bar",
+"f": 0.6,
+"n": 10
+},
+{
+"id": "bar_n",
+"w": 640,
+"h": 1024,
+"seed": 22,
+"p": "interior of a traditional italian cafe in Florence Italy, wood and marble counter, barman in white shirt and black apron, shelves with bottles, glass domes with pastries, espresso machine, evening, aperitivo time, orange spritz glasses on the counter, dim amber light, customers chatting",
+"da": "o_bar",
+"f": 0.75,
+"n": 10
+},
+{
+"id": "parco_t",
+"w": 640,
+"h": 1024,
+"seed": 23,
+"p": "city park in Florence Italy, stone path, fountain, trees, street lamps, benches, woman walking a golden dog, people strolling, dusk, golden lamps",
+"da": "o_parco",
+"f": 0.5,
+"n": 10
+},
+{
+"id": "parco_g",
+"w": 640,
+"h": 1024,
+"seed": 24,
+"p": "city park in Florence Italy, stone path, fountain, trees, street lamps, benches, woman walking a golden dog, people strolling, morning, soft daylight, green grass",
+"da": "o_parco",
+"f": 0.68,
+"n": 10
+},
+{
+"id": "parco_n",
+"w": 640,
+"h": 1024,
+"seed": 25,
+"p": "city park in Florence Italy, stone path, fountain, trees, street lamps, benches, woman walking a golden dog, people strolling, night, dark blue sky, golden lamps",
+"da": "o_parco",
+"f": 0.65,
+"n": 10
+},
+{
+"id": "portone",
+"w": 640,
+"h": 1024,
+"seed": 26,
+"p": "young man with short afro hair, black hoodie and black backpack seen from behind stepping out of a wooden front door into a street of Florence Italy, stone wall, iron lantern, ivy, golden evening light",
+"da": "o_portone",
+"f": 0.42,
+"n": 10
+},
+{
+"id": "fermata_t",
+"w": 640,
+"h": 1024,
+"seed": 27,
+"p": "modern white and red tram arriving at a tram stop in Florence Italy, glass shelter with bench, a few people waiting, stone buildings, domed cathedral in the distance, golden dusk light, warm lamps, eye level"
+},
+{
+"id": "fermata_g",
+"w": 640,
+"h": 1024,
+"seed": 28,
+"p": "modern white and red tram arriving at a tram stop in Florence Italy, glass shelter with bench, a few people waiting, stone buildings, clear morning light, eye level"
+},
+{
+"id": "scale",
+"w": 640,
+"h": 1024,
+"seed": 29,
+"p": "landing of an old apartment building in Florence Italy, stone staircase with iron railing, two wooden doors, terracotta floor tiles, plants, warm lamp, light from a tall window, nobody, eye level"
+},
+{
+"id": "marco",
+"w": 576,
+"h": 768,
+"seed": 31,
+"p": "candid waist up portrait of an italian man of 24 with curly brown hair, small earring, black hoodie, talking with an open hand gesture, friendly, at a cafe table, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"da": "o_marco",
+"f": 0.38,
+"n": 10
+},
+{
+"id": "giulia",
+"w": 576,
+"h": 768,
+"seed": 32,
+"p": "candid waist up portrait of an italian woman of 23 with long wavy dark hair, silver earrings, black sweater, soft smile, looking sideways, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"da": "o_giulia",
+"f": 0.6,
+"n": 10
+},
+{
+"id": "lorenzo",
+"w": 576,
+"h": 768,
+"seed": 33,
+"p": "candid waist up portrait of an italian man of 22 with a black backwards cap, short dark hair, black sports jacket, confident look, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"da": "o_lorenzo",
+"f": 0.6,
+"n": 10
+},
+{
+"id": "rossi",
+"w": 576,
+"h": 768,
+"seed": 34,
+"p": "candid waist up portrait of an italian man of 74 with white hair, grey wool jacket and shirt, warm smile, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"da": "o_rossi",
+"f": 0.6,
+"n": 10
+},
+{
+"id": "elena",
+"w": 576,
+"h": 768,
+"seed": 35,
+"p": "candid waist up portrait of an italian barista woman of 27 with dark hair in a low bun, white shirt and black apron, calm look, in a cafe, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"da": "o_elena",
+"f": 0.6,
+"n": 10
+},
+{
+"id": "bruno",
+"w": 576,
+"h": 768,
+"seed": 36,
+"p": "candid waist up portrait of an italian barman of 54 with grey moustache, white shirt and black apron, ironic friendly look, behind the counter of an espresso bar, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "g1",
+"w": 576,
+"h": 768,
+"seed": 37,
+"p": "candid waist up portrait of an italian man of 21 with messy brown hair and a green bomber jacket, amused smile, on a cobblestone street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "g2",
+"w": 576,
+"h": 768,
+"seed": 38,
+"p": "candid waist up portrait of a southern italian man of 25 with short curly black hair, short beard, blue tracksuit jacket, big laugh, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "g3",
+"w": 576,
+"h": 768,
+"seed": 39,
+"p": "candid waist up portrait of an italian student of 20 with round glasses, short dark hair, grey hoodie and backpack, shy look, in a park, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "g4",
+"w": 576,
+"h": 768,
+"seed": 40,
+"p": "candid waist up portrait of an italian man of 23 with dark brown skin, short hair, white t-shirt and red varsity jacket, relaxed smile, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "f1",
+"w": 576,
+"h": 768,
+"seed": 41,
+"p": "candid waist up portrait of an italian woman of 22 with straight light brown hair, beige trench coat, lively talking expression, on a cobblestone street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "f2",
+"w": 576,
+"h": 768,
+"seed": 42,
+"p": "candid waist up portrait of a sicilian woman of 25 with curly black hair in a ponytail, denim jacket and white t-shirt, warm open laugh, in a park, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "f3",
+"w": 576,
+"h": 768,
+"seed": 43,
+"p": "candid waist up portrait of an italian woman of 20 with short blond hair, headphones around her neck, oversized grey sweater, shy look, at a tram stop, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "f4",
+"w": 576,
+"h": 768,
+"seed": 44,
+"p": "candid waist up portrait of an italian woman of 24 with red hair and freckles, green coat and scarf, curious look, in a cafe, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "a1",
+"w": 576,
+"h": 768,
+"seed": 45,
+"p": "candid waist up portrait of an italian man of 47 with a bald head, dark coat, tired serious look, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "a2",
+"w": 576,
+"h": 768,
+"seed": 46,
+"p": "candid waist up portrait of a southern italian man of 43 with dark stubble, work jacket, talkative warm smile, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "a3",
+"w": 576,
+"h": 768,
+"seed": 47,
+"p": "candid waist up portrait of an italian businessman of 36 in a navy suit without tie, phone in his hand, hurried look, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "a4",
+"w": 576,
+"h": 768,
+"seed": 48,
+"p": "candid waist up portrait of an italian man of 40 with a beard and a raincoat, holding a dog leash, kind look, in a park, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "d1",
+"w": 576,
+"h": 768,
+"seed": 49,
+"p": "candid waist up portrait of an italian woman of 41 with shoulder length brown hair, camel coat, worried look, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "d2",
+"w": 576,
+"h": 768,
+"seed": 50,
+"p": "candid waist up portrait of an italian woman of 33 with long dark hair, black leather jacket, bold amused look, evening street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "d3",
+"w": 576,
+"h": 768,
+"seed": 51,
+"p": "candid waist up portrait of an italian woman of 56 with blond grey hair, elegant scarf and coat, sharp look, on a stair landing, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "d4",
+"w": 576,
+"h": 768,
+"seed": 52,
+"p": "candid waist up portrait of an italian woman of 38 with short dark hair and glasses, blue shirt, calm smile, in a cafe, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "v1",
+"w": 576,
+"h": 768,
+"seed": 53,
+"p": "candid waist up portrait of an italian man of 77 with a flat cap, grey beard and dark jacket, grumpy but kind look, on a park bench, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "v2",
+"w": 576,
+"h": 768,
+"seed": 54,
+"p": "candid waist up portrait of a neapolitan man of 70 with tanned wrinkled face, white moustache, checked shirt, laughing, in a cafe, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "n1",
+"w": 576,
+"h": 768,
+"seed": 55,
+"p": "candid waist up portrait of an italian woman of 73 with short white hair, pearl earrings, navy coat, elegant and severe look, on a city street, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+},
+{
+"id": "n2",
+"w": 576,
+"h": 768,
+"seed": 56,
+"p": "candid waist up portrait of an italian woman of 69 with grey hair in a bun, cardigan, a small dog in her arms, tender smile, in a park, looking at the camera, natural skin texture, ordinary real person, warm evening lights bokeh, eye level, 50mm",
+"n": 6
+}
+]
