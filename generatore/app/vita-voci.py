@@ -40,7 +40,8 @@ else:
     P={v:m.create_voice_clone_prompt(ref_audio=PRONTE[v][0] if v in PRONTE else f'{O}/rif_{v}.wav',ref_text=PRONTE[v][1] if v in PRONTE else V[v][1])[0] for v in {j[1] for j in J}}; n=0
     while J:
         G=[J.pop(0)]
-        while J and len(G)<6 and (len(G)+1)*J[0][0]<=420: G.append(J.pop(0))
+        while J and len(G)<4 and (len(G)+1)*J[0][0]<=170: # oltre, la memoria (15 GB) si riempie
+            G.append(J.pop(0))
         torch.manual_seed(1000+n)
         with torch.inference_mode(): w,sr=m.generate_voice_clone(text=[g[2] for g in G],language=['Italian']*len(G),voice_clone_prompt=[P[g[1]] for g in G],max_new_tokens=int(G[-1][0]*1.3)+30)
         for g,x in zip(G,w): sf.write(f'{O}/{ID(g[2])}_1.wav',x,sr)
