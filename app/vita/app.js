@@ -1,6 +1,7 @@
 {
 // ---------- Icônes ----------
 const ICO = {
+  stop: '<rect x="7" y="7" width="10" height="10" rx="1.500"/>', attesa: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.500"/>',
   casa: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', mappa: '<path d="M12 21s7-6.500 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>', gente: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.600 3.500 5.500"/>', libro: '<path d="M12 6c-2-1.500-5-2-8-1.500V19c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v14.500"/>', prog: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
   tazza: '<path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/>', goccia: '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>', forchetta: '<path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17 3c-2 2-2.500 5-2.500 8H17zM17 11v10"/>', occhio: '<path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.500"/>', telefono: '<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>', luna: '<path d="M20 14.500A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10.500z"/>', porta: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3.500 21h17M14.500 12h.01"/>', via: '<path d="M8 21 10 3M16 21 14 3M12 5v2M12 11v2M12 17v2"/>',
   busta: '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>', borsa: '<path d="M5 8h14l1 12H4zM9 8V6a3 3 0 0 1 6 0v2"/>', piazza: '<path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M4 10l8-6 8 6z"/>', panchina: '<path d="M4 10h16M4 13.500h16M6 13.500V20M18 13.500V20M6 10V6M18 10V6"/>', corsa: '<circle cx="14" cy="4.500" r="1.800"/><path d="M13 8l-3.500 4 4 2.500V20M13 8l4 3.500M9.500 12 6 11M11.500 15 8 20"/>', orologio: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', orecchio: '<path d="M7 10a5 5 0 0 1 10 0c0 4-4 4.500-4 8a2.500 2.500 0 0 1-5 .5M10 10a2 2 0 0 1 4 0c0 1.500-1.500 2-1.500 3"/>', tram: '<rect x="6" y="5" width="12" height="12" rx="2.500"/><path d="M6 11h12M9 2.500h6M12 2.500V5M8 21l1.500-4M16 21l-1.500-4M9.500 14h.01M14.500 14h.01"/>', albero: '<path d="M12 21v-7M12 3a5 5 0 0 0-4.500 7A4 4 0 0 0 9 17h6a4 4 0 0 0 1.500-7A5 5 0 0 0 12 3z"/>', palla: '<circle cx="12" cy="12" r="8.500"/><path d="m12 8 3.800 2.800-1.500 4.400H9.700l-1.500-4.400zM12 8V3.500M15.800 10.800l4.300-1.400M14.300 15.200l2.700 3.600M9.700 15.200 7 18.800M8.200 10.800 3.900 9.400"/>',
@@ -24,26 +25,56 @@ const REG = typeof VOCE === 'object' ? VOCE : {}, suoni = {}, pacchi = {};
 const pulito = t => String(t).replace(/[«»]/g, '').replace(/…/g, '...').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
 window.SUONI = o => Object.assign(suoni, o);
 const pacco = q => pacchi[q] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'voce/' + q + '.js'; s.onload = ok; s.onerror = () => { delete pacchi[q]; s.remove(); no(); }; document.head.append(s); });
-let suono = null;
-const zitto = () => { suono?.pause(); try { tts?.stop(); } catch {} document.body.classList.remove('suona'); };
-async function ascolta(t) {
-  const f = REG[pulito(t)]; if (!f) return false; zitto(); suono ??= new Audio(); const a = suono;
-  try { if (!suoni[f[1]]) { a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(() => {}); await pacco(f[0]); } a.src = 'data:audio/mpeg;base64,' + suoni[f[1]]; a.onplaying = () => document.body.classList.add('suona', 'parlato'); a.onended = a.onpause = () => document.body.classList.remove('suona'); await a.play(); } catch {}
+// Une seule voix à la fois. voce = ce qu'on a demandé : 'carica' (elle arrive) puis 'parla'.
+// Pendant 'carica', les appuis en plus ne font rien : avant, chacun relançait tout et la voix ne démarrait jamais.
+let suono = null, voce = null, giro = 0, attesaV = 0, ttsPronto = false;
+const icV = k => ic(voce?.k !== k ? 'suono' : voce.stato === 'carica' ? 'attesa' : 'stop'), etV = k => voce?.k !== k ? 'Écouter' : voce.stato === 'carica' ? 'La voix arrive' : 'Arrêter';
+const bottoneV = (t, attr, cl = '') => { const k = pulito(t); return `<button class="${cl} ascolta1 ${voce?.k === k ? voce.stato : ''}" data-k="${esc(k)}" ${attr} aria-label="${etV(k)}">${icV(k)}</button>`; };
+function segna(v) {
+  voce = v; if (!v || v.stato === 'parla') clearTimeout(attesaV); document.body.classList.toggle('suona', v?.stato === 'parla');
+  document.querySelectorAll('.ascolta1').forEach(b => { const k = b.dataset.k; b.classList.toggle('carica', v?.k === k && v.stato === 'carica'); b.classList.toggle('parla', v?.k === k && v.stato === 'parla'); b.innerHTML = icV(k); b.setAttribute('aria-label', etV(k)); });
+}
+const zitto = () => { giro++; suono?.pause(); if (voce?.tts) try { tts?.stop(); } catch {} segna(null); };
+function inizia(k, claude, auto) {
+  const g = ++giro; if (voce?.tts && !claude) try { tts?.stop(); } catch {} if (claude) suono?.pause();
+  segna({ k, stato: 'carica', tts: claude, t: Date.now() }); clearTimeout(attesaV); attesaV = setTimeout(() => { if (g !== giro) return; zitto(); if (!auto) dire('La voix met trop de temps. Réessaie.'); }, claude ? 20000 : 10000); return g;
+}
+const parte = g => { if (g === giro && voce?.stato === 'carica') { document.body.classList.add('parlato'); segna({ ...voce, stato: 'parla', t: Date.now() }); } };
+const finita = (g, t) => { if (g !== giro) return; segna(null); if (t) dire(t, 4000); };
+// Déjà demandée ? On attend si elle arrive, on coupe si elle parle (sauf juste après le début : c'est un appui en trop)
+const giaVoce = k => { if (voce?.k !== k) return false; if (voce.stato === 'parla' && Date.now() - voce.t > 700) zitto(); return true; };
+async function ascolta(t, auto) {
+  const k = pulito(t), f = REG[k]; if (!f) return false; const g = inizia(k, false, auto), a = suono ??= new Audio(); a.onended = a.onpause = null;
+  try {
+    if (!suoni[f[1]]) { a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(() => {}); await pacco(f[0]); if (g !== giro) return true; }
+    a.src = 'data:audio/mpeg;base64,' + suoni[f[1]]; await a.play(); parte(g); a.onended = () => finita(g); a.onpause = () => { if (a.paused) finita(g); }; if (a.ended) finita(g);
+  } catch (e) { finita(g, auto ? '' : e?.name === 'NotAllowedError' ? 'Touche encore une fois pour écouter.' : 'Le son n’est pas passé. Réessaie.'); }
   return true;
 }
-const TIMBRI = { m: ['rounded', 'buttery'], f: ['airy', 'glassy'] };
-function leggiClaude(righe, pers) { if (!tts) return; zitto(); document.body.classList.add('parlato'); tts.speak(righe.map(r => { const i = Math.max(0, pers.findIndex(p => p.nome === r.n)), p = pers[i]; return { text: r.it, voice: TIMBRI[p.s][i % 2], rate: p.eta > 64 ? .9 : p.eta < 30 ? 1.1 : 1 }; })).catch(() => {}); }
+const TIMBRI = { m: ['rounded', 'buttery'], f: ['airy', 'glassy'] }, ERRV = { busy: 'La dictée est en cours. Arrête-la, puis réessaie.', rate_limited: 'Trop de voix demandées d’un coup. Attends un peu.', not_granted: 'La voix de Claude est désactivée pour cette page.' };
+function leggiClaude(righe, pers, k, auto) {
+  if (!tts) return; if (!ttsPronto) { ttsPronto = true; try { tts.onLine?.(() => { if (voce?.tts) parte(giro); }); tts.onState?.(s => { if (s.state === 'speaking' && voce?.tts) parte(giro); }); } catch {} }
+  const g = inizia(k, true, auto); let x; try { x = tts.speak(righe.map(r => { const i = Math.max(0, pers.findIndex(p => p.nome === r.n)), p = pers[i]; return { text: r.it, voice: TIMBRI[p.s][i % 2], rate: p.eta > 64 ? .9 : p.eta < 30 ? 1.1 : 1 }; })); } catch (e) { x = Promise.reject(e); }
+  Promise.resolve(x).then(() => finita(g), e => finita(g, auto || /stop|cancel|abort|interrupt|replac/.test(e?.code) ? '' : ERRV[e?.code] || 'La voix n’est pas partie. Réessaie.'));
+}
 const siSente = t => REG[pulito(t)] || tts;
-function di(t, n) { if (REG[pulito(t)]) return ascolta(t); leggiClaude([{ it: t, n }], S.c?.pers || [{ nome: '', s: 'm', eta: 30 }]); }
+function di(t, n) { const k = pulito(t); if (giaVoce(k)) return; if (REG[k]) return ascolta(t); leggiClaude([{ it: t, n }], S.c?.pers || [{ nome: '', s: 'm', eta: 30 }], k); }
 
 // ---------- Micro ----------
-const Ric = window.SpeechRecognition || window.webkitSpeechRecognition; let ric = null;
+// Dans l'appli Claude sur téléphone, le micro des pages est toujours refusé : on ouvre alors le clavier, qui a son propre micro.
+const Ric = window.SpeechRecognition || window.webkitSpeechRecognition; let ric = null, senzaMic = !Ric;
+const TASTIERA = 'Ici, le micro de la page est bloqué. Utilise celui de ton clavier (en bas à droite), clavier en italien.';
+function alClavier() { const x = $('prova') || (foglio.open ? null : $('txt')); x?.focus(); dire(x ? TASTIERA : 'Le micro est bloqué ici, je ne peux pas vérifier ta prononciation.', 6000); }
+// forza : on part ou on envoie, donc on coupe net et on oublie ce qui arrive après
+function fermaMic(forza) { const r = ric; if (!r || (!forza && Date.now() - r.t0 < 500)) return; if (forza) r.chiudi(true); try { r.stop(); } catch {} setTimeout(() => r.chiudi(), 1500); }
 function detta(su, fine) {
-  if (ric) return ric.stop(); if (!Ric) return dire('Ici, utilise le micro de ton clavier, en italien.'); zitto();
-  const r = ric = new Ric(); r.lang = LINGUA.codice; r.interimResults = true; r.continuous = true; let t = '';
-  r.onresult = e => { t = [...e.results].map(x => x[0].transcript).join(' ').replace(/\s+/g, ' ').trim(); su(t); };
-  r.onerror = e => { if (/not-allowed|service|audio-capture/.test(e.error)) dire('Le micro n’est pas disponible ici. Utilise celui de ton clavier, en italien.', 5000); };
-  r.onend = () => { ric = null; document.body.classList.remove('micro'); fine?.(t); }; try { r.start(); document.body.classList.add('micro'); } catch { ric = null; }
+  if (ric) return fermaMic(); if (senzaMic) return alClavier(); zitto();
+  const r = ric = new Ric(); r.t0 = Date.now(); r.lang = LINGUA.codice; r.interimResults = true; r.continuous = true; let t = '', fatto = false;
+  // Le téléphone oublie parfois de dire que c'est fini : sans ça, le bouton restait bloqué
+  r.chiudi = muto => { if (fatto) return; fatto = true; if (ric === r) { ric = null; document.body.classList.remove('micro'); } if (muto !== true) fine?.(t); };
+  r.onresult = e => { if (fatto) return; t = [...e.results].map(x => x[0].transcript).join(' ').replace(/\s+/g, ' ').trim(); su(t); };
+  r.onerror = e => { if (/not-allowed|service|audio-capture/.test(e.error)) { senzaMic = true; alClavier(); } else if (e.error === 'no-speech') dire('Je n’ai rien entendu. Réessaie.'); else if (e.error !== 'aborted') dire('Le micro s’est coupé. Réessaie.'); setTimeout(() => r.chiudi(), 300); };
+  r.onend = () => r.chiudi(); document.body.classList.add('micro'); try { r.start(); } catch { r.chiudi(); dire('Le micro n’a pas démarré. Réessaie.'); }
 }
 
 // ---------- Écran principal : la scène ----------
@@ -151,7 +182,7 @@ function domanda() {
   <label class="via" for="prova">Ta réponse en italien</label><textarea id="prova" rows="2" lang="it" placeholder="Scrivi, o dillo a voce" autocomplete="off"></textarea><div class="due">${btn('micF', ic('mic') + 'Parla')}${btn('controllaF', 'Controlla', 'pri')}</div>`, 'Ripasso');
 }
 function controlla() {
-  const r = S.rip, f = D('frasi')[r?.coda[0]]; if (!f || r.risposta) return; r.risposta = true; const mia = $('prova').value.trim(), ok = mia && nudo(mia) === nudo(f.it); if (ric) ric.stop();
+  const r = S.rip, f = D('frasi')[r?.coda[0]]; if (!f || r.risposta) return; r.risposta = true; const mia = $('prova').value.trim(), ok = mia && nudo(mia) === nudo(f.it); fermaMic(true);
   apriF(`${mia ? `<div class="err"><p class="mou">Ta réponse</p><p lang="it">${esc(mia)}</p></div>` : ''}<p class="grande"><b lang="it">${esc(f.it)}</b></p><p>${ok ? 'C’est exactement ça.' : esc(f.perche)}</p>${mia && !ok ? nota('Une autre tournure peut être bonne aussi : à toi de juger.') : ''}<div class="due">${btn('esitoF', 'Da rivedere', ok ? '' : 'pri', 'data-v="no"')}${btn('esitoF', 'La sapevo', ok ? 'pri' : '', 'data-v="si"')}</div>`, 'Ripasso');
 }
 function fineRipasso() { const r = S.rip, n = Object.keys(r.sbagliate).length; S.rip = null; apriF(`<p class="grande"><b>${r.tot - n} su ${r.tot}</b></p><p>${n ? 'Trouvées du premier coup. Les autres reviendront en premier la prochaine fois.' : 'Toutes trouvées du premier coup.'}</p>${btn('via', 'Fatto', 'pri')}`, 'Ripasso finito'); dipingi(); }
@@ -164,7 +195,7 @@ const AZIONI_FRASI = {
   salvaTutteF: d => { delRiepilogo(D('conv')[d.c]).forEach(f => salvaFrase(f, d.c)); ridiB(d.c); },
   scheda1: d => { S.tab = d.n; dipingi(); }, filtroF: d => { S.filtroF = d.n; dipingi(); }, apriF1: d => apriFrase(d.n), ripassa, controllaF: controlla,
   scordaF: () => { cancella('frasi', S.pron); foglio.close(); dipingi(); dire('Frase tolta'); },
-  micF: () => { if (ric) return ric.stop(); const p = $('prova').value ? $('prova').value + ' ' : ''; detta(t => { const x = $('prova'); if (x) x.value = p + t; }); },
+  micF: () => { if (ric) return fermaMic(); const p = $('prova').value ? $('prova').value + ' ' : ''; detta(t => { const x = $('prova'); if (x) x.value = p + t; }); },
   esitoF: d => {
     const r = S.rip, id = r?.coda.shift(), f = D('frasi')[id]; if (!r) return;
     if (f && d.v === 'si') scrivi('frasi', id, { liv: r.sbagliate[id] ? 1 : (f.liv || 0) + 1, ult: Date.now() });
@@ -208,7 +239,7 @@ const salvaC = () => garder('lv-conv', S.c && !S.c.occ ? { ...S.c, bozza: S.f.tx
 function apriConv(q, x = {}) {
   const l = st().luogo; S.c = { id: 'c' + Date.now(), tipo: q.tipo, ev: q.ev, pers: q.pers, trama: q.trama, righe: q.apre ? [{ n: q.pers[0].nome, it: q.apre[0], fr: q.apre[1] }] : [], luogo: l, scena: q.scena || scena(l), g: st().g, ora: st().min, livello: io().livello, usate: [], foto: q.pers[0].foto, ...x };
   if (q.ev) pone({ recenti: [...st().recenti, q.ev].slice(-10) }); if (q.app) pone({ app: st().app.map(a => a.id === q.app ? { ...a, fatto: 'si' } : a) });
-  S.f.txt = ''; dipingiC(); if (q.apre) ascolta(q.apre[0]); if (x.ascolto) turno();
+  S.f.txt = ''; dipingiC(); if (q.apre) ascolta(q.apre[0], true); if (x.ascolto) turno();
 }
 function dipingiC() {
   const c = S.c; par.hidden = !c; document.body.classList.toggle('conv', !!c); if (!c) { par.innerHTML = ''; return; }
@@ -221,7 +252,7 @@ function dipingiC() {
 function chatta(giu) {
   const c = S.c, el = $('chat'); if (!c || !el) return; const l = [...c.righe, ...(c.vivo || [])], nomi = c.pers.length > 1, ult = [...l].reverse().find(r => !r.io), pp = c.pers.find(p => p.nome === ult?.n) || c.pers[0];
   if ($('volto').dataset.f !== pp.foto) { $('volto').dataset.f = pp.foto; $('volto').style.backgroundImage = `url('img/${pp.foto}.jpg')`; }
-  el.innerHTML = l.map((r, i) => r.muto ? '<p class="muto" lang="it">Resti in silenzio.</p>' : r.io ? `<div class="msg io"><p lang="it">${esc(r.it)}</p></div>` : `<div class="msg">${nomi ? `<small>${esc(chiama(persona(c.pers.find(p => p.nome === r.n)?.id) || c.pers.find(p => p.nome === r.n) || { nome: r.n, noto: 1 }))}</small>` : ''}<p lang="it" data-i="${i}">${frase(r.it)}</p>${r.aperto ? `<p class="fr">${esc(r.fr || 'Je traduis...')}</p>` : ''}${i < c.righe.length ? `<div class="sotto"><button data-a="trad" data-n="${i}" aria-label="Traduire">Fr</button>${siSente(r.it) ? `<button data-a="di" data-n="${i}" aria-label="Écouter">${ic('suono')}</button>` : ''}</div>` : ''}</div>`).join('') +
+  el.innerHTML = l.map((r, i) => r.muto ? '<p class="muto" lang="it">Resti in silenzio.</p>' : r.io ? `<div class="msg io"><p lang="it">${esc(r.it)}</p></div>` : `<div class="msg">${nomi ? `<small>${esc(chiama(persona(c.pers.find(p => p.nome === r.n)?.id) || c.pers.find(p => p.nome === r.n) || { nome: r.n, noto: 1 }))}</small>` : ''}<p lang="it" data-i="${i}">${frase(r.it)}</p>${r.aperto ? `<p class="fr">${esc(r.fr || 'Je traduis...')}</p>` : ''}${i < c.righe.length ? `<div class="sotto"><button data-a="trad" data-n="${i}" aria-label="Traduire">Fr</button>${siSente(r.it) ? bottoneV(r.it, `data-a="di" data-n="${i}"`) : ''}</div>` : ''}</div>`).join('') +
     (c.occ && !c.vivo?.length ? '<div class="msg attesa"><i></i><i></i><i></i></div>' : '') + (c.err ? `<div class="msg sistema"><p>${esc(c.err)}</p>${btn('riprova', 'Réessayer')}</div>` : '') + (c.finita ? `<div class="msg sistema"><p lang="it">${c.telefono ? 'Ha riattaccato.' : c.pers.length > 1 ? 'Il gruppo se ne va.' : 'Se ne va.'}</p>${btn('chiudi', 'Continua la giornata', 'pri')}</div>` : '');
   if (giu || el.scrollHeight - el.scrollTop - el.clientHeight < 260) el.scrollTop = el.scrollHeight; par.classList.toggle('occ', !!c.occ);
 }
@@ -247,7 +278,7 @@ async function turno() {
     const { text } = await sample(messaggi(c), { signal: ctl.signal, cache: false, modelTier: 'default', onText: ({ text }) => { if (S.c !== c || !text.includes('>')) return; c.vivo = leggi(text, nomi).b; chatta(); } });
     if (S.c !== c) return; const r = leggi(text, nomi); if (!r.b.length) throw { code: 'vuoto' };
     const m = meta(r.j, c.bar), nuove = r.b.map((b, i) => ({ ...b, fr: m.fr[i] || '' })); c.occ = false; c.vivo = null; c.righe.push(...nuove); applica(c, m); if (m.fine) c.finita = true;
-    chatta(true); salvaC(); if (io().voce) leggiClaude(nuove, c.pers);
+    chatta(true); salvaC(); if (io().voce) leggiClaude(nuove, c.pers, pulito(nuove[0].it), true);
   } catch (e) { if (S.c !== c || e?.code === 'cancelled') return; c.occ = false; c.vivo = null; c.err = errore(e); chatta(true); }
 }
 function applica(c, m) {
@@ -262,12 +293,12 @@ function applica(c, m) {
 // Une personne n'entre en mémoire que si on lui a vraiment parlé, ou si elle a donné son numéro ou un rendez-vous
 function salvaPersone(c, solo) { c.pers.forEach(p => { if (persona(p.id)?.volte || PRINCIPALI[p.id] || (solo && !p.num && !p.legato)) return; const { delta, num, legato, umore, rel, ...q } = p; scrivi('persone', p.id, q); }); }
 function parla(t, muto) {
-  const c = S.c; t = t.trim(); if (!c || c.occ || c.finita || (!t && !muto)) return; zitto(); ric?.stop(); c.righe.push(muto ? { io: 1, muto: 1, it: '' } : { io: 1, it: t.slice(0, 800) });
+  const c = S.c; t = t.trim(); if (!c || c.occ || c.finita || (!t && !muto)) return; zitto(); fermaMic(true); c.righe.push(muto ? { io: 1, muto: 1, it: '' } : { io: 1, it: t.slice(0, 800) });
   if (!muto) { conta('frasi'); S.f.txt = ''; const x = $('txt'); if (x) { x.value = ''; cresci(); } const k = ' ' + nudo(t) + ' '; parole().forEach(p => { if (!c.usate.includes(p.id) && k.includes(' ' + nudo(p.it) + ' ')) { c.usate.push(p.id); scrivi('parole', p.id, { usi: (p.usi || 0) + 1 }); conta('riuso'); } }); frasiRiusate(c, k); const b = par.querySelector('[data-a=chiudi]'); if (b) b.textContent = 'Saluta e vai'; }
   salvaC(); turno();
 }
 function chiudi() {
-  const c = S.c; if (!c) return; c.ctl?.abort(); zitto(); ric?.stop(); S.c = null; garder('lv-conv', null); const mie = c.righe.filter(r => r.io && !r.muto).length, giorno = { weekday: 'long', day: 'numeric', month: 'long' };
+  const c = S.c; if (!c) return; c.ctl?.abort(); zitto(); fermaMic(true); S.c = null; garder('lv-conv', null); const mie = c.righe.filter(r => r.io && !r.muto).length, giorno = { weekday: 'long', day: 'numeric', month: 'long' };
   if (mie) {
     salvaPersone(c); let nuovi = 0; const ultima = c.righe.filter(r => r.io && !r.muto).slice(-3).map(r => r.it).join(' / ');
     c.pers.forEach(p => { const v = persona(p.id); if (!v.volte) nuovi++; scrivi('persone', p.id, { volte: (v.volte || 0) + 1, noto: v.noto || p.noto || false, ricordi: [...v.ricordi, { g: dataTx(c.g, giorno), t: `si sono parlati (${LUOGHI[c.luogo].nome}); l’utente ha detto: ${ultima.slice(0, 200)}`, prov: c.id }].slice(-20), rapporto: Math.max(-20, Math.min(100, v.rapporto + 4 + (p.delta || 0))) }); });
@@ -295,7 +326,7 @@ const idP = it => 'w-' + nudo(it).replace(/ /g, '-').slice(0, 50);
 const righe = (t, v) => v ? `<div class="def"><small>${t}</small><p>${v}</p></div>` : '';
 function vocePiena(p, nuovo) {
   const it = (l) => l.map(x => `<span lang="it">${esc(x)}</span>`).join(', ');
-  return `<div class="grande"><b lang="it">${esc(p.it)}</b>${siSente(p.it) ? `<button class="tondo" data-a="diTesto" data-t="${esc(p.it)}" aria-label="Écouter">${ic('suono')}</button>` : ''}</div><p class="tr">${esc(p.fr)}</p><p class="tag"><span>${esc(p.tipo)}</span><span>${esc(p.registro)}</span>${p.livello ? `<span>${esc(p.livello)}</span>` : ''}${nuovo ? '' : `<span>${FASI[fase(p)]}</span>`}</p>
+  return `<div class="grande"><b lang="it">${esc(p.it)}</b>${siSente(p.it) ? bottoneV(p.it, `data-a="diTesto" data-t="${esc(p.it)}"`, 'tondo') : ''}</div><p class="tr">${esc(p.fr)}</p><p class="tag"><span>${esc(p.tipo)}</span><span>${esc(p.registro)}</span>${p.livello ? `<span>${esc(p.livello)}</span>` : ''}${nuovo ? '' : `<span>${FASI[fase(p)]}</span>`}</p>
   ${righe('Définition', esc(p.def))}${p.chi || p.contesto ? '' : btn('completa', 'Scheda completa', '', `data-w="${esc(p.it)}"`)}${righe('Quand le dire', esc(p.contesto))}${righe('Qui le dit', esc(p.chi))}${p.esempi?.length ? `<div class="def"><small>Exemples</small>${p.esempi.map(e => `<p><span lang="it">${frase(e[0])}</span><br><span class="mou">${esc(e[1])}</span></p>`).join('')}</div>` : ''}${righe('Synonymes', it(p.sinonimi || []))}${righe('Contraires', it(p.contrari || []))}${righe('Autres façons de le dire', it(p.altri || []))}${righe('Erreur fréquente', esc(p.errore))}
   ${p.verbo ? `<div class="def"><small>Conjugaison</small><p lang="it">${['io', 'tu', 'lui, lei', 'noi', 'voi', 'loro'].map((x, i) => `${x} <b>${esc(p.verbo.pres[i])}</b>`).join('<br>')}</p><p>Passé : <span lang="it">${esc(p.verbo.aus)} ${esc(p.verbo.part)}</span>${p.verbo.nota ? '. ' + esc(p.verbo.nota) : ''}</p></div>` : ''}${p.frase ? righe('Entendu ici', `<span lang="it">${esc(p.frase)}</span>`) : ''}`;
 }
@@ -374,8 +405,8 @@ const ACT = {
     } catch (e) { b.disabled = false; b.textContent = 'Scheda completa'; dire(errore(e), 4000); }
   },
   scorda: () => { cancella('parole', S.pron); foglio.close(); dipingi(); dire('Tolta dal vocabolario'); }, dimentica: (d, b) => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Toccare ancora per confermare'; return; } cancella('persone', d.n); pone({ numeri: st().numeri.filter(x => x !== d.n), app: st().app.filter(a => a.p !== d.n), msg: st().msg.filter(m => m.p !== d.n) }); foglio.close(); S.per = ''; dipingi(); },
-  ripeti: () => { const col = D('frasi')[S.pron] ? 'frasi' : 'parole', p = D(col)[S.pron], t = p.esempi?.[0]?.[0] || p.it, e = $('esito'); if (ric) return ric.stop(); e.innerHTML = `Lis : <b lang="it">${esc(t)}</b>, puis touche encore le bouton.`; detta(() => {}, d => { const v = nudo(t).split(' '), s = nudo(d).split(' '), ok = v.filter(w => { const i = s.indexOf(w); if (i < 0) return false; s.splice(i, 1); return true; }), n = Math.round(ok.length / v.length * 100); if (!d || !$('esito')) return; const mancanti = v.filter(w => !nudo(d).split(' ').includes(w)); scrivi(col, S.pron, { pron: n }); $('esito').innerHTML = `Le micro a compris : <b lang="it">${esc(d)}</b><br>${n} % des mots reconnus.${mancanti.length ? ` À redire : ${esc(mancanti.join(', '))}.` : ' Tout est passé.'}`; }); },
-  riascolta: d => { const c = D('conv')[d.c]; leggiClaude(c.righe.filter(r => !r.muto).slice(0, 40).map(r => ({ it: r.it, n: r.n })), c.pers.map((id, i) => ({ nome: c.nomi[i], s: persona(id)?.s || 'm', eta: persona(id)?.eta || 30 }))); },
+  ripeti: () => { const col = D('frasi')[S.pron] ? 'frasi' : 'parole', p = D(col)[S.pron], t = p.esempi?.[0]?.[0] || p.it, e = $('esito'); if (ric) return fermaMic(); if (!senzaMic) e.innerHTML = `Lis : <b lang="it">${esc(t)}</b>, puis touche encore le bouton.`; detta(() => {}, d => { const v = nudo(t).split(' '), s = nudo(d).split(' '), ok = v.filter(w => { const i = s.indexOf(w); if (i < 0) return false; s.splice(i, 1); return true; }), n = Math.round(ok.length / v.length * 100); if (!d || !$('esito')) return; const mancanti = v.filter(w => !nudo(d).split(' ').includes(w)); scrivi(col, S.pron, { pron: n }); $('esito').innerHTML = `Le micro a compris : <b lang="it">${esc(d)}</b><br>${n} % des mots reconnus.${mancanti.length ? ` À redire : ${esc(mancanti.join(', '))}.` : ' Tout est passé.'}`; }); },
+  riascolta: d => { const c = D('conv')[d.c]; if (giaVoce('tutto')) return; leggiClaude(c.righe.filter(r => !r.muto).slice(0, 40).map(r => ({ it: r.it, n: r.n })), c.pers.map((id, i) => ({ nome: c.nomi[i], s: persona(id)?.s || 'm', eta: persona(id)?.eta || 30 })), 'tutto'); },
   chiamaP: d => { const p = persona(d.n), h = ora(); foglio.close(); if (h < 8 || h >= 24) return dire('Non risponde. A quest’ora dorme.'); if (caso() < .15) return dire('Squilla a vuoto. Riprova più tardi.'); apriConv({ ...ritrovo(p, 'L’utente lo chiama. Può proporre di vedersi, raccontare la giornata, avere poco tempo.'), scena: `Telefonata. ${scena(st().luogo)}` }, { telefono: true }); },
   rispMsg: d => { const s = st(), m = s.msg.find(x => x.id === d.n); if (!m) return; pone({ msg: s.msg.map(x => x.id === d.n ? { ...x, risposta: d.v } : x), ...(d.v === 'si' ? { app: [...s.app.slice(-12), { id: 'a' + Date.now(), p: m.p, g: s.g, ora: m.ora, luogo: m.luogo, cosa: 'vedersi' }] } : {}) }); if (d.v === 'no') ricorda(m.p, 'l’utente non è potuto venire quando l’ha invitato', -1); telefono(); dipingi(); },
   sali: () => { const i = io(), n = LV[LV.indexOf(i.livello) + 1]; if (n) { scrivi('vita', 'io', { livello: n }); dipingi(); dire('Adesso sei ' + n); } },
@@ -392,7 +423,7 @@ document.addEventListener('input', e => { if (e.target.id === 'txt') { S.f.txt =
 document.addEventListener('change', e => { const i = e.target.id, v = e.target.value; if (i === 'liv') { scrivi('vita', 'io', { livello: v }); dipingi(); } if (i === 'nome') scrivi('vita', 'io', { nome: v.trim().slice(0, 30) }); if (i === 'sesso') scrivi('vita', 'io', { s: v }); if (i === 'voce') scrivi('vita', 'io', { voce: e.target.checked }); });
 document.addEventListener('keydown', e => { if (e.target.id === 'txt' && e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer: fine)').matches) { e.preventDefault(); parla(e.target.value); } });
 addEventListener('hashchange', () => dipingi());
-foglio.addEventListener('close', () => { zitto(); if (ric && S.rip) ric.stop(); S.rip = null; });
+foglio.addEventListener('close', () => { zitto(); fermaMic(true); S.rip = null; });
 // Sur iPhone, la conversation reste au-dessus du clavier
 const vv = window.visualViewport, alza = () => { par.style.height = vv.height + 'px'; par.style.top = vv.offsetTop + 'px'; const c = $('chat'); if (c) c.scrollTop = c.scrollHeight; }; if (vv) { vv.addEventListener('resize', alza); vv.addEventListener('scroll', alza); }
 

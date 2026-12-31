@@ -73,3 +73,4 @@ dialog { width: min(640px, 100%); max-width: none; max-height: 88%; margin: auto
 .trad1 { min-width: 44px; min-height: 36px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; opacity: .7; font-size: 13px; }
 .salva { display: flex; align-items: flex-start; gap: 10px; } .salva > div { flex: 1; min-width: 0; } .salva .fatto { color: var(--verde); padding: 12px; } .salva .tondo { flex: none; }
 .schede { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--bordo); background: var(--vetro2); } .schede button { min-height: 44px; border-radius: 99px; text-align: center; font-weight: 600; } .schede [aria-pressed=true] { background: var(--ink); color: #1d1712; }
+.ascolta1.carica { animation: pulsa .5s infinite alternate; } .ascolta1.carica, .ascolta1.parla { color: var(--oro) !important; }
