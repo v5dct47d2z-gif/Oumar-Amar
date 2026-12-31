@@ -68,3 +68,5 @@ dialog { width: min(640px, 100%); max-width: none; max-height: 88%; margin: auto
 #bulle { position: fixed; z-index: 9; left: 50%; top: calc(74px + var(--su)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 16px; background: var(--ink); color: #1d1712; font-weight: 600; pointer-events: none; text-align: center; }
 @media (min-width: 900px) { body[data-p=vita] main { max-width: 1100px; } .basso { max-width: 620px; } .vuoto { grid-template-columns: 1fr 1fr; } .azioni { flex-wrap: wrap; } .volto { background-size: contain; background-repeat: no-repeat; background-position: center top; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* L'appli Claude pose un bouton « son » rond en bas à droite dès qu'une page joue du son : ce coin reste vide */
+.dire .aiuti { margin-right: 74px; } .parlato nav { padding-right: 74px; } .parlato nav a { font-size: 13px; } .corpo { padding-bottom: calc(70px + var(--giu)); }

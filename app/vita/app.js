@@ -28,11 +28,11 @@ let suono = null;
 const zitto = () => { suono?.pause(); try { tts?.stop(); } catch {} document.body.classList.remove('suona'); };
 async function ascolta(t) {
   const f = REG[pulito(t)]; if (!f) return false; zitto(); suono ??= new Audio(); const a = suono;
-  try { if (!suoni[f[1]]) { a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(() => {}); await pacco(f[0]); } a.src = 'data:audio/mpeg;base64,' + suoni[f[1]]; a.onplaying = () => document.body.classList.add('suona'); a.onended = a.onpause = () => document.body.classList.remove('suona'); await a.play(); } catch {}
+  try { if (!suoni[f[1]]) { a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; a.play().catch(() => {}); await pacco(f[0]); } a.src = 'data:audio/mpeg;base64,' + suoni[f[1]]; a.onplaying = () => document.body.classList.add('suona', 'parlato'); a.onended = a.onpause = () => document.body.classList.remove('suona'); await a.play(); } catch {}
   return true;
 }
 const TIMBRI = { m: ['rounded', 'buttery'], f: ['airy', 'glassy'] };
-function leggiClaude(righe, pers) { if (!tts) return; zitto(); tts.speak(righe.map(r => { const i = Math.max(0, pers.findIndex(p => p.nome === r.n)), p = pers[i]; return { text: r.it, voice: TIMBRI[p.s][i % 2], rate: p.eta > 64 ? .9 : p.eta < 30 ? 1.1 : 1 }; })).catch(() => {}); }
+function leggiClaude(righe, pers) { if (!tts) return; zitto(); document.body.classList.add('parlato'); tts.speak(righe.map(r => { const i = Math.max(0, pers.findIndex(p => p.nome === r.n)), p = pers[i]; return { text: r.it, voice: TIMBRI[p.s][i % 2], rate: p.eta > 64 ? .9 : p.eta < 30 ? 1.1 : 1 }; })).catch(() => {}); }
 const siSente = t => REG[pulito(t)] || tts;
 function di(t, n) { if (REG[pulito(t)]) return ascolta(t); leggiClaude([{ it: t, n }], S.c?.pers || [{ nome: '', s: 'm', eta: 30 }]); }
 
@@ -141,8 +141,8 @@ function dipingiC() {
   const c = S.c; par.hidden = !c; document.body.classList.toggle('conv', !!c); if (!c) { par.innerHTML = ''; return; }
   par.innerHTML = `<div class="volto" id="volto"></div><header class="testa"><div class="chi">${c.pers.length > 1 ? c.pers.map(p => faccia(p)).join('') : ''}<span><b>${c.pers.length > 1 ? c.pers.map(p => esc(chiama(persona(p.id) || p))).slice(0, 2).join(', ') + (c.pers.length > 2 ? '…' : '') : esc(chiama(persona(c.pers[0].id) || c.pers[0]))}</b><small>${c.telefono ? 'Al telefono' : LUOGHI[c.luogo].nome}</small></span></div><button class="chip" data-a="chiudi">${c.righe.some(r => r.io && !r.muto) ? 'Saluta e vai' : 'Tira dritto'}</button></header>
   <div class="chat" id="chat" aria-live="polite"></div>
-  <form class="dire" data-f="parla"><div class="aiuti"><button type="button" data-a="aiuto">${ic('idea')}Suggerisci</button><button type="button" data-a="taci">${ic('silenzio')}${c.ascolto ? 'Ascolta ancora' : 'Lascia parlare'}</button>${c.bar ? `<button type="button" data-a="menu">${ic('libro')}Listino</button>` : ''}</div>
-  <div class="riga2"><label for="txt" class="via">Ta réponse en italien</label><textarea id="txt" rows="1" lang="it" placeholder="${c.ascolto && !c.righe.some(r => r.io && !r.muto) ? 'Entra nel discorso…' : 'Rispondi come ti viene…'}">${esc(S.f.txt)}</textarea><button type="button" class="tondo mico" data-a="mic" aria-label="Parler en italien">${ic('mic')}</button><button class="tondo pri" aria-label="Envoyer">${ic('invia')}</button></div></form>`;
+  <form class="dire" data-f="parla"><div class="riga2"><label for="txt" class="via">Ta réponse en italien</label><textarea id="txt" rows="1" lang="it" placeholder="${c.ascolto && !c.righe.some(r => r.io && !r.muto) ? 'Entra nel discorso…' : 'Rispondi come ti viene…'}">${esc(S.f.txt)}</textarea><button type="button" class="tondo mico" data-a="mic" aria-label="Parler en italien">${ic('mic')}</button><button class="tondo pri" aria-label="Envoyer">${ic('invia')}</button></div>
+  <div class="aiuti"><button type="button" data-a="aiuto">${ic('idea')}Suggerisci</button><button type="button" data-a="taci">${ic('silenzio')}${c.ascolto ? 'Ascolta ancora' : 'Lascia parlare'}</button>${c.bar ? `<button type="button" data-a="menu">${ic('libro')}Listino</button>` : ''}</div></form>`;
   chatta(true); cresci();
 }
 function chatta(giu) {
