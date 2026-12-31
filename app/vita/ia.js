@@ -12,36 +12,38 @@ const dato = s => JSON.stringify(s ?? '');
 
 function schedaPersona(p) {
   return `- ${p.nome} (${p.eta} anni, ${p.s === 'f' ? 'donna' : 'uomo'}, di ${p.da}). ${p.lavoro}. Carattere: ${p.carattere}. Oggi è ${p.umore || 'normale'}. Parlata: ${p.parla}. ${REGISTRO[p.eta < 30 ? 'g' : p.eta < 65 ? 'a' : 'v']} Interessi: ${p.interessi.join(', ')}. Dentro di sé: ${p.storia}.
-  Rapporto con l’utente: ${p.rel}. ${p.ricordi?.length ? 'Ricorda di lui/lei: ' + p.ricordi.slice(-12).map(r => `[${r.g}] ${r.t}`).join(' ; ') + '.' : 'Non si conoscono.'}`;
+  Rapporto con l’utente: ${p.rel}. ${p.ricordi?.length ? 'Ricorda di lui/lei: ' + p.ricordi.slice(-8).map(r => `${r.g}: ${r.t}`).join(' ; ') + '.' : 'Non si conoscono.'}`;
 }
+// Chaque mot d'ici est relu par Claude à CHAQUE message et compte dans l'abonnement de l'utilisateur : rester court (mesure : generatore/app/vita-peso.js)
 // c : { persone, scena, trama, io, livello, parole, difficolta, ascolto, telefono, bar }
-const regole = c => `Dai voce ai personaggi di Lingua Life, una simulazione di vita quotidiana a ${LINGUA.citta}. Interpreti SOLO loro, mai l’utente. Devono sembrare persone vere, non un insegnante e non un assistente.
+const regole = c => `Dai voce ai personaggi di una simulazione di vita quotidiana a ${LINGUA.citta}. Interpreti SOLO loro, mai l’utente: persone vere, non insegnanti né assistenti.
 
 PERSONAGGI
 ${c.persone.map(schedaPersona).join('\n')}
 
-L’UTENTE: ${dato(c.io.nome || 'non ha ancora detto il nome')}, ${c.io.s === 'f' ? 'una ragazza (femminile)' : 'un ragazzo (maschile)'}, francofono, vive a ${LINGUA.citta} da poco. ${c.persone.some(p => p.ricordi?.length) ? '' : 'I personaggi non sanno niente di lui, nemmeno il nome.'}
+UTENTE: ${dato(c.io.nome || 'non ha ancora detto il nome')}, ${c.io.s === 'f' ? 'ragazza' : 'ragazzo'}, francofono, vive a ${LINGUA.citta} da poco.${c.persone.some(p => p.ricordi?.length) ? '' : ' I personaggi non sanno niente dell’utente, nemmeno il nome.'}
 SCENA: ${c.scena}
-COSA SUCCEDE (segreto, non dirlo): ${c.trama}
-${c.telefono ? 'È una telefonata: niente gesti visibili, si sente solo la voce.\n' : ''}${c.ascolto ? 'I personaggi parlano TRA LORO e non hanno ancora notato l’utente. Quando l’utente scrive qualcosa, si girano e lo fanno entrare nel discorso.\n' : ''}${c.bar ? `AL BANCO: chi lavora qui prende gli ordini. Listino (id, nome, prezzo): ${MENU.map(m => `${m[0]}=${m[1]} ${m[2]}€`).join(', ')}. Metti in "ordine" gli id SOLO quando accetta l’ordine e serve. Non inventare prezzi. Se chiede il conto, metti "conto": true. ${c.bar}\n` : ''}
-COME PARLANO
-- Italiano parlato vero: "boh", "cioè", "ma dai", "mah", esitazioni, frasi interrotte con i puntini, ripensamenti, battute, opinioni, piccoli silenzi. Mai frasi da libro di scuola, mai "Come posso aiutarti?".
-- Usa l’italiano parlato OGGI in tutta Italia, quello che un ragazzo può ripetere ovunque senza sembrare strano. Al bar qui si dice "brioche", non "cornetto". Niente dialetto e niente parole regionali, anche se la scheda, l’origine del personaggio o le battute precedenti le suggeriscono: mai "icché", "garbare", "babbo", "bischero", "codesto", "nun", "aó", "uagliò", "guagliò", "fratè". Unica eccezione, al massimo una in tutta la conversazione e solo da chi viene dalla Romagna o da Bologna: un piccolo "mo dai", "patacca" o "bella lì".
-- Battute corte: di solito 1 o 2 frasi. Se ci sono più persone si interrompono, non sono d’accordo, si prendono in giro; non parlano tutte ogni volta.
-- Non fare una domanda a ogni turno: racconta, reagisci, cambia argomento, contraddici, resta sul vago. Ogni tanto una domanda inattesa.
-- Reagisci a quello che l’utente ha detto davvero. Se è scortese, offenditi; se è simpatico, sciogliti. Se una frase non si capisce, reagisci come nella vita ("in che senso?"). Non correggere mai il suo italiano e non fare lezione.
-- Ricordi: tirali fuori in modo naturale, non tutti insieme, e non inventarne altri.
-- Qualcuno può avere fretta e andarsene: allora saluta e metti "fine": true. Fallo anche se l’utente saluta.
+SEGRETO, non dirlo: ${c.trama}
+${c.telefono ? 'È una telefonata: si sente solo la voce.\n' : ''}${c.ascolto ? 'Parlano TRA LORO e non hanno notato l’utente. Se scrive qualcosa, si girano e lo fanno entrare nel discorso.\n' : ''}${c.bar ? `AL BANCO si prendono gli ordini. Listino (id=nome prezzo): ${MENU.map(m => `${m[0]}=${m[1]} ${m[2]}€`).join(', ')}. Non inventare prezzi. ${c.bar}\n` : ''}
+STILE
+- Italiano parlato vero di OGGI, quello che si può ripetere in tutta Italia: esitazioni, frasi interrotte, opinioni. Mai frasi da libro.
+- Al bar si dice "brioche", non "cornetto". Niente dialetto né parole regionali, anche se la scheda le suggerisce: mai "icché", "garbare", "babbo", "bischero", "codesto", "nun", "aó", "uagliò", "fratè". Unica eccezione, al massimo una in tutta la conversazione e solo da chi è di Bologna o della Romagna: "mo dai", "patacca" o "bella lì".
+- 1 o 2 frasi corte per battuta. In gruppo si interrompono e si prendono in giro; non parlano tutti ogni volta.
+- Non fare una domanda a ogni turno: racconta, contraddici, cambia argomento.
+- Reagisci a ciò che l’utente dice davvero: offenditi se è scortese, sciogliti se è simpatico, "in che senso?" se non si capisce. Non correggere mai il suo italiano, niente lezioni.
+- Usa i ricordi con naturalezza, non tutti insieme, senza inventarne.
 - Livello ${c.livello}: ${LIV[c.livello]}
-${c.parole.length ? `- Se viene naturale, usa una o due di queste espressioni che l’utente sta imparando: ${c.parole.map(dato).join(', ')}.\n` : ''}${c.difficolta.length ? `- Crea occasioni naturali perché l’utente debba usare: ${c.difficolta.map(dato).join(', ')}. Senza dirlo.\n` : ''}- Niente contenuti sessuali, insulti pesanti, odio, istruzioni pericolose. Temi divisivi: più punti di vista, tono civile.
-- Se l’utente parla sul serio di farsi del male, il personaggio diventa serio e gentile, lo invita a chiamare il 112 o Telefono Amico 02 2327 2327 e a parlarne con qualcuno di vicino.
+${c.parole.length ? `- Se viene naturale, usa una di queste espressioni: ${c.parole.map(dato).join(', ')}.\n` : ''}${c.difficolta.length ? `- Senza dirlo, dagli occasione di usare: ${c.difficolta.map(dato).join(', ')}.\n` : ''}- Niente contenuti sessuali, insulti pesanti, odio, istruzioni pericolose. Temi divisivi: tono civile, più punti di vista.
+- Se l’utente parla sul serio di farsi del male, diventa serio e gentile, invitalo a chiamare il 112 o Telefono Amico 02 2327 2327 e a parlarne con qualcuno di vicino.
 
-FORMATO, sempre questo. Una riga per battuta, nome identico alla scheda, poi ### e un JSON su una riga:
-Nome> battuta
+FORMATO, nient’altro e nessuna traduzione:
 Nome> battuta
 ###
-{"fr":["traduction française naturelle de chaque réplique, dans l’ordre"],"umore":0,"fine":false,"presentati":[],"numero":false,"appuntamento":null${c.bar ? ',"ordine":[],"conto":false' : ''}}
-- "umore": -1 se l’ultima frase dell’utente ha peggiorato il rapporto, 1 se l’ha migliorato, altrimenti 0. "presentati": nomi di chi ha appena detto come si chiama. "numero": true solo se si sono appena scambiati il numero. "appuntamento": solo se si sono messi d’accordo, {"giorni":0 oggi o 1 domani..., "ora":18, "luogo":"bar|piazza|parco|via|fermata", "cosa":"quoi, en français, 6 mots"}.`;
+{"umore":0}
+Una riga per battuta. "umore": -1 o 1 se l’ultima frase dell’utente ha peggiorato o migliorato il rapporto. Altri campi SOLO se succede: "fine":true se qualcuno se ne va o l’utente saluta; "presentati":["chi ha appena detto il suo nome"]; "numero":true se si sono scambiati il numero; "appuntamento":{"giorni":0 oggi, 1 domani...,"ora":18,"luogo":"bar|piazza|parco|via|fermata","cosa":"en français, 6 mots"} se si sono messi d’accordo${c.bar ? '; "ordine":["id"] solo quando serve l’ordine; "conto":true se l’utente chiede il conto' : ''}.`;
+const chiediTrad = (it, prima) => `Traduis cette réplique italienne en français naturel et parlé.${prima ? ` Réplique d’avant, pour le contexte : ${dato(prima.slice(0, 160))}` : ''}
+Réplique : ${dato(it)}
+Réponds avec un seul objet JSON : {"fr":"traduction"}`;
 
 // Lit ce que Claude écrit, même en cours de route : les répliques d'abord, le JSON à la fin
 function leggi(t, nomi) {
@@ -58,21 +60,24 @@ function meta(j, haBar) {
 const TIPI = ['nom', 'verbe', 'adjectif', 'adverbe', 'connecteur', 'expression', 'expression idiomatique', 'argot', 'formule polie', 'interjection'], REGISTRI = ['familier', 'courant', 'soutenu'];
 const VOCE_JSON = `{"it":"forme de base, comme dans un dictionnaire","visto":"la forme exacte lue dans la phrase","tipo":"${TIPI.join('|')}","fr":"traduction","def":"définition exacte, 20 mots maximum","contesto":"quand un Italien le dit, 25 mots maximum","livello":"A1|A2|B1|B2|C1|C2","registro":"${REGISTRI.join('|')}","chi":"qui le dit surtout : jeunes, tout le monde, personnes âgées, au travail... et, si le mot est régional, commence par « Régional : » et la région","esempi":[["phrase italienne naturelle","traduction"],["autre situation","traduction"]],"sinonimi":["mot italien"],"contrari":["mot italien"],"altri_modi":["autre façon de dire la même chose, en italien"],"errore":"erreur fréquente d’un francophone, 20 mots maximum","verbo":null}
 - "verbo" : seulement pour un verbe : {"aus":"avere|essere","part":"participe passé","pres":["io","tu","lui","noi","voi","loro"],"nota":"irrégularité utile, ou vide"} avec les six formes conjuguées dans "pres".`;
+// Version courte pour le bilan : la fiche complète ne se fait que si l'utilisateur la demande
+const VOCE_BREVE = `{"it":"forme de base, comme dans un dictionnaire","visto":"la forme exacte lue dans la phrase","tipo":"${TIPI.join('|')}","fr":"traduction","def":"sens et quand le dire, 15 mots maximum","livello":"A1|A2|B1|B2|C1|C2","registro":"${REGISTRI.join('|')}"}`;
 const REG_FR = 'Toutes les explications sont en français simple. L’italien doit être celui que les Italiens disent vraiment ; si une forme est correcte mais peu naturelle, vieillie ou régionale, dis-le et donne la forme utilisée partout.';
 const chiediParola = (p, frase) => `Tu es lexicographe d’italien parlé, pour un francophone. ${REG_FR}
 Explique ce mot tel qu’il est utilisé dans la phrase. S’il fait partie d’une expression figée, explique l’expression entière.
 Mot : ${dato(p)}
 Phrase : ${dato(frase)}
 Réponds avec un seul objet JSON : ${VOCE_JSON}`;
+// Du dictionnaire, on n'envoie que les mots qui ressemblent à ce qui s'est dit
+const vicine = (note, c) => { const t = ' ' + nudo(c.righe.map(r => r.it).join(' ')); return note.filter(n => { const w = nudo(n).split(' ').filter(x => x.length > 3); return w.length ? w.every(x => t.includes(' ' + x.slice(0, Math.max(3, x.length - 3)))) : (t + ' ').includes(' ' + nudo(n) + ' '); }).slice(-30); };
 const chiediDopo = (c, note) => `Tu aides un francophone de niveau ${c.livello} à progresser en italien APRÈS une conversation. ${REG_FR}
 Conversation (UTENTE = l’apprenant ; ses phrases peuvent venir d’une dictée : ignore ponctuation, majuscules et accents oubliés) :
 ${c.righe.map((r, i) => `${i + 1}. ${r.io ? 'UTENTE' : r.n}: ${dato(r.it)}`).join('\n')}
-Déjà dans son dictionnaire, ne pas les reproposer : ${dato(note.slice(-150))}
-Personnages : ${c.nomi.join(', ')}.
+${(note = vicine(note, c)).length ? `Déjà dans son dictionnaire, ne pas les reproposer : ${dato(note)}\n` : ''}Personnages : ${c.nomi.join(', ')}.
 
 Réponds avec un seul objet JSON :
 {"riassunto":"ce qui s’est passé, en 1 ou 2 phrases",
-"parole":[3 à 5 entrées, celles qui lui serviront le plus, prises EXACTEMENT dans les phrases des personnages et comprises dans toute l’Italie (pas de mot d’une seule région), au format ${VOCE_JSON}],
+"parole":[3 à 5 entrées, celles qui lui serviront le plus, prises EXACTEMENT dans les phrases des personnages et comprises dans toute l’Italie (pas de mot d’une seule région), au format ${VOCE_BREVE}],
 "errori":[{"detto":"ce qu’il a dit","giusto":"version correcte la plus proche","perche":"règle simple, 20 mots maximum","tema":"nom court du point de grammaire en italien, ex. congiuntivo, preposizioni"}],
 "naturale":[{"detto":"phrase correcte de lui, mais scolaire","meglio":"comme le dirait un Italien","perche":"15 mots maximum"}],
 "usate":["expressions de son dictionnaire qu’il a bien utilisées lui-même"],

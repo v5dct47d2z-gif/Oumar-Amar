@@ -70,3 +70,4 @@ dialog { width: min(640px, 100%); max-width: none; max-height: 88%; margin: auto
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* L'appli Claude pose un bouton « son » rond en bas à droite dès qu'une page joue du son : ce coin reste vide */
 .dire .aiuti { margin-right: 74px; } .parlato nav { padding-right: 74px; } .parlato nav a { font-size: 13px; } .corpo { padding-bottom: calc(70px + var(--giu)); }
+.trad1 { min-width: 44px; min-height: 36px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; opacity: .7; font-size: 13px; }
