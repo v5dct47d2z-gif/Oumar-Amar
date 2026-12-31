@@ -1,0 +1,56 @@
+@1
+# Qui parle, et comment il le sait
+> Devant une affirmation, trois questions : qui le dit ? comment il le sait ? qu'est-ce qu'il y gagne ?
+> Le bon réflexe des vérificateurs n'est pas de lire la page plus attentivement. C'est de la quitter pour voir ce que d'autres disent de cette source.
+> Une vidéo avec des millions de vues prouve qu'elle est regardée, pas qu'elle est vraie.
+= « Ce complément double ta force. » Qui : celui qui le vend. Comment il le sait : il ne le dit pas.
+? Pour vérifier un site inconnu, le plus efficace ? | Ouvrir un autre onglet et chercher ce qu'on en dit | Lire la page « À propos » | Regarder si le design est propre :: Un site peut dire tout ce qu'il veut sur lui-même.
+? « Des chercheurs ont prouvé que... » Il manque : | Qui, où, et sur combien de personnes | Rien, c'est de la science | Le prix :: Sans ça, on ne peut rien vérifier.
+? Beaucoup de vues signifie : | Que ça attire l'attention | Que c'est vrai | Que c'est faux :: Le faux voyage souvent très bien, parce qu'il surprend.
+~ Prends une affirmation vue aujourd'hui et réponds aux trois questions. | « Boire de l'eau citronnée fait maigrir. Un influenceur. Il ne dit pas comment il le sait. Il vend un programme. » :: Les trois réponses ; Une conclusion prudente
+# Ensemble ne veut pas dire à cause de
+> Deux choses qui montent ensemble ne se causent pas forcément. L'été, on vend plus de glaces et il y a plus de noyades. La cause commune, c'est la chaleur.
+> Avant de dire « A cause B », vérifie : et si c'était B qui cause A ? et s'il y avait un C ? et si c'était le hasard ?
+> La meilleure preuve : une expérience où l'on change seulement A, avec des groupes tirés au sort.
+= « Les gens riches se lèvent tôt. » Peut-être. Mais les boulangers aussi.
+? Glaces et noyades augmentent ensemble. Pourquoi ? | La chaleur cause les deux | Les glaces font couler | Les noyades donnent faim :: C'est le fameux troisième facteur.
+? « Ceux qui prennent des vitamines sont en meilleure santé. » Autre explication ? | Ils prennent peut-être déjà soin d'eux | Aucune | Les vitamines rendent jeune :: La santé peut venir du reste de leur vie.
+? Pourquoi tirer les groupes au sort ? | Pour qu'ils se ressemblent au départ | Pour aller plus vite | Pour surprendre :: Ainsi, la différence à la fin vient de ce qu'on a changé.
+~ Trouve un autre facteur possible : « Les élèves qui ont un bureau ont de meilleures notes. » | « Leurs parents ont peut-être plus d'argent, de place, ou de temps pour les aider. » :: Un troisième facteur ; Il explique les deux choses
+# Les arguments qui trichent
+> L'homme de paille : déformer ton idée pour la battre plus facilement. L'attaque personnelle : viser toi, pas ton argument.
+> Le faux dilemme : « Soit tu es avec nous, soit contre nous. » La pente glissante : « Si on accepte ça, demain ce sera le chaos. »
+> Repérer une triche ne prouve pas que la conclusion est fausse. Ça prouve que l'argument ne tient pas.
+= « Il faudrait moins de voitures en centre-ville. » / « Donc tu veux empêcher les gens de travailler ! » Homme de paille.
+? « Tu n'as pas d'enfants, tu ne peux pas parler d'école. » C'est : | Une attaque personnelle | Un homme de paille | Un faux dilemme :: L'argument sur l'école reste sans réponse.
+? « Soit tu investis maintenant, soit tu restes pauvre. » C'est : | Un faux dilemme | Une pente glissante | Un bon conseil :: Il existe évidemment d'autres chemins. C'est aussi une phrase de vendeur.
+? Un argument est mauvais, donc la conclusion : | N'est pas prouvée | Est fausse | Est vraie :: On peut avoir raison pour de mauvaises raisons.
+~ Réponds à un homme de paille : tu as dit « je veux moins sortir », on te répond « donc tu ne nous aimes plus ». | « Ce n'est pas ce que j'ai dit. Je veux sortir moins, pas arrêter de vous voir. » :: Tu redis ta vraie idée ; Tu restes calme
+@2
+# Le piège du test positif
+> Une maladie touche 1 personne sur 1 000. Un test se trompe dans 5 % des cas chez les gens sains. Tu es positif. Es-tu malade ? Probablement pas.
+> Sur 1 000 personnes : 1 malade, et environ 50 personnes saines positives à tort. Donc à peu près 1 chance sur 50 d'être malade.
+> On oublie presque toujours le point de départ : est-ce que la chose est rare ?
+= C'est pour ça qu'on refait un second test : il élimine la plupart des erreurs du premier.
+? Dans l'exemple, un positif est malade à peu près : | 1 fois sur 50 | 95 fois sur 100 | 1 fois sur 2 :: Presque tous les positifs viennent des 999 personnes saines.
+? Qu'est-ce qu'on oublie le plus souvent ? | La rareté de départ | La précision du test | Le prix :: On retient « fiable à 95 % » et on s'arrête là.
+? Un logiciel repère les fraudeurs « à 99 % ». Il y a 1 fraudeur sur 10 000. Beaucoup d'alertes seront : | Des fausses alertes | De vrais fraudeurs | Impossibles à compter :: 1 % de 9 999 honnêtes fait environ 100 fausses alertes pour 1 vrai.
+~ Explique à un ami de 15 ans pourquoi un test positif peut être faux, en trois phrases. | « La maladie est très rare. Le test se trompe un peu, mais sur énormément de gens sains. Donc la plupart des positifs sont des erreurs. » :: Trois phrases ; La rareté est dite ; Aucun mot compliqué
+# Les chiffres qui font peur
+> « Le risque double ! » De combien à combien ? De 1 à 2 sur un million, ça double, et ça ne change rien à ta vie.
+> Demande toujours le chiffre absolu, la période et la comparaison.
+> Une moyenne peut cacher beaucoup : dix personnes à 1 500 euros et une à 100 000, la moyenne dépasse 10 000. La médiane, elle, reste à 1 500.
+= « Salaire moyen : 10 000 euros ! » Sur onze personnes, dix gagnent 1 500.
+? « +100 % de risque » : que demandes-tu ? | De combien à combien ? | À qui la faute ? | Depuis quand tu le sais ? :: Le pourcentage seul ne dit pas si le risque est grand.
+? Pour savoir ce que gagne une personne « du milieu », on regarde : | La médiane | La moyenne | Le maximum :: La moyenne est tirée vers le haut par quelques très gros revenus.
+? Un graphique commence à 95 au lieu de 0. Effet ? | Les différences ont l'air énormes | Aucun | Les données sont fausses :: Les chiffres sont bons, c'est l'image qui trompe. Regarde l'axe.
+~ Trouve un chiffre dans l'actualité et écris la question qu'il faudrait poser. | « Les vols augmentent de 30 %. Par rapport à quelle année, et combien ça fait en nombre ? » :: Un vrai chiffre ; Une question sur l'absolu, la période ou la comparaison
+# Défendre l'idée d'en face
+> Le contraire de l'homme de paille : construire la version la plus forte de l'idée que tu refuses. Si tu n'y arrives pas, tu ne la connais pas assez.
+> Donne un degré de confiance à tes opinions : 60 %, 80 %, 95 %. C'est plus honnête, et plus facile à ajuster.
+> Changer d'avis devant une bonne preuve n'est pas une défaite. C'est exactement à ça que servent les preuves.
+= « Je suis sûr à 70 % que ça va marcher. Si on n'a aucune réponse vendredi, je descends à 40. »
+? Construire la meilleure version de l'idée adverse sert à : | Vérifier que je la comprends vraiment | Lui donner raison | Gagner du temps :: Et ton désaccord devient beaucoup plus solide.
+? « J'en suis sûr à 100 %. » Le problème ? | Aucune preuve ne pourra me faire bouger | C'est arrogant | Rien :: Même 95 % laisse une porte ouverte.
+? Une preuve solide te contredit. Tu : | Baisses ta confiance | Cherches un défaut jusqu'à en trouver un | Changes totalement d'avis tout de suite :: On ajuste, à la mesure de la preuve.
+~ Prends une opinion que tu refuses et écris son meilleur argument, honnêtement. | « Contre le télétravail : les nouveaux apprennent beaucoup en regardant travailler les autres, et ça, on ne le remplace pas. » :: Quelqu'un qui y croit dirait « oui, c'est ça » ; Aucune ironie

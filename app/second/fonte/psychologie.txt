@@ -1,0 +1,92 @@
+@1
+# Ce que dit une émotion
+> Une émotion est un signal, pas un ordre. La peur signale un danger possible, la colère une limite franchie, la tristesse une perte, la honte le regard des autres.
+> Le signal peut se tromper : avoir peur avant un entretien ne veut pas dire qu'il est dangereux.
+> Mettre un mot précis dessus la fait souvent baisser. « Je suis vexé » aide plus que « je suis mal ».
+= Tu es en colère contre un ami en retard. En regardant bien, tu es surtout vexé : tu as l'impression de passer après les autres.
+? La colère signale souvent : | Une limite franchie | Une perte | Un danger physique :: Demande-toi laquelle : c'est elle qu'il faut dire, pas crier.
+? Pourquoi chercher le mot précis ? | Nommer l'émotion l'apaise souvent | Pour parler comme un psy | Pour la faire durer :: Des études montrent un effet modeste mais réel quand on met des mots sur ce qu'on ressent.
+? « J'ai peur, donc c'est dangereux. » C'est : | Un signal pris pour une preuve | Un bon raisonnement | De la prudence :: L'émotion est vraie, sa conclusion pas forcément.
+~ Pense à un moment désagréable de ta semaine. Quelle émotion précise, et quel signal ? | « Vexé. Signal : je voulais qu'on me demande mon avis. » :: Un mot précis, pas « mal » ; Le signal derrière ; Pas de jugement sur toi
+# Il est comme ça, ou il a passé une sale journée ?
+> Quand quelqu'un nous double en voiture, on pense « quel égoïste ». Quand c'est nous, on pense « je suis pressé ». C'est l'erreur fondamentale d'attribution.
+> On explique les actes des autres par leur caractère, et les nôtres par la situation.
+> Le réflexe utile : chercher une autre explication avant de juger. Tu n'es pas obligé d'y croire, juste d'en trouver une.
+= Il n'a pas répondu à ton message. « Il s'en fiche. » Autre explication : il l'a lu en travaillant et il a oublié.
+? La serveuse est froide. Quelle explication regarde la situation ? | Elle finit peut-être un service de dix heures | Elle est désagréable | Elle ne m'aime pas :: Les deux autres parlent de son caractère ou de toi.
+? Pour nos propres erreurs, on invoque plutôt : | Les circonstances | Notre caractère | Notre éducation :: C'est l'autre moitié du même biais.
+? À quoi sert de chercher une autre explication ? | À éviter de réagir à une histoire inventée | À excuser tout le monde | À ne jamais se fâcher :: Tu peux quand même te fâcher, mais pour la bonne raison.
+~ Quelqu'un t'a agacé récemment. Écris deux explications qui ne parlent pas de son caractère. | « Il était pressé. Il n'a pas compris que c'était important pour moi. » :: Deux explications ; Aucune insulte cachée ; Elles sont possibles
+# Personne ne te regarde autant
+> On croit que tout le monde remarque nos erreurs. C'est l'effet projecteur : on surestime beaucoup l'attention des autres.
+> Dans une expérience connue, des étudiants entraient avec un t-shirt gênant. Ils pensaient qu'environ la moitié de la salle l'avait vu. En vrai, c'était à peu près une personne sur quatre.
+> Les autres pensent surtout à eux-mêmes, et à ce que TU penses d'eux.
+= Tu as bafouillé au téléphone. Tu y penses encore le soir. La personne, elle, a oublié en raccrochant.
+? L'effet projecteur, c'est : | Surestimer l'attention des autres sur nous | Aimer être regardé | Mieux jouer devant un public :: On se voit de l'intérieur, donc en gros plan. Les autres, non.
+? Dans l'expérience du t-shirt, combien l'avaient vraiment remarqué ? | Environ une personne sur quatre | Presque tout le monde | Personne :: Moins que ce que craignaient les étudiants, mais pas zéro.
+? Avant d'entrer dans une pièce, quelle pensée aide ? | « Ils pensent surtout à eux. » | « Il faut que je sois parfait. » | « Ils vont tous me juger. » :: Ce n'est pas du mépris, c'est juste comme ça que marche l'attention.
+~ Note une gêne récente. Sur dix personnes présentes, combien s'en souviennent vraiment aujourd'hui ? | « J'ai renversé un verre. Une personne, peut-être, celle qui a eu la nappe. » :: Une gêne réelle ; Un nombre honnête
+# On voit ce qu'on croit déjà
+> Le biais de confirmation : on remarque ce qui confirme notre idée, on oublie le reste. Si tu penses que quelqu'un ne t'aime pas, tu trouveras des preuves.
+> La mémoire aussi reconstruit. À chaque souvenir, on peut modifier un détail sans le savoir, et en être très sûr quand même.
+> L'antidote : chercher activement ce qui te donnerait tort.
+= « Elle m'ignore. » Preuves : elle n'a pas dit bonjour. Preuves contraires : elle t'a gardé une place hier. Tu l'avais oublié.
+? Tu crois être nul à l'oral. Que fait le biais de confirmation ? | Il te fait retenir surtout tes ratés | Il te rend nul | Il te fait oublier tes ratés :: Les fois où ça s'est bien passé ne « comptent » pas dans ta tête.
+? Être très sûr d'un souvenir veut dire : | Pas forcément qu'il est exact | Qu'il est exact | Qu'il est faux :: Certitude et exactitude sont deux choses différentes.
+? L'antidote ? | Chercher ce qui me donnerait tort | Écouter mon instinct | Demander à ceux qui pensent comme moi :: Tes proches qui pensent comme toi renforcent le biais.
+~ Écris une idée négative que tu as sur toi, puis deux faits qui la contredisent. | « Je n'ai pas de volonté. Pourtant j'apprends l'italien, et je n'ai pas raté un jour de travail ce mois-ci. » :: Deux faits datables ; Pas de compliment vague
+# Pourquoi une habitude tient
+> Un comportement suivi d'un effet agréable revient plus souvent. C'est le renforcement. L'effet compte surtout s'il est immédiat.
+> C'est pour ça que le téléphone gagne contre les études : la récompense est tout de suite, et imprévisible. L'imprévu accroche encore plus.
+> Pour une bonne habitude, rapproche la récompense : quelque chose d'agréable pendant, ou juste après.
+= Un podcast que tu n'écoutes QUE pendant le sport. La récompense arrive en même temps que l'effort.
+? Quelle récompense renforce le plus ? | Immédiate | Dans six mois | Celle qu'on te promet :: Le cerveau relie surtout ce qui se suit de près.
+? Pourquoi les notifications accrochent autant ? | On ne sait jamais laquelle sera intéressante | Elles sont bruyantes | Elles sont utiles :: Une récompense imprévisible entretient le comportement, comme une machine à sous.
+? Comment rapprocher la récompense du sport ? | Un podcast réservé à la séance | Penser à l'été prochain | Se punir si on rate :: L'été est trop loin, et la punition fait surtout fuir.
+~ Choisis une habitude que tu veux tenir et trouve-lui une récompense immédiate. | « Réviser l'anglais : seulement avec mon café préféré. » :: L'habitude est précise ; La récompense arrive pendant ou juste après
+@2
+# Quand nos actes contredisent nos idées
+> La dissonance cognitive, c'est l'inconfort entre ce qu'on pense et ce qu'on fait. On peut changer l'acte... ou, plus facile, changer l'idée.
+> « Je fume, mais mon grand-père a vécu 90 ans. » L'histoire sert à supprimer l'inconfort, pas à dire la vérité.
+> Plus on a payé cher (argent, temps, fierté), plus on défend son choix, même mauvais.
+= Tu as payé une formation nulle 300 euros. Tu te surprends à dire : « Il y a quand même du bon. »
+? Exemple de dissonance réduite en changeant l'idée ? | « Je mens, mais c'est pour son bien. » | « J'arrête de mentir. » | « Je ne sais pas si je mens. » :: Arrêter, ce serait changer l'acte. C'est plus dur.
+? Pourquoi défend-on un achat raté ? | Pour ne pas avoir à se dire qu'on s'est trompé | Parce qu'il s'améliore | Par politesse :: Plus le prix est élevé, plus l'aveu fait mal.
+? La bonne question face à une excuse ? | « Est-ce que je la croirais si un autre la disait ? » | « Est-ce qu'elle me calme ? » | « Est-ce qu'elle est bien dite ? » :: Vue chez un autre, une excuse se voit tout de suite.
+~ Écris une phrase que tu te dis pour justifier quelque chose que tu voudrais changer. Puis la version honnête. | « Je n'ai pas le temps. » puis « J'ai le temps, mais je le passe sur mon téléphone. » :: Deux phrases ; La deuxième pique un peu
+# On essaie de t'influencer
+> Quatre leviers classiques : la réciprocité (on te donne, tu te sens obligé), la rareté (« plus que 2 »), la preuve sociale (« 10 000 clients »), l'engagement (un petit oui, puis un gros).
+> Ils marchent parce qu'ils sont souvent utiles : suivre la foule évite bien des erreurs. Le problème, c'est quand on les fabrique.
+> Défense : sortir du moment. « Je te réponds demain. » Une vraie bonne offre survit à une nuit.
+= « Le prix, c'est seulement si vous signez maintenant. » C'est la pression qui est vendue, pas le produit.
+? « Tiens, un échantillon gratuit ! » Quel levier ? | La réciprocité | La rareté | La preuve sociale :: Un petit cadeau crée une petite dette.
+? On te demande d'abord une signature, puis un don. Quel levier ? | L'engagement | La rareté | L'autorité :: Après un premier oui, on veut rester cohérent avec soi-même.
+? La meilleure défense générale ? | Repousser la décision | Dire non à tout | Trouver le levier à voix haute :: Reconnaître le levier aide, mais c'est le temps qui enlève la pression.
+~ Trouve une publicité vue aujourd'hui et nomme son levier. | « Une appli : -70 % jusqu'à minuit. Rareté, et demain ce sera pareil. » :: Une vraie publicité ; Un levier nommé
+# Lire les gens, sans se raconter d'histoires
+> Repérer un menteur à son regard ou à son nez, ça ne marche pas. Même des professionnels font à peine mieux que le hasard.
+> Ce qui aide : connaître le comportement normal de la personne, puis remarquer un changement. Et ensuite, poser une question ouverte.
+> Un changement dit « il se passe quelque chose », jamais « voilà ce qui se passe ».
+= Ton ami, d'habitude bavard, répond par oui et par non. Tu ne conclus rien : « Tu as l'air ailleurs. Tout va bien ? »
+? Il regarde en haut à gauche en parlant : | Ça ne prouve rien | Il ment | Il invente :: L'idée est très répandue, mais les tests ne la confirment pas.
+? Le signal le plus utile ? | Un changement par rapport à son habitude | Les bras croisés | Un clignement d'yeux :: Il faut d'abord connaître la normale.
+? Tu remarques un changement. Ensuite ? | Tu poses une question ouverte | Tu lui dis ce qu'il ressent | Tu ne dis rien et tu en parles aux autres :: Seul lui peut te donner le sens.
+~ Écris la phrase que tu dirais à quelqu'un qui te semble différent de d'habitude. | « Je te trouve plus calme que d'habitude. Il se passe quelque chose, ou tu es juste fatigué ? » :: Tu décris, tu n'accuses pas ; Tu laisses une sortie facile
+# Faire baisser une émotion
+> Deux moments pour agir. Avant : changer ta façon de voir la situation (réévaluation). Pendant : agir sur le corps, par exemple une expiration plus longue que l'inspiration.
+> Cacher ce qu'on ressent (faire comme si de rien n'était) fatigue et ne fait pas baisser l'émotion.
+> Se défouler en frappant un coussin entretient plutôt la colère. Marcher et attendre marche mieux.
+= « Ce refus prouve que je suis nul » devient « Ce refus me dit qu'il manquait un exemple dans ma lettre ».
+? La réévaluation, c'est : | Voir la situation autrement, sans mentir | Se répéter que tout va bien | Ne plus y penser :: La nouvelle lecture doit être vraie, sinon ton cerveau n'y croit pas.
+? Très en colère, le plus utile tout de suite ? | S'éloigner et souffler lentement | Frapper un coussin | Envoyer le message maintenant :: Se défouler garde le corps en alerte. Le message peut attendre une heure.
+? Garder un visage de marbre : | Fatigue sans faire baisser l'émotion | Supprime l'émotion | Est la méthode la plus saine :: Ça sert parfois, sur le moment, mais ça ne règle rien.
+~ Prends une déception récente et écris une autre lecture, vraie elle aussi. | « Il n'a pas acheté. Autre lecture : je sais maintenant que mon prix n'était pas clair. » :: La nouvelle lecture est vraie ; Elle débouche sur une action
+# Ce qui donne vraiment envie
+> Trois besoins nourrissent la motivation durable : choisir (autonomie), progresser (compétence), être relié à d'autres (lien).
+> Une récompense peut abîmer l'envie : payer quelqu'un pour ce qu'il aimait déjà peut transformer un plaisir en travail.
+> Si tu n'as plus envie, cherche lequel des trois manque. La réponse n'est presque jamais « plus de volonté ».
+= Tu lâches la salle. Tu progresses, tu as choisi le programme... mais tu y vas toujours seul. Il manque le lien.
+? Les trois besoins ? | Choisir, progresser, être relié | Argent, gloire, repos | Peur, envie, habitude :: C'est la théorie de l'autodétermination, une des mieux étudiées sur la motivation.
+? Un enfant adore dessiner. On le paie à chaque dessin. Risque ? | Il dessine moins par plaisir | Il dessine mieux pour toujours | Aucun :: L'effet a été observé quand la récompense est annoncée à l'avance.
+? « Je n'ai plus envie. » Première question ? | Lequel des trois besoins manque ? | Comment me forcer ? | Qui est responsable ? :: Se forcer marche quelques jours. Réparer ce qui manque dure plus longtemps.
+~ Prends une activité que tu as abandonnée. Lequel des trois manquait ? | « La guitare. Je ne voyais aucun progrès, parce que je jouais toujours le même morceau. » :: Une activité réelle ; Un seul besoin, avec un fait

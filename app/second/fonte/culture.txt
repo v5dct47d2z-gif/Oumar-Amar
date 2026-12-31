@@ -1,0 +1,56 @@
+@1
+# Pourquoi les prix montent
+> L'inflation, c'est la hausse générale des prix. Avec 5 % par an, ce qui coûtait 100 euros en coûte 105 l'année suivante : ton argent achète moins.
+> Causes fréquentes : la demande dépasse l'offre, l'énergie ou les matières coûtent plus cher, ou trop d'argent circule par rapport à ce qui est produit.
+> En zone euro, la Banque centrale européenne vise 2 % à moyen terme. Si ça monte trop, elle augmente ses taux : emprunter coûte plus cher, on dépense moins.
+= Ton salaire augmente de 3 %, les prix de 5 %. Tu gagnes plus, mais tu peux acheter moins.
+? Inflation de 5 %, salaire à +3 %. Ton pouvoir d'achat : | Baisse | Monte | Ne bouge pas :: Tu perds à peu près 2 %.
+? « L'inflation baisse de 5 à 2 %. » Les prix : | Montent encore, moins vite | Baissent | S'arrêtent :: Il faudrait une inflation négative pour que les prix baissent.
+? Pourquoi une banque centrale monte ses taux ? | Pour freiner la demande | Pour gagner de l'argent | Pour faire monter les salaires :: Crédit plus cher, donc moins d'achats, donc moins de pression sur les prix.
+~ Explique à voix haute l'inflation en trente secondes, avec un exemple de ta vie. Puis écris ta phrase la plus claire. | « Mon panier de courses était à 40, il est à 44, et il est identique. » :: Un exemple personnel ; La différence entre prix et salaire
+# Le climat, en clair
+> Le Soleil chauffe la Terre, qui renvoie de la chaleur. Certains gaz (CO2, méthane, vapeur d'eau) en retiennent une partie : c'est l'effet de serre. Sans lui, il ferait environ -18 °C en moyenne.
+> Le problème n'est pas l'effet de serre, c'est qu'on le renforce, surtout en brûlant du charbon, du pétrole et du gaz.
+> Météo et climat, ce n'est pas pareil : la météo, c'est ce jour ; le climat, c'est la moyenne sur environ trente ans.
+= Une semaine glaciale en mars ne contredit pas le réchauffement. Une moyenne sur trente ans, si elle baissait, oui.
+? « Il a neigé en avril, donc le climat ne se réchauffe pas. » L'erreur ? | Confondre météo et climat | Confondre neige et pluie | Aucune :: Un jour ne dit rien sur trente ans.
+? Sans aucun effet de serre, la Terre serait : | Glacée | Parfaite | Brûlante :: Environ -18 °C en moyenne, au lieu de +15.
+? La principale cause humaine ? | Brûler du charbon, du pétrole et du gaz | Les volcans | Le trou dans la couche d'ozone :: Le trou d'ozone est un autre problème. Il se réduit lentement.
+~ Quelqu'un te dit : « Le climat a toujours changé. » Réponds en deux phrases, sans mépris. | « Oui, mais d'habitude sur des milliers d'années. Là, c'est en un siècle, et on sait d'où vient le CO2. » :: Tu reconnais ce qui est vrai ; Tu donnes la différence
+# Virus, bactérie, vaccin
+> Une bactérie est une cellule vivante qui se débrouille seule. Un virus a besoin de nos cellules pour se multiplier.
+> L'antibiotique agit sur les bactéries, jamais sur les virus. Contre un rhume, il ne sert à rien, et mal utilisé il rend les bactéries résistantes.
+> Un vaccin montre au corps un morceau ou une version inoffensive du microbe. Il s'entraîne, et réagit plus vite le jour où le vrai arrive.
+= Rhume et grippe : virus. Beaucoup d'infections urinaires : bactéries. C'est le médecin qui tranche.
+? Un antibiotique contre un rhume : | Ne sert à rien | Guérit plus vite | Est obligatoire :: Le rhume est causé par des virus.
+? Que fait un vaccin ? | Il entraîne les défenses avant | Il tue le virus pendant la maladie | Il remplace les défenses :: Il agit surtout avant la rencontre.
+? La résistance aux antibiotiques, c'est quand : | Les bactéries n'y réagissent plus | Le corps s'habitue | Le médicament est périmé :: Ce sont les bactéries qui changent, pas toi.
+~ Explique la différence entre virus et bactérie avec une image à toi. | « La bactérie est un squatteur avec sa propre cuisine. Le virus a besoin de la tienne. » :: L'image est juste ; Tu dis lequel réagit à l'antibiotique
+@2
+# Le monde coupé en deux
+> Après 1945, deux grandes puissances : les États-Unis et l'URSS. Elles ne se battent pas directement, elles s'affrontent par la propagande, l'espace, l'espionnage et des guerres ailleurs (Corée, Vietnam, Afghanistan).
+> Moment le plus dangereux : la crise de Cuba, en octobre 1962. Le mur de Berlin tombe le 9 novembre 1989, l'URSS disparaît fin 1991.
+> L'OTAN naît en 1949, dans ce contexte. Beaucoup de tensions d'aujourd'hui se comprennent mieux avec cette carte en tête.
+= « Froide » parce que les deux grands ne se sont jamais tiré dessus directement à grande échelle. Pour les Coréens ou les Vietnamiens, elle était brûlante.
+? Pourquoi « froide » ? | Pas de guerre directe entre les deux puissances | Elle se passait en Russie | Il n'y a eu aucun mort :: Il y a eu des millions de morts dans des guerres liées.
+? Dans l'ordre : | Cuba 1962, Mur 1989, fin de l'URSS 1991 | Mur, Cuba, fin de l'URSS | Fin de l'URSS, Mur, Cuba :: Le mur avait été construit en 1961.
+? L'OTAN est créée en : | 1949 | 1918 | 1989 :: Quatre ans après la fin de la Seconde Guerre mondiale.
+~ Raconte la guerre froide en cinq phrases, sans notes. Puis vérifie et écris ce que tu avais oublié. | « J'avais oublié la Corée et la date de Cuba. » :: Dit sans regarder ; Un oubli noté
+# Comment l'Europe décide
+> La Commission européenne propose les lois. Le Parlement (élu par les citoyens) et le Conseil (les ministres des pays) les discutent et les votent.
+> Le Conseil européen réunit les chefs d'État et de gouvernement : il donne les grandes directions, il ne vote pas les lois.
+> 27 pays depuis le départ du Royaume-Uni en 2020. Tous n'ont pas l'euro.
+= Le chargeur unique USB-C : proposé par la Commission, voté par le Parlement et les ministres, obligatoire sur les téléphones neufs depuis fin 2024.
+? Qui propose les lois ? | La Commission | Le Parlement | La Banque centrale :: Le Parlement peut demander une proposition, mais c'est la Commission qui l'écrit.
+? Qui les citoyens élisent-ils directement ? | Le Parlement | La Commission | Le Conseil :: Tous les cinq ans.
+? Tous les pays de l'Union ont l'euro ? | Non | Oui | Seulement depuis 2020 :: La Suède, la Pologne ou le Danemark, par exemple, gardent leur monnaie.
+~ Trouve une règle européenne qui touche ta vie et explique-la en deux phrases. | « Téléphoner en France avec mon forfait italien, sans frais en plus. C'est la fin de l'itinérance payante, depuis 2017. » :: Une vraie règle ; Son effet sur toi
+# Regarder un tableau
+> Trois questions avant de lire l'étiquette : où va mon œil en premier ? d'où vient la lumière ? que se passe-t-il juste avant ou juste après ?
+> À la Renaissance, les peintres italiens maîtrisent la perspective : des lignes qui se rejoignent en un point, et une surface plate semble profonde.
+> Vers 1600, Caravage pousse le contraste entre noir et lumière. Le cinéma s'en sert encore.
+= Dans « La Cène » de Léonard de Vinci, toutes les lignes du plafond et des murs mènent à la tête du Christ. Ton œil n'a pas le choix.
+? La perspective sert à : | Donner de la profondeur à une surface plate | Rendre les couleurs vives | Dessiner plus vite :: Les lignes se rejoignent en un point de fuite.
+? Un visage éclairé sort du noir total. Tu penses à : | Caravage | L'impressionnisme | L'art égyptien :: Ce contraste fort s'appelle le clair-obscur.
+? Première chose à faire devant un tableau ? | Noter où va ton œil | Lire l'étiquette | Le photographier :: Si tu lis d'abord, tu regardes ce qu'on te dit de voir.
+~ Choisis une œuvre, sur place ou en ligne, et réponds aux trois questions. | « Judith et Holopherne : la lame. La lumière vient de gauche. Une seconde avant, il dormait. » :: Les trois réponses ; Avant d'avoir lu l'étiquette

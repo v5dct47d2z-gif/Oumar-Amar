@@ -1,0 +1,56 @@
+@1
+# Partir d'un problème qui coûte
+> On n'achète pas une idée, on achète la fin d'un problème. Plus le problème coûte (du temps, de l'argent, de la gêne), plus on paie pour l'enlever.
+> Trois questions : qui a ce problème ? combien de fois par mois ? qu'est-ce qu'il paie déjà pour le régler ?
+> Si personne ne paie rien aujourd'hui, ce n'est pas forcément une mine d'or. C'est souvent un signe que ça ne gêne pas assez.
+= « Une appli pour restaurants » est une idée. « Les petits restos perdent des tables parce que personne ne décroche à 19 h » est un problème.
+? Quelle phrase décrit un vrai problème client ? | « Je perds deux heures par semaine sur mes factures. » | « Il faudrait un truc avec de l'IA. » | « Tout le monde aime la musique. » :: Une personne, une perte, une fréquence.
+? Personne ne paie rien pour régler ce problème. Ça veut dire : | Peut-être qu'il ne gêne pas assez | Que tu vas forcément être riche | Que c'est interdit :: À vérifier en parlant à des gens avant de construire.
+? La meilleure question à un futur client ? | « La dernière fois que ça t'est arrivé, tu as fait quoi ? » | « Tu achèterais mon produit ? » | « C'est une bonne idée, non ? » :: Le passé dit la vérité. Pour le futur, les gens sont polis.
+~ Écris un problème que tu as vu chez quelqu'un, avec qui, combien de fois, et ce que ça coûte. | « Ma tante, coiffeuse : trois clients par semaine ne viennent pas. Elle perd environ 90 euros. » :: Une vraie personne ; Un nombre ; Pas encore de solution
+# Ce qui rentre, ce qui reste
+> Le chiffre d'affaires, c'est ce qui rentre. La marge, c'est ce qui reste après les coûts liés à la vente. Le bénéfice, c'est ce qui reste après TOUT.
+> Tu vends 30 euros un produit acheté 10. Livraison 5, publicité 9, frais de paiement 1. Il reste 5 euros. Pas 20.
+> « J'ai fait 10 000 euros » sur les réseaux parle presque toujours de ce qui est rentré.
+= 100 ventes à 30 euros : 3 000 euros rentrés. Avec 5 euros de reste par vente : 500 euros, avant impôts.
+? Tu vends 40, tes coûts par vente sont de 32. Pour gagner 400 euros, combien de ventes ? | 50 | 10 | 40 :: 40 moins 32 fait 8 euros par vente. 400 divisé par 8 fait 50.
+? « 10 000 euros en un mois ! » Ta question ? | Combien il t'est resté ? | Quel logiciel ? | Je m'inscris où ? :: Sans les coûts, ce chiffre ne dit rien.
+? Quel coût oublie-t-on le plus souvent ? | La publicité et les retours | Le produit | Le nom :: Et souvent ton propre temps aussi.
+~ Choisis un produit que tu connais et estime ce qui reste sur une vente. | « T-shirt vendu 25. Achat 8, livraison 4, pub 7, frais 1. Reste 5. » :: Au moins quatre coûts ; Le calcul est juste
+# Tester avant de construire
+> La question n'est pas « est-ce que je peux le faire ? » mais « est-ce que quelqu'un le veut ? ». Teste ça d'abord, pour presque rien.
+> Trois tests pas chers : parler à dix personnes concernées, publier une page ou une vidéo qui présente l'offre, vendre une version faite à la main.
+> Un compliment ne vaut rien. Compte ce qui coûte à l'autre : son argent, son temps, son numéro.
+= Avant de créer une appli de repas, tu envoies chaque dimanche un menu par message à cinq personnes, pour 5 euros. Quatre continuent ? Tu tiens quelque chose.
+? Quelle réaction prouve le plus ? | « Tiens, 10 euros, réserve-m'en un. » | « Super idée ! » | « Je partagerai. » :: Payer coûte quelque chose. Les mots sont gratuits.
+? Faire à la main au début sert à : | Apprendre avant d'automatiser | Perdre du temps | Faire croire qu'on est nombreux :: Tu vois exactement où ça coince.
+? Avant de tester, écris : | Le résultat qui te ferait arrêter | Ton discours de victoire | Le logo :: Sinon, tu trouveras toujours une raison de continuer.
+~ Imagine un test à moins de 20 euros pour une idée que tu as. Quel résultat te ferait arrêter ? | « Je propose des montages à 15 euros à dix créateurs. Moins de deux oui, j'arrête. » :: Moins de 20 euros ; Un seuil chiffré
+@2
+# Fixer un prix
+> Ton prix ne dépend pas seulement de ton temps. Il dépend de ce que le client y gagne et de ce que coûtent ses autres solutions.
+> Trop bas attire les clients les plus pénibles et donne l'impression que c'est mauvais.
+> Propose trois formules : la petite, la normale, la complète. Beaucoup prennent celle du milieu, et la complète rend la normale raisonnable.
+= Un montage vidéo : 30 euros la vidéo, 100 euros les quatre par mois, 180 euros avec les idées et les titres.
+? Un client gagne 500 euros grâce à ton travail de deux heures. Ton prix regarde surtout : | Ce qu'il y gagne | Tes deux heures | Le prix du voisin :: Le temps fixe ton minimum. La valeur fixe le reste.
+? Pourquoi trois formules ? | Le client compare tes offres entre elles | Pour compliquer | Pour vendre la plus chère à tous :: Sinon, il te compare au concurrent.
+? Augmenter ton prix : le premier test ? | L'essayer avec les nouveaux clients | Prévenir tout le monde le même jour | Attendre d'être célèbre :: Si presque personne ne refuse, tu étais trop bas.
+~ Écris trois formules pour un service que tu pourrais rendre. | « 1 : relire un CV, 15. 2 : CV et lettre, 35. 3 : CV, lettre et entraînement, 70. » :: Trois prix ; La différence se comprend en une seconde
+# Une offre qu'on comprend
+> Une bonne offre tient en une phrase : « J'aide [qui] à [obtenir quoi] sans [ce qu'il déteste]. »
+> Parle du résultat, puis de la méthode. Le client achète des rendez-vous tenus, pas « un système de SMS automatisé ».
+> Enlève le risque : un premier essai, un paiement à la livraison, un exemple gratuit. Et ne promets que ce que tu tiens.
+= « J'aide les coiffeurs à ne plus avoir de rendez-vous oubliés, sans passer leurs soirées au téléphone. »
+? Quelle offre est la plus claire ? | « Vos rendez-vous rappelés la veille, 29 euros par mois. » | « Des solutions digitales innovantes. » | « Je fais un peu de tout. » :: Un résultat et un prix.
+? Le client hésite. Quoi enlever d'abord ? | Le risque | Le prix | Des explications :: Un petit essai rassure plus qu'un long discours.
+? Promettre « résultat garanti en 7 jours » quand tu n'en sais rien : | Te coûtera ta réputation | Est normal en vente | Est du bon marketing :: Et dans certains cas, c'est une publicité trompeuse, donc illégal.
+~ Écris ton offre avec la phrase type. | « J'aide les petits restos à remplir le mardi soir, sans payer de publicité. » :: Qui, quoi, sans quoi ; Aucune promesse que tu ne peux pas tenir
+# Trouver ses dix premiers clients
+> Les dix premiers ne viennent presque jamais de la publicité. Ils viennent de toi : des messages personnels, à des gens précis.
+> Un bon premier message : ce que tu as remarqué chez eux, ce que tu proposes, une petite question. Quatre lignes maximum.
+> Compte tes essais. Sur vingt messages, deux ou trois réponses, c'est déjà normal.
+= « Bonjour, vos photos de plats sont superbes, mais on ne trouve pas vos horaires. Je peux vous arranger ça gratuitement pour essayer. Ça vous dit ? »
+? Que contient un bon premier message ? | Quelque chose remarqué chez eux | Toute ton histoire | Un lien et rien d'autre :: Ça prouve que ce n'est pas envoyé à mille personnes.
+? Vingt messages, deux réponses. Tu : | Continues en changeant une seule chose | Arrêtes tout | Envoies deux cents fois le même :: Si tu changes tout d'un coup, tu ne sauras pas ce qui a marché.
+? Un client content. Le meilleur geste ? | Lui demander s'il connaît quelqu'un dans le même cas | Attendre qu'il en parle | Lui vendre plus cher :: La plupart des gens ne pensent pas à recommander si on ne leur demande pas.
+~ Écris ton message à un premier client précis. | « Salut Lina, tes vidéos coupent souvent avant la fin. Je t'en remonte une gratuitement, tu me dis ? » :: Quatre lignes maximum ; Un détail vrai ; Une question facile

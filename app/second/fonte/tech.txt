@@ -1,0 +1,56 @@
+@1
+# Ce qui se passe quand tu ouvres une page
+> Ton téléphone (le client) envoie une demande à un ordinateur ailleurs (le serveur). Le serveur renvoie des fichiers, et ton navigateur les dessine.
+> Une adresse comme exemple.com est un nom facile à retenir. Un annuaire, le DNS, le traduit en numéro de machine.
+> HTTPS veut dire que le trajet est chiffré. Ça ne veut PAS dire que le site est honnête.
+= Un faux site de banque peut très bien avoir le petit cadenas. Le trajet est protégé... jusqu'au voleur.
+? Le cadenas HTTPS garantit : | Que le trajet est chiffré | Que le site est honnête | Que le site est rapide :: Regarde toujours l'adresse exacte.
+? Le DNS sert à : | Traduire un nom en adresse de machine | Bloquer les virus | Accélérer le téléphone :: Sans lui, il faudrait retenir des numéros.
+? Le « client », c'est : | L'appareil qui demande | Celui qui paie | L'ordinateur qui répond :: Celui qui répond, c'est le serveur.
+~ Explique à ta grand-mère ce qui se passe quand elle ouvre un site, sans mot technique. | « Ton téléphone demande une page à un ordinateur loin d'ici. Il l'envoie, et ton téléphone l'affiche. » :: Aucun mot technique ; Les deux côtés sont là
+# Ne pas se faire voler son compte
+> La plupart des vols de compte passent par toi : un faux message, un mot de passe déjà volé ailleurs et réutilisé.
+> Trois gestes : un mot de passe différent par site (avec un gestionnaire), la double vérification, et ne jamais donner un code reçu.
+> La longueur compte plus que les symboles : quatre mots au hasard battent « P@ss1 ».
+= « Bonjour, c'est votre banque, lisez-moi le code reçu. » Une vraie banque ne demande jamais ça. Raccroche et rappelle toi-même.
+? Le geste le plus rentable ? | Un mot de passe différent par site | Changer de mot de passe chaque semaine | Écrire en majuscules :: Un seul site piraté, et tous tes comptes tombent si c'est le même.
+? On te demande un code reçu par SMS. Tu : | Ne le donnes jamais | Le donnes si la voix est sérieuse | Le donnes à moitié :: Ce code est la clé. Personne d'honnête n'en a besoin.
+? Quel mot de passe est le plus solide ? | Quatre mots tirés au hasard | P@ss1 | Ta date de naissance à l'envers :: Plus c'est long et imprévisible, plus c'est dur à trouver.
+~ Active la double vérification sur ton compte e-mail, puis écris comment tu as fait. | « Réglages, sécurité, validation en deux étapes. Fait en trois minutes. » :: C'est fait, pas prévu. L'e-mail d'abord : il permet de réinitialiser tous les autres
+# Ranger des données
+> Un tableau bien rangé : une ligne par chose, une colonne par information, un seul type par colonne.
+> Une base de données, ce sont des tableaux reliés entre eux. Un client a un numéro, et chaque commande porte ce numéro.
+> Donnée mal rangée, réponse fausse : « 12 €, douze, 12.00 » dans la même colonne ne s'additionnent pas.
+= Tableau clients : 7, Lina. Tableau commandes : 7, t-shirt. Le 7 relie les deux sans recopier son adresse.
+? Dans un bon tableau, une ligne est : | Une seule chose | Un jour entier de ventes mélangées | Un titre :: Une vente, un client, une séance : une ligne.
+? Pourquoi donner un numéro à chaque client ? | Deux clients peuvent avoir le même nom | Pour faire sérieux | Pour gagner de la place :: Et un numéro ne change pas quand la personne change de nom.
+? Que contient mal la colonne « prix » ? | 12, douze, 12 € | 12, 15, 9 | 12.50, 9.00 :: Un ordinateur ne sait pas additionner des mots.
+~ Dessine un tableau pour suivre tes dépenses. Quelles colonnes ? | « Date, montant, catégorie, où, commentaire. » :: Une information par colonne ; Une date ; Le montant est un nombre seul
+@2
+# Ce que fait vraiment une IA comme Claude
+> Un modèle de langage a appris, sur énormément de textes, à prédire la suite. De là viennent ses réponses, sa souplesse, et aussi ses erreurs.
+> Il peut inventer une source avec beaucoup d'assurance. Le ton ne dit rien sur la vérité : vérifie les chiffres, les noms, les lois.
+> Il ne se souvient que de ce qu'il a sous les yeux dans la conversation, ou de ce que l'appli lui redonne.
+= « Donne-moi trois études sur... » Il peut en citer trois, dont une qui n'existe pas. Ouvre-les.
+? Une IA répond avec assurance. Ça prouve : | Rien, il faut vérifier | Que c'est vrai | Qu'elle a cherché :: Le ton est le même quand elle se trompe.
+? Pourquoi peut-elle inventer une source ? | Elle prédit un texte plausible | Elle veut te tromper | Elle est cassée :: Plausible n'est pas synonyme de vrai.
+? Quand faut-il vérifier le plus ? | Chiffres, noms, lois, santé | Idées de titres | Reformulations :: Là où une erreur coûte cher.
+~ Pose à une IA une question sur un sujet que tu connais très bien. Quelle erreur ou imprécision trouves-tu ? | « Sur ma ville, elle s'est trompée de place. » :: Un sujet que tu maîtrises ; Une erreur précise, ou « aucune, j'ai vérifié trois points »
+# Bien demander à une IA
+> Une bonne demande contient : le contexte, la tâche, le format voulu, et ce qui serait raté.
+> Donne un exemple de ce que tu aimes. Un exemple vaut dix adjectifs.
+> Ne garde pas la première réponse. Dis ce qui ne va pas : « Trop long. Coupe la moitié et enlève le ton publicitaire. »
+= Faible : « Écris un message pour un client. » Fort : « Client déçu d'un retard de trois jours. Quatre lignes, simple, sans excuse répétée, je propose une remise de 10 %. »
+? Que manque-t-il à « fais-moi un logo » ? | Pour qui, quel style, où il servira | Un « s'il te plaît » | Rien :: Sans contexte, tu obtiens la moyenne de tous les logos.
+? La réponse est trop vague. Tu : | Dis précisément ce qui ne va pas | Recommences exactement la même demande | Abandonnes :: Traite-la comme un collègue rapide qui ne te connaît pas.
+? Le plus efficace pour obtenir un style ? | Montrer un exemple | Écrire « très stylé » | Écrire en majuscules :: Chacun comprend « stylé » à sa façon.
+~ Réécris une demande que tu as faite récemment avec contexte, tâche, format et piège à éviter. | « Je débute, sur téléphone. Explique-moi la marge en 5 lignes, avec un exemple en euros, sans jargon. » :: Les quatre morceaux y sont
+# Automatiser un petit bout
+> Si tu fais la même chose plus de trois fois par semaine, demande-toi si une machine peut le faire.
+> Une automatisation, c'est : un déclencheur (quand), une condition (si), une action (alors).
+> Une API est un guichet : un programme y demande quelque chose à un autre programme, avec des règles fixes et souvent une clé secrète. Cette clé ne se partage jamais.
+= Quand je reçois un e-mail avec « facture » dans le titre, alors range la pièce jointe dans le dossier Factures.
+? Dans « quand il est 8 h, si c'est lundi, envoie le résumé », la condition est : | Si c'est lundi | Il est 8 h | Envoie le résumé :: 8 h est le déclencheur, l'envoi est l'action.
+? Une clé d'API, c'est : | Un secret à ne jamais publier | Un raccourci clavier | Un mot de passe à partager avec l'équipe :: Publiée par erreur, elle peut te coûter de l'argent en quelques heures.
+? Qu'automatiser en premier ? | Une tâche fréquente, simple, sans jugement | Une décision importante | Une tâche faite une fois par an :: Fréquent et bête : le meilleur candidat.
+~ Crée un raccourci ou une automatisation sur ton téléphone, puis décris : quand, si, alors. | « Quand j'arrive à la salle, alors mets ma playlist et coupe les notifications. » :: Elle existe vraiment ; Déclencheur et action clairs
