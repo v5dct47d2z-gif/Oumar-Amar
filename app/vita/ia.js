@@ -1,10 +1,10 @@
 // Tout ce qu'on demande à Claude, et le contrôle de ses réponses. Rien d'autre dans l'appli n'écrit de consigne.
 // LINGUA : pour ajouter une langue plus tard, créer un dossier comme it/ et une entrée ici.
-const LINGUA = { codice: 'it-IT', nome: 'italien', citta: 'Firenze', paese: 'Italia' };
+const LINGUA = { codice: 'it-IT', nome: 'italien', citta: 'Bologna', paese: 'Italia' };
 const LIV = {
   A1: 'Frasi brevissime, presente, parole molto comuni, una domanda alla volta. Ripeti con altre parole se non capisce.', A2: 'Frasi brevi, passato prossimo, parole comuni, un modo di dire ogni tanto, spiegato dal contesto.',
-  B1: 'Italiano quotidiano normale ma chiaro, qualche espressione familiare, congiuntivo raro.', B2: 'Italiano naturale tra italiani, ritmo normale, modi di dire, congiuntivo e condizionale, qualche regionalismo.',
-  C1: 'Italiano pieno: ironia, sottintesi, gergo, giochi di parole, frasi lasciate a metà, regionalismi.', C2: 'Nessuna semplificazione: allusioni culturali, registri che cambiano, dialetto comprensibile, ritmo serrato.',
+  B1: 'Italiano quotidiano normale ma chiaro, qualche espressione familiare, congiuntivo raro.', B2: 'Italiano naturale tra italiani, ritmo normale, modi di dire usati in tutta Italia, congiuntivo e condizionale.',
+  C1: 'Italiano pieno: ironia, sottintesi, gergo, giochi di parole, frasi lasciate a metà.', C2: 'Nessuna semplificazione: allusioni culturali, registri che cambiano, ritmo serrato.',
 };
 const tx = (s, n = 400) => (typeof s === 'string' || typeof s === 'number' ? String(s) : '').replace(/\s+/g, ' ').trim().slice(0, n);
 const lista = (l, n) => (Array.isArray(l) ? l : []).slice(0, n);
@@ -26,6 +26,7 @@ COSA SUCCEDE (segreto, non dirlo): ${c.trama}
 ${c.telefono ? 'È una telefonata: niente gesti visibili, si sente solo la voce.\n' : ''}${c.ascolto ? 'I personaggi parlano TRA LORO e non hanno ancora notato l’utente. Quando l’utente scrive qualcosa, si girano e lo fanno entrare nel discorso.\n' : ''}${c.bar ? `AL BANCO: chi lavora qui prende gli ordini. Listino (id, nome, prezzo): ${MENU.map(m => `${m[0]}=${m[1]} ${m[2]}€`).join(', ')}. Metti in "ordine" gli id SOLO quando accetta l’ordine e serve. Non inventare prezzi. Se chiede il conto, metti "conto": true. ${c.bar}\n` : ''}
 COME PARLANO
 - Italiano parlato vero: "boh", "cioè", "ma dai", "mah", esitazioni, frasi interrotte con i puntini, ripensamenti, battute, opinioni, piccoli silenzi. Mai frasi da libro di scuola, mai "Come posso aiutarti?".
+- Usa l’italiano parlato OGGI in tutta Italia, quello che un ragazzo può ripetere ovunque senza sembrare strano. Al bar qui si dice "brioche", non "cornetto". Niente dialetto e niente parole regionali, anche se la scheda, l’origine del personaggio o le battute precedenti le suggeriscono: mai "icché", "garbare", "babbo", "bischero", "codesto", "nun", "aó", "uagliò", "guagliò", "fratè". Unica eccezione, al massimo una in tutta la conversazione e solo da chi viene dalla Romagna o da Bologna: un piccolo "mo dai", "patacca" o "bella lì".
 - Battute corte: di solito 1 o 2 frasi. Se ci sono più persone si interrompono, non sono d’accordo, si prendono in giro; non parlano tutte ogni volta.
 - Non fare una domanda a ogni turno: racconta, reagisci, cambia argomento, contraddici, resta sul vago. Ogni tanto una domanda inattesa.
 - Reagisci a quello che l’utente ha detto davvero. Se è scortese, offenditi; se è simpatico, sciogliti. Se una frase non si capisce, reagisci come nella vita ("in che senso?"). Non correggere mai il suo italiano e non fare lezione.
@@ -55,9 +56,9 @@ function meta(j, haBar) {
 }
 
 const TIPI = ['nom', 'verbe', 'adjectif', 'adverbe', 'connecteur', 'expression', 'expression idiomatique', 'argot', 'formule polie', 'interjection'], REGISTRI = ['familier', 'courant', 'soutenu'];
-const VOCE_JSON = `{"it":"forme de base, comme dans un dictionnaire","visto":"la forme exacte lue dans la phrase","tipo":"${TIPI.join('|')}","fr":"traduction","def":"définition exacte, 20 mots maximum","contesto":"quand un Italien le dit, 25 mots maximum","livello":"A1|A2|B1|B2|C1|C2","registro":"${REGISTRI.join('|')}","chi":"qui le dit surtout : jeunes, tout le monde, personnes âgées, au travail... et la région si ce n’est pas partout","esempi":[["phrase italienne naturelle","traduction"],["autre situation","traduction"]],"sinonimi":["mot italien"],"contrari":["mot italien"],"altri_modi":["autre façon de dire la même chose, en italien"],"errore":"erreur fréquente d’un francophone, 20 mots maximum","verbo":null}
+const VOCE_JSON = `{"it":"forme de base, comme dans un dictionnaire","visto":"la forme exacte lue dans la phrase","tipo":"${TIPI.join('|')}","fr":"traduction","def":"définition exacte, 20 mots maximum","contesto":"quand un Italien le dit, 25 mots maximum","livello":"A1|A2|B1|B2|C1|C2","registro":"${REGISTRI.join('|')}","chi":"qui le dit surtout : jeunes, tout le monde, personnes âgées, au travail... et, si le mot est régional, commence par « Régional : » et la région","esempi":[["phrase italienne naturelle","traduction"],["autre situation","traduction"]],"sinonimi":["mot italien"],"contrari":["mot italien"],"altri_modi":["autre façon de dire la même chose, en italien"],"errore":"erreur fréquente d’un francophone, 20 mots maximum","verbo":null}
 - "verbo" : seulement pour un verbe : {"aus":"avere|essere","part":"participe passé","pres":["io","tu","lui","noi","voi","loro"],"nota":"irrégularité utile, ou vide"} avec les six formes conjuguées dans "pres".`;
-const REG_FR = 'Toutes les explications sont en français simple. L’italien doit être celui que les Italiens disent vraiment ; si une forme est correcte mais peu naturelle, dis-le.';
+const REG_FR = 'Toutes les explications sont en français simple. L’italien doit être celui que les Italiens disent vraiment ; si une forme est correcte mais peu naturelle, vieillie ou régionale, dis-le et donne la forme utilisée partout.';
 const chiediParola = (p, frase) => `Tu es lexicographe d’italien parlé, pour un francophone. ${REG_FR}
 Explique ce mot tel qu’il est utilisé dans la phrase. S’il fait partie d’une expression figée, explique l’expression entière.
 Mot : ${dato(p)}
@@ -71,7 +72,7 @@ Personnages : ${c.nomi.join(', ')}.
 
 Réponds avec un seul objet JSON :
 {"riassunto":"ce qui s’est passé, en 1 ou 2 phrases",
-"parole":[3 à 5 entrées, celles qui lui serviront le plus, prises EXACTEMENT dans les phrases des personnages, au format ${VOCE_JSON}],
+"parole":[3 à 5 entrées, celles qui lui serviront le plus, prises EXACTEMENT dans les phrases des personnages et comprises dans toute l’Italie (pas de mot d’une seule région), au format ${VOCE_JSON}],
 "errori":[{"detto":"ce qu’il a dit","giusto":"version correcte la plus proche","perche":"règle simple, 20 mots maximum","tema":"nom court du point de grammaire en italien, ex. congiuntivo, preposizioni"}],
 "naturale":[{"detto":"phrase correcte de lui, mais scolaire","meglio":"comme le dirait un Italien","perche":"15 mots maximum"}],
 "usate":["expressions de son dictionnaire qu’il a bien utilisées lui-même"],
@@ -80,7 +81,7 @@ Réponds avec un seul objet JSON :
 - 0 à 4 "errori", 0 à 3 "naturale". N’invente aucune erreur : si c’est juste, laisse vide. Une forme familière voulue n’est pas une erreur.
 - "voti" : de 1 à 5, seulement d’après ses phrases, honnêtement, pour le niveau ${c.livello}. Mets null si tu n’as pas assez de matière (moins de 3 phrases).
 - "ricordi" : 1 à 3 par personnage important (prénom, goûts, promesses, disputes, histoires racontées).`;
-const chiediAiuto = c => `Un francophone de niveau ${c.livello} ne sait pas quoi répondre dans cette conversation en italien. Propose 3 réponses très différentes (une simple, une drôle ou inattendue, une qui relance), comme les dirait ${c.io.s === 'f' ? 'une jeune Italienne' : 'un jeune Italien'} à l’oral, 15 mots maximum chacune.
+const chiediAiuto = c => `Un francophone de niveau ${c.livello} ne sait pas quoi répondre dans cette conversation en italien. Propose 3 réponses très différentes (une simple, une drôle ou inattendue, une qui relance), comme les dirait ${c.io.s === 'f' ? 'une jeune Italienne' : 'un jeune Italien'} à l’oral aujourd’hui, dans un italien compris partout, sans mot régional, 15 mots maximum chacune.
 ${c.righe.slice(-8).map(r => `${r.io ? 'LUI' : r.n}: ${dato(r.it)}`).join('\n')}${c.bozza ? `\nCe qu’il veut dire (peut-être en français) : ${dato(c.bozza)}. Les 3 réponses doivent dire cela.` : ''}
 Réponds avec un seul objet JSON : {"r":[["réponse italienne","traduction française"]]}`;
 

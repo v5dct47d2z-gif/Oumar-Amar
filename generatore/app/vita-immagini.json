@@ -13,91 +13,73 @@
 "id": "via_t",
 "w": 640,
 "h": 1024,
-"seed": 12,
-"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, old man with flat cap and cane walking, golden sunset light, orange clouds",
-"da": "o_via",
-"f": 0.5,
-"n": 10
+"seed": 302,
+"p": "street in the old centre of Bologna Italy with long porticoes, arcades with columns on one side, red ochre and orange plastered medieval buildings, green shutters, cobblestones, bicycles, outdoor bar tables, young people walking, one tall thin medieval brick tower far away, golden sunset light, orange clouds, warm lamps",
+"n": 8
 },
 {
 "id": "via_g",
 "w": 640,
 "h": 1024,
-"seed": 13,
-"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, old man with flat cap and cane walking, clear morning light, pale blue sky, soft shadows",
-"da": "o_via",
-"f": 0.68,
-"n": 10
+"seed": 303,
+"p": "street in the old centre of Bologna Italy with long porticoes, arcades with columns on one side, red ochre and orange plastered medieval buildings, green shutters, cobblestones, bicycles, outdoor bar tables, young people walking, one tall thin medieval brick tower far away, clear morning light, pale blue sky, fresh air",
+"n": 8
 },
 {
 "id": "via_n",
 "w": 640,
 "h": 1024,
-"seed": 14,
-"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, night, dark blue sky, warm street lamps and lit windows",
-"da": "o_via",
-"f": 0.72,
-"n": 10
+"seed": 304,
+"p": "street in the old centre of Bologna Italy with long porticoes, arcades with columns on one side, red ochre and orange plastered medieval buildings, green shutters, cobblestones, bicycles, outdoor bar tables, young people walking, one tall thin medieval brick tower far away, night, dark blue sky, warm lamps under the porticoes, lit bar windows",
+"n": 8
 },
 {
 "id": "via_p",
 "w": 640,
 "h": 1024,
-"seed": 15,
-"p": "narrow cobblestone street in the old centre of Florence Italy, stone buildings, ivy, domed cathedral in the distance, outdoor cafe tables, people walking, heavy rain, umbrellas, wet reflections, grey sky, warm lamps",
-"da": "o_via",
-"f": 0.7,
-"n": 10
+"seed": 305,
+"p": "street in the old centre of Bologna Italy with long porticoes, arcades with columns on one side, red ochre and orange plastered medieval buildings, green shutters, cobblestones, bicycles, outdoor bar tables, young people walking, one tall thin medieval brick tower far away, heavy rain, people with umbrellas, wet reflections, grey sky, warm lamps",
+"n": 8
 },
 {
 "id": "piazza_n",
 "w": 640,
 "h": 1024,
-"seed": 16,
-"p": "wet cobblestone square in Florence Italy, baroque church with dome, trees with street lamps, a young man with short afro hair black hoodie and black backpack seen from behind, people walking, night, moon, warm street lamps reflected on wet stones",
-"da": "o_piazza",
-"f": 0.42,
-"n": 10
+"seed": 301,
+"p": "Piazza Maggiore in Bologna Italy, huge square, basilica San Petronio with unfinished facade half white marble half brown brick, red brick medieval palaces with crenellations, young man with short afro hair, black hoodie and black backpack seen from behind in the foreground, night, dark blue sky, warm street lamps, people walking, wet stone reflections",
+"n": 8
 },
 {
 "id": "piazza_g",
 "w": 640,
 "h": 1024,
-"seed": 17,
-"p": "wet cobblestone square in Florence Italy, baroque church with dome, trees with street lamps, a young man with short afro hair black hoodie and black backpack seen from behind, people walking, bright morning, blue sky, dry stones, soft daylight",
-"da": "o_piazza",
-"f": 0.75,
-"n": 10
+"seed": 300,
+"p": "Piazza Maggiore in Bologna Italy, huge square, basilica San Petronio with unfinished facade half white marble half brown brick, red brick medieval palaces with crenellations, morning, blue sky with soft clouds, warm sunlight, people walking and sitting on the steps",
+"n": 8
 },
 {
 "id": "casa_t",
 "w": 640,
 "h": 1024,
-"seed": 18,
-"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, golden sunset light",
-"da": "o_casa",
-"f": 0.5,
-"n": 10
+"seed": 306,
+"p": "modern apartment room in Bologna Italy, large glass door open on a small balcony with table and two chairs, view over the red terracotta rooftops of Bologna with two tall thin medieval brick towers, green hills far away, plant in a pot, wooden floor, corner of a bed with dark blanket, golden sunset light",
+"n": 8
 },
 {
 "id": "casa_g",
 "w": 640,
 "h": 1024,
-"seed": 19,
-"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, early morning light, pale blue sky, coffee cup on a table",
-"da": "o_casa",
-"f": 0.68,
-"n": 10
+"seed": 307,
+"p": "modern apartment room in Bologna Italy, large glass door open on a small balcony with table and two chairs, view over the red terracotta rooftops of Bologna with two tall thin medieval brick towers, green hills far away, plant in a pot, wooden floor, corner of a bed with dark blanket, early morning light, pale sky",
+"n": 8
 },
 {
 "id": "casa_n",
 "w": 640,
 "h": 1024,
-"seed": 20,
-"p": "modern apartment room in Florence Italy, balcony with small table and chairs, large glass door open on the city with domed cathedral and tower and hills, olive tree in a pot, wooden floor, bed with dark blanket, night, city lights outside, warm lamp inside, dark room",
-"da": "o_casa",
-"f": 0.72,
-"n": 10
+"seed": 308,
+"p": "modern apartment room in Bologna Italy, large glass door open on a small balcony with table and two chairs, view over the red terracotta rooftops of Bologna with two tall thin medieval brick towers, green hills far away, plant in a pot, wooden floor, corner of a bed with dark blanket, night, dark blue sky, city lights, small warm lamp",
+"n": 8
 },
 {
 "id": "bar_g",
@@ -163,15 +145,17 @@
 "id": "fermata_t",
 "w": 640,
 "h": 1024,
-"seed": 27,
-"p": "modern white and red tram arriving at a tram stop in Florence Italy, glass shelter with bench, a few people waiting, stone buildings, domed cathedral in the distance, golden dusk light, warm lamps, eye level"
+"seed": 309,
+"p": "red modern city bus arriving at a bus stop in Bologna Italy, street with porticoes and red ochre buildings, a few people waiting, bicycles, golden dusk light, warm lamps, eye level",
+"n": 8
 },
 {
 "id": "fermata_g",
 "w": 640,
 "h": 1024,
-"seed": 28,
-"p": "modern white and red tram arriving at a tram stop in Florence Italy, glass shelter with bench, a few people waiting, stone buildings, clear morning light, eye level"
+"seed": 310,
+"p": "red modern city bus arriving at a bus stop in Bologna Italy, street with porticoes and red ochre buildings, a few people waiting, bicycles, clear morning light, eye level",
+"n": 8
 },
 {
 "id": "scale",
