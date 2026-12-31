@@ -96,11 +96,84 @@ const filtra = () => { const q = nudo(S.f.cerca); return parole().sort((a, b) =>
 const listaParole = () => { const l = filtra(); return l.length ? l.map(p => `<button class="voce" data-a="apri" data-n="${esc(p.id)}"><span><b lang="it">${esc(p.it)}</b><small>${esc(p.fr)}</small></span><em>${esc(p.registro)}</em></button>`).join('') : nota(parole().length ? 'Rien ici avec ce filtre.' : 'Après chaque discussion, je te propose des expressions. Touche aussi n’importe quel mot pendant que tu lis.'); };
 function pagParole() {
   const l = parole(), n = [0, 1, 2].map(f => l.filter(p => fase(p) === f).length);
-  return `<h1>Vocabolario</h1>${S.nuovi ? `<button class="vetro riga oro" data-a="ultimo">${ic('libro')}<span><b>Riepilogo pronto</b><small>Ce que tu as appris dans ta dernière discussion</small></span>${ic('va')}</button>` : ''}
+  const tab = S.tab === 'frasi', testa = `<h1>${tab ? 'Frasi' : 'Vocabolario'}</h1><div class="schede">${[['parole', 'Parole'], ['frasi', 'Frasi']].map(x => `<button data-a="scheda1" data-n="${x[0]}" aria-pressed="${tab === (x[0] === 'frasi')}">${x[1]}</button>`).join('')}</div>`; if (tab) return testa + pagFrasi();
+  return `${testa}${S.nuovi ? `<button class="vetro riga oro" data-a="ultimo">${ic('libro')}<span><b>Riepilogo pronto</b><small>Ce que tu as appris dans ta dernière discussion</small></span>${ic('va')}</button>` : ''}
   <div class="tre">${n.map((x, i) => `<div><b>${x}</b><small>${FASI[i]}</small></div>`).join('')}</div>${nota('Une expression est « padroneggiata » quand tu l’as utilisée toi-même dans trois discussions.')}
   <form class="cerca" data-f="aggiungi"><label for="cerca" class="via">Cherche ou ajoute un mot italien</label><input id="cerca" type="text" value="${esc(S.f.cerca)}" placeholder="Cherche, ou écris un mot" autocomplete="off" autocapitalize="none"><button class="tondo" aria-label="Expliquer et ajouter ce mot">${ic('piu')}</button></form>
   <div class="scorri">${FILTRI.map(f => `<button data-a="filtro" data-n="${f[0]}" aria-pressed="${S.filtro === f[0]}">${f[1]}</button>`).join('')}</div><div id="lista">${listaParole()}</div>`;
 }
+
+// ---------- Phrases à apprendre ----------
+// Phrases à apprendre : les corrections (« Da correggere ») et les tournures plus naturelles (« Più naturale ») gardées depuis un bilan.
+// Tout se passe sur le téléphone : réviser n'appelle jamais Claude, donc 0 token.
+const IMPARATA = 3; // bonnes réponses de suite pour qu'une phrase soit apprise
+const frasi = () => Object.entries(D('frasi')).map(([id, f]) => ({ ...f, id })).sort((a, b) => b.t - a.t);
+const idF = it => 'f-' + nudo(it).replace(/ /g, '-').slice(0, 90);
+const stato = f => (f.liv || 0) >= IMPARATA ? 'Imparata' : f.liv ? 'Quasi' : 'Da imparare';
+// Les phrases d'un bilan, dans l'ordre où elles sont affichées
+const delRiepilogo = c => [...(c?.dopo?.errori || []).map(e => ({ it: e.giusto, detto: e.detto, perche: e.perche, tipo: 'errore' })), ...(c?.dopo?.naturale || []).map(e => ({ it: e.meglio, detto: e.detto, perche: e.perche, tipo: 'naturale' }))];
+function salvaFrase(f, conv) { const id = idF(f.it); if (D('frasi')[id]) return false; scrivi('frasi', id, { ...f, conv, t: Date.now(), g: st().g, liv: 0, ult: 0 }); return true; }
+
+// ---------- Dans le bilan ----------
+const bottoneF = (cid, c, n) => { const f = delRiepilogo(c)[n]; return D('frasi')[idF(f.it)] ? `<span class="fatto" role="img" aria-label="Enregistrée">${ic('ok')}</span>` : `<button class="tondo" data-a="salvaF" data-c="${esc(cid)}" data-n="${n}" aria-label="Enregistrer cette phrase">${ic('piu')}</button>`; };
+const correzioni = (cid, c) => {
+  const e = c.dopo.errori, n = c.dopo.naturale, riga = (f, i, sbaglio) => `<div class="err salva"><div><p lang="it" ${sbaglio ? '' : 'class="mou"'}>${sbaglio ? `<s>${esc(f.detto)}</s>` : esc(f.detto)}</p><p lang="it"><b>${esc(f.it)}</b></p><p class="mou">${esc(f.perche)}</p></div>${bottoneF(cid, c, i)}</div>`, l = delRiepilogo(c);
+  return (e.length ? `<h3>Da correggere</h3>${l.slice(0, e.length).map((f, i) => riga(f, i, true)).join('')}` : c.righe.some(r => r.io && !r.muto) ? '<h3>Da correggere</h3><p>Aucune faute repérée.</p>' : '')
+    + (n.length ? `<h3>Più naturale</h3>${l.slice(e.length).map((f, i) => riga(f, i + e.length)).join('')}` : '')
+    + (l.some(f => !D('frasi')[idF(f.it)]) ? btn('salvaTutteF', 'Salva tutte le frasi', 'pri', `data-c="${esc(cid)}"`) : l.length ? nota('Tes phrases sont dans Parole, onglet Frasi.') : '');
+};
+
+// ---------- L'onglet Frasi ----------
+const FILTRIF = [['tutte', 'Tutte'], ['fare', 'Da imparare'], ['fatte', 'Imparate']];
+function pagFrasi() {
+  const l = frasi(), fatte = l.filter(f => (f.liv || 0) >= IMPARATA), v = S.filtroF || 'tutte', m = v === 'fatte' ? fatte : v === 'fare' ? l.filter(f => !fatte.includes(f)) : l;
+  if (!l.length) return nota('Rien ici pour l’instant. Après une discussion, ouvre le bilan et touche + à côté d’une phrase corrigée : elle arrive ici et tu peux la réviser.');
+  return `<div class="tre">${['Da imparare', 'Quasi', 'Imparata'].map(x => `<div><b>${l.filter(f => stato(f) === x).length}</b><small>${x === 'Imparata' ? 'Imparate' : x}</small></div>`).join('')}</div>
+  ${btn('ripassa', `${ic('libro')}Ripassa ${Math.min(10, l.length - fatte.length || l.length)} ${(l.length - fatte.length || l.length) > 1 ? 'frasi' : 'frase'}`, 'pri')}${nota(`Une phrase est « imparata » après ${IMPARATA} bonnes réponses de suite. La redire dans une discussion compte aussi.`)}
+  <div class="scorri">${FILTRIF.map(f => `<button data-a="filtroF" data-n="${f[0]}" aria-pressed="${v === f[0]}">${f[1]}</button>`).join('')}</div>
+  <div>${m.length ? m.map(f => `<button class="voce" data-a="apriF1" data-n="${esc(f.id)}"><span><b lang="it">${esc(f.it)}</b><small lang="it">${f.tipo === 'errore' ? 'Avevi detto' : 'Più naturale di'}: ${esc(f.detto)}</small></span><em>${stato(f)}</em></button>`).join('') : nota('Rien ici avec ce filtre.')}</div>`;
+}
+function apriFrase(id) {
+  const f = D('frasi')[id]; if (!f) return; S.pron = id;
+  apriF(`<div class="err"><p class="mou">${f.tipo === 'errore' ? 'Tu avais dit' : 'Correct, mais plus scolaire'}</p><p lang="it">${f.tipo === 'errore' ? `<s>${esc(f.detto)}</s>` : esc(f.detto)}</p></div><p class="grande"><b lang="it">${esc(f.it)}</b></p>${righe('Pourquoi', esc(f.perche))}<p class="tag"><span>${stato(f)}</span></p>
+  <div class="def"><small>Ta prononciation</small><p id="esito">${f.pron ? `La dernière fois, le micro a reconnu ${f.pron} % des mots.` : 'Lis la phrase à voix haute.'}</p>${btn('ripeti', ic('mic') + 'Dillo ad alta voce')}</div>${btn('scordaF', 'Togli questa frase')}`, 'Frase');
+}
+
+// ---------- Réviser ----------
+function ripassa() {
+  const l = frasi(), da = l.filter(f => (f.liv || 0) < IMPARATA), coda = (da.length ? da : l).sort((a, b) => (a.liv || 0) - (b.liv || 0) || (a.ult || 0) - (b.ult || 0)).slice(0, 10).map(f => f.id);
+  if (coda.length) { S.rip = { coda, tot: coda.length, sbagliate: {} }; domanda(); }
+}
+function domanda() {
+  const r = S.rip, f = D('frasi')[r.coda[0]]; r.risposta = false;
+  if (!f) { r.coda.shift(); return r.coda.length ? domanda() : fineRipasso(); }
+  apriF(`<p class="mou">Ancora ${r.coda.length}</p><p>${f.tipo === 'errore' ? 'Il y a une faute. Dis-la comme il faut :' : 'C’est juste, mais scolaire. Dis-la plus naturellement :'}</p><p class="grande"><span lang="it">${esc(f.detto)}</span></p>
+  <label class="via" for="prova">Ta réponse en italien</label><textarea id="prova" rows="2" lang="it" placeholder="Scrivi, o dillo a voce" autocomplete="off"></textarea><div class="due">${btn('micF', ic('mic') + 'Parla')}${btn('controllaF', 'Controlla', 'pri')}</div>`, 'Ripasso');
+}
+function controlla() {
+  const r = S.rip, f = D('frasi')[r?.coda[0]]; if (!f || r.risposta) return; r.risposta = true; const mia = $('prova').value.trim(), ok = mia && nudo(mia) === nudo(f.it); if (ric) ric.stop();
+  apriF(`${mia ? `<div class="err"><p class="mou">Ta réponse</p><p lang="it">${esc(mia)}</p></div>` : ''}<p class="grande"><b lang="it">${esc(f.it)}</b></p><p>${ok ? 'C’est exactement ça.' : esc(f.perche)}</p>${mia && !ok ? nota('Une autre tournure peut être bonne aussi : à toi de juger.') : ''}<div class="due">${btn('esitoF', 'Da rivedere', ok ? '' : 'pri', 'data-v="no"')}${btn('esitoF', 'La sapevo', ok ? 'pri' : '', 'data-v="si"')}</div>`, 'Ripasso');
+}
+function fineRipasso() { const r = S.rip, n = Object.keys(r.sbagliate).length; S.rip = null; apriF(`<p class="grande"><b>${r.tot - n} su ${r.tot}</b></p><p>${n ? 'Trouvées du premier coup. Les autres reviendront en premier la prochaine fois.' : 'Toutes trouvées du premier coup.'}</p>${btn('via', 'Fatto', 'pri')}`, 'Ripasso finito'); dipingi(); }
+
+// Redite dans une vraie discussion : ça compte comme une bonne réponse, une fois par discussion
+function frasiRiusate(c, k) { c.frasiU ??= []; frasi().forEach(f => { if (!c.frasiU.includes(f.id) && k.includes(' ' + nudo(f.it) + ' ')) { c.frasiU.push(f.id); scrivi('frasi', f.id, { liv: (f.liv || 0) + 1, ult: Date.now() }); } }); }
+
+const AZIONI_FRASI = {
+  salvaF: d => { salvaFrase(delRiepilogo(D('conv')[d.c])[d.n], d.c); ridiB(d.c); },
+  salvaTutteF: d => { delRiepilogo(D('conv')[d.c]).forEach(f => salvaFrase(f, d.c)); ridiB(d.c); },
+  scheda1: d => { S.tab = d.n; dipingi(); }, filtroF: d => { S.filtroF = d.n; dipingi(); }, apriF1: d => apriFrase(d.n), ripassa, controllaF: controlla,
+  scordaF: () => { cancella('frasi', S.pron); foglio.close(); dipingi(); dire('Frase tolta'); },
+  micF: () => { if (ric) return ric.stop(); const p = $('prova').value ? $('prova').value + ' ' : ''; detta(t => { const x = $('prova'); if (x) x.value = p + t; }); },
+  esitoF: d => {
+    const r = S.rip, id = r?.coda.shift(), f = D('frasi')[id]; if (!r) return;
+    if (f && d.v === 'si') scrivi('frasi', id, { liv: r.sbagliate[id] ? 1 : (f.liv || 0) + 1, ult: Date.now() });
+    else if (f) { r.sbagliate[id] = 1; scrivi('frasi', id, { liv: 0, ult: Date.now() }); r.coda.push(id); }
+    r.coda.length ? domanda() : fineRipasso();
+  },
+};
+// Redessine le bilan sans remonter en haut
+function ridiB(cid) { const y = foglio.querySelector('.corpo').scrollTop; rivedi(cid); foglio.querySelector('.corpo').scrollTop = y; dipingi(); }
 
 // ---------- Progrès ----------
 function pagProgressi() {
@@ -108,7 +181,7 @@ function pagProgressi() {
   return `<h1>Progressi</h1><section class="vetro blocco livello"><div class="anello" style="--v:${r / 8 * 100}"><b>${i.livello}</b></div><div><h2>${r} su 8 conversazioni riuscite</h2><p>${!su ? 'Tu es au niveau le plus haut.' : r >= 8 ? `Tu es prêt pour le niveau ${su}.` : `Encore ${8 - r} discussion${8 - r > 1 ? 's' : ''} à 4 sur 5 ou plus et je te propose le niveau ${su}.`}</p>${su && r >= 8 ? btn('sali', 'Passer en ' + su, 'pri') : ''}</div></section>
   <section class="vetro blocco"><h2>Come parli</h2>${[['comprensione', 'Comprensione'], ['fluidita', 'Fluidità'], ['grammatica', 'Precisione grammaticale'], ['lessico', 'Ricchezza del lessico']].map(([k, t]) => `<div class="barra"><span>${t}</span><b>${m[k] ? m[k].toFixed(1).replace('.', ',') + ' su 5' : 'non ancora'}</b><i><u style="width:${(m[k] || 0) * 20}%"></u></i></div>`).join('')}<div class="barra"><span>Pronuncia</span><b>${pm == null ? 'non ancora' : pm + ' %'}</b><i><u style="width:${pm || 0}%"></u></i></div>
   ${nota('Les quatre premières lignes sont l’avis de Claude sur tes phrases, en moyenne sur tes 10 dernières discussions. La prononciation, c’est la part des mots que le micro a reconnus quand tu lis une expression du dictionnaire. Ce n’est pas une vraie note d’accent.')}</section>
-  <section class="vetro blocco cifre">${[[p.filter(x => fase(x) === 2).length, 'padroneggiate'], [p.length, 'nel dizionario'], [uso, 'volte riusate'], [c.length, 'conversazioni'], [fr, 'frasi dette'], [note().length, 'persone conosciute']].map(x => `<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</section>
+  <section class="vetro blocco cifre">${[[p.filter(x => fase(x) === 2).length, 'padroneggiate'], [p.length, 'nel dizionario'], [frasi().filter(f => (f.liv || 0) >= IMPARATA).length, 'frasi imparate'], [uso, 'volte riusate'], [c.length, 'conversazioni'], [fr, 'frasi dette'], [note().length, 'persone conosciute']].map(x => `<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</section>
   <section class="vetro blocco"><h2>Difficoltà che tornano</h2>${d.length ? d.map(x => `<div class="barra"><span lang="it">${esc(x[0])}</span><b>${x[1]} ${x[1] > 1 ? 'volte' : 'volta'}</b><i><u style="width:${x[1] / d[0][1] * 100}%"></u></i></div>`).join('') + nota('Les personnages créent exprès des occasions de les retravailler, sans te le dire.') : nota('Rien pour l’instant.')}</section>
   <section class="vetro blocco"><h2>Impostazioni</h2><label class="campo">Niveau<select id="liv">${LV.map(l => `<option ${l === i.livello ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="campo">Prénom<input id="nome" type="text" value="${esc(i.nome)}" autocomplete="given-name"></label><label class="campo">On te parle au<select id="sesso"><option value="m" ${i.s === 'm' ? 'selected' : ''}>masculin</option><option value="f" ${i.s === 'f' ? 'selected' : ''}>féminin</option></select></label>${tts ? `<label class="campo">Lire les réponses avec la voix de Claude<input id="voce" type="checkbox" ${i.voce ? 'checked' : ''}></label>` : ''}<p class="mou" id="rete">${esc(statoRete)}</p></section>`;
 }
@@ -190,7 +263,7 @@ function applica(c, m) {
 function salvaPersone(c, solo) { c.pers.forEach(p => { if (persona(p.id)?.volte || PRINCIPALI[p.id] || (solo && !p.num && !p.legato)) return; const { delta, num, legato, umore, rel, ...q } = p; scrivi('persone', p.id, q); }); }
 function parla(t, muto) {
   const c = S.c; t = t.trim(); if (!c || c.occ || c.finita || (!t && !muto)) return; zitto(); ric?.stop(); c.righe.push(muto ? { io: 1, muto: 1, it: '' } : { io: 1, it: t.slice(0, 800) });
-  if (!muto) { conta('frasi'); S.f.txt = ''; const x = $('txt'); if (x) { x.value = ''; cresci(); } const k = ' ' + nudo(t) + ' '; parole().forEach(p => { if (!c.usate.includes(p.id) && k.includes(' ' + nudo(p.it) + ' ')) { c.usate.push(p.id); scrivi('parole', p.id, { usi: (p.usi || 0) + 1 }); conta('riuso'); } }); const b = par.querySelector('[data-a=chiudi]'); if (b) b.textContent = 'Saluta e vai'; }
+  if (!muto) { conta('frasi'); S.f.txt = ''; const x = $('txt'); if (x) { x.value = ''; cresci(); } const k = ' ' + nudo(t) + ' '; parole().forEach(p => { if (!c.usate.includes(p.id) && k.includes(' ' + nudo(p.it) + ' ')) { c.usate.push(p.id); scrivi('parole', p.id, { usi: (p.usi || 0) + 1 }); conta('riuso'); } }); frasiRiusate(c, k); const b = par.querySelector('[data-a=chiudi]'); if (b) b.textContent = 'Saluta e vai'; }
   salvaC(); turno();
 }
 function chiudi() {
@@ -241,8 +314,7 @@ function apriP(id) { const p = D('parole')[id]; if (!p) return; S.pron = id; apr
 function rivedi(id) {
   const c = D('conv')[id]; if (!c) return; const d = c.dopo, v = d?.parole || []; if (S.nuovi === id) S.nuovi = 0;
   apriF(`${d ? `<p>${esc(d.riassunto)}</p>${v.length ? `<h3>Espressioni sentite</h3>${v.map((p, i) => `<div class="carta1"><button data-a="vediV" data-c="${esc(id)}" data-n="${i}"><b lang="it">${esc(p.it)}</b><small>${esc(p.fr)}</small></button>${D('parole')[idP(p.it)] ? `<span class="fatto">${ic('ok')}</span>` : `<button class="tondo" data-a="salvaV" data-c="${esc(id)}" data-n="${i}" aria-label="Enregistrer">${ic('piu')}</button>`}</div>`).join('')}${v.some(p => !D('parole')[idP(p.it)]) ? btn('salvaTutte', 'Salva tutte', 'pri', `data-c="${esc(id)}"`) : ''}` : ''}
-    ${d.errori.length ? `<h3>Da correggere</h3>${d.errori.map(e => `<div class="err"><p lang="it"><s>${esc(e.detto)}</s></p><p lang="it"><b>${esc(e.giusto)}</b></p><p class="mou">${esc(e.perche)}</p></div>`).join('')}` : c.righe.some(r => r.io && !r.muto) ? '<h3>Da correggere</h3><p>Aucune faute repérée.</p>' : ''}
-    ${d.naturale.length ? `<h3>Più naturale</h3>${d.naturale.map(e => `<div class="err"><p lang="it" class="mou">${esc(e.detto)}</p><p lang="it"><b>${esc(e.meglio)}</b></p><p class="mou">${esc(e.perche)}</p></div>`).join('')}` : ''}` : S.analisi?.has(id) ? '<p>Le bilan se prépare. Tu peux fermer et continuer ta journée.</p>' : `<p>Le bilan n’est pas encore fait.</p>${btn('analizza', 'Faire le bilan', 'pri', `data-c="${esc(id)}"`)}`}
+    ${correzioni(id, c)}` : S.analisi?.has(id) ? '<p>Le bilan se prépare. Tu peux fermer et continuer ta journée.</p>' : `<p>Le bilan n’est pas encore fait.</p>${btn('analizza', 'Faire le bilan', 'pri', `data-c="${esc(id)}"`)}`}
     <details><summary>Rileggi la conversazione</summary>${c.righe.map((r, i) => r.muto ? '' : `<div class="copione ${r.io ? 'io' : ''}"><small>${r.io ? 'Tu' : esc(r.n)}</small><p lang="it">${r.io ? esc(r.it) : frase(r.it)}</p>${r.fr ? `<p class="mou">${esc(r.fr)}</p>` : r.io ? '' : `<button class="trad1" data-a="tradC" data-c="${esc(id)}" data-n="${i}" aria-label="Traduire">Fr</button>`}</div>`).join('')}${tts ? btn('riascolta', ic('suono') + 'Riascolta (voix de Claude)', '', `data-c="${esc(id)}"`) : ''}</details>`, 'Dopo la conversazione'); foglio.dataset.c = id;
 }
 function scheda(id) { const p = persona(id), s = st(), n = s.numeri.includes(id); if (!p) return; apriF(`<div class="ritratto" style="background-image:url('img/${esc(p.foto)}.jpg')"></div><p class="tag"><span>${rel(p)}</span><span>${p.volte} ${p.volte > 1 ? 'incontri' : 'incontro'}</span></p>${cuori(p)}<h3>Si ricorda di te</h3>${p.ricordi.length ? `<ul>${[...p.ricordi].reverse().slice(0, 8).map(r => `<li><span lang="it">${esc(r.t)}</span> <small class="mou">${esc(r.g)}</small></li>`).join('')}</ul>` : '<p>Rien pour l’instant.</p>'}${n ? btn('chiamaP', ic('telefono') + 'Chiama', 'pri', `data-n="${esc(id)}"`) : nota('Tu n’as pas son numéro. Demande-le pendant une discussion.')}${btn('dimentica', 'Togli questa persona', '', `data-n="${esc(id)}"`)}`, esc(chiama(p))); }
@@ -274,6 +346,7 @@ function fai(a) {
 
 // ---------- Boutons ----------
 const ACT = {
+  ...AZIONI_FRASI,
   citta: () => vaiA('citta'), vai: d => { if (d.n === 'bar' && !aperto('bar')) dire('Il bar è chiuso. Riapre alle sei.'); vai(d.n); }, fai: d => fai(d.n), via: () => foglio.close(),
   // Le temps du jeu n'a aucun lien avec la vraie journée : on peut vivre autant de jours qu'on veut d'affilée
   tempo: () => { const s = st(), h = s.min / 60; apriF(`<p>Ici, le temps est à toi. Il avance quand tu agis, jamais tout seul. Tu peux vivre autant de journées que tu veux à la suite.</p>${h < 25 ? btn('salta', 'Riposati un’ora', '', 'data-n="ora"') : ''}${h < 12.5 ? btn('salta', 'Vai al pomeriggio', '', 'data-n="13"') : ''}${h < 19.5 ? btn('salta', 'Vai alla sera', '', 'data-n="20"') : ''}${btn('salta', 'Vai a domani', 'pri', 'data-n="domani"')}`, `Giorno ${s.g}, ore ${oraTx()}`); },
@@ -301,7 +374,7 @@ const ACT = {
     } catch (e) { b.disabled = false; b.textContent = 'Scheda completa'; dire(errore(e), 4000); }
   },
   scorda: () => { cancella('parole', S.pron); foglio.close(); dipingi(); dire('Tolta dal vocabolario'); }, dimentica: (d, b) => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Toccare ancora per confermare'; return; } cancella('persone', d.n); pone({ numeri: st().numeri.filter(x => x !== d.n), app: st().app.filter(a => a.p !== d.n), msg: st().msg.filter(m => m.p !== d.n) }); foglio.close(); S.per = ''; dipingi(); },
-  ripeti: () => { const p = D('parole')[S.pron], t = p.esempi?.[0]?.[0] || p.it, e = $('esito'); if (ric) return ric.stop(); e.innerHTML = `Lis : <b lang="it">${esc(t)}</b>, puis touche encore le bouton.`; detta(() => {}, d => { const v = nudo(t).split(' '), s = nudo(d).split(' '), ok = v.filter(w => { const i = s.indexOf(w); if (i < 0) return false; s.splice(i, 1); return true; }), n = Math.round(ok.length / v.length * 100); if (!d || !$('esito')) return; const mancanti = v.filter(w => !nudo(d).split(' ').includes(w)); scrivi('parole', S.pron, { pron: n }); $('esito').innerHTML = `Le micro a compris : <b lang="it">${esc(d)}</b><br>${n} % des mots reconnus.${mancanti.length ? ` À redire : ${esc(mancanti.join(', '))}.` : ' Tout est passé.'}`; }); },
+  ripeti: () => { const col = D('frasi')[S.pron] ? 'frasi' : 'parole', p = D(col)[S.pron], t = p.esempi?.[0]?.[0] || p.it, e = $('esito'); if (ric) return ric.stop(); e.innerHTML = `Lis : <b lang="it">${esc(t)}</b>, puis touche encore le bouton.`; detta(() => {}, d => { const v = nudo(t).split(' '), s = nudo(d).split(' '), ok = v.filter(w => { const i = s.indexOf(w); if (i < 0) return false; s.splice(i, 1); return true; }), n = Math.round(ok.length / v.length * 100); if (!d || !$('esito')) return; const mancanti = v.filter(w => !nudo(d).split(' ').includes(w)); scrivi(col, S.pron, { pron: n }); $('esito').innerHTML = `Le micro a compris : <b lang="it">${esc(d)}</b><br>${n} % des mots reconnus.${mancanti.length ? ` À redire : ${esc(mancanti.join(', '))}.` : ' Tout est passé.'}`; }); },
   riascolta: d => { const c = D('conv')[d.c]; leggiClaude(c.righe.filter(r => !r.muto).slice(0, 40).map(r => ({ it: r.it, n: r.n })), c.pers.map((id, i) => ({ nome: c.nomi[i], s: persona(id)?.s || 'm', eta: persona(id)?.eta || 30 }))); },
   chiamaP: d => { const p = persona(d.n), h = ora(); foglio.close(); if (h < 8 || h >= 24) return dire('Non risponde. A quest’ora dorme.'); if (caso() < .15) return dire('Squilla a vuoto. Riprova più tardi.'); apriConv({ ...ritrovo(p, 'L’utente lo chiama. Può proporre di vedersi, raccontare la giornata, avere poco tempo.'), scena: `Telefonata. ${scena(st().luogo)}` }, { telefono: true }); },
   rispMsg: d => { const s = st(), m = s.msg.find(x => x.id === d.n); if (!m) return; pone({ msg: s.msg.map(x => x.id === d.n ? { ...x, risposta: d.v } : x), ...(d.v === 'si' ? { app: [...s.app.slice(-12), { id: 'a' + Date.now(), p: m.p, g: s.g, ora: m.ora, luogo: m.luogo, cosa: 'vedersi' }] } : {}) }); if (d.v === 'no') ricorda(m.p, 'l’utente non è potuto venire quando l’ha invitato', -1); telefono(); dipingi(); },
@@ -319,7 +392,7 @@ document.addEventListener('input', e => { if (e.target.id === 'txt') { S.f.txt =
 document.addEventListener('change', e => { const i = e.target.id, v = e.target.value; if (i === 'liv') { scrivi('vita', 'io', { livello: v }); dipingi(); } if (i === 'nome') scrivi('vita', 'io', { nome: v.trim().slice(0, 30) }); if (i === 'sesso') scrivi('vita', 'io', { s: v }); if (i === 'voce') scrivi('vita', 'io', { voce: e.target.checked }); });
 document.addEventListener('keydown', e => { if (e.target.id === 'txt' && e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer: fine)').matches) { e.preventDefault(); parla(e.target.value); } });
 addEventListener('hashchange', () => dipingi());
-foglio.addEventListener('close', zitto);
+foglio.addEventListener('close', () => { zitto(); if (ric && S.rip) ric.stop(); S.rip = null; });
 // Sur iPhone, la conversation reste au-dessus du clavier
 const vv = window.visualViewport, alza = () => { par.style.height = vv.height + 'px'; par.style.top = vv.offsetTop + 'px'; const c = $('chat'); if (c) c.scrollTop = c.scrollHeight; }; if (vv) { vv.addEventListener('resize', alza); vv.addEventListener('scroll', alza); }
 

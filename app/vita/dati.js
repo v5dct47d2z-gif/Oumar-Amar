@@ -1,9 +1,9 @@
-// Sauvegarde : sur le téléphone tout de suite, en ligne dès que possible. Collections : vita (stato, io), persone, conv, parole, giorni.
+// Sauvegarde : sur le téléphone tout de suite, en ligne dès que possible. Collections : vita (stato, io), persone, conv, parole, giorni, frasi.
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const garder = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const COLS = ['vita', 'persone', 'conv', 'parole', 'giorni'];
+const COLS = ['vita', 'persone', 'conv', 'parole', 'giorni', 'frasi'];
 const online = Object.fromEntries(COLS.map(c => [c, {}])), code = {}, pronto = {};
 let attesa = lire('lv-attesa', {}), modifiche = lire('lv-modifiche', {}), db = null, sample = null, tts = null, claudeOk = null, caricato = false, statoRete = '', alCambio = () => {};
 const D = c => { const o = { ...online[c] }; for (const k in attesa) { const [a, id] = k.split('/'); if (a === c) { if (attesa[k]) o[id] = attesa[k]; else delete o[id]; } } return o; };
