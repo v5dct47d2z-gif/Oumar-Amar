@@ -33,9 +33,9 @@ for s,l in zip(S,L):
         while d<l.length-7:
             a,b=l.interpolate(d),l.interpolate(d+.5); t=math.atan2(b.y-a.y,b.x-a.x); u=t+math.pi/2
             if len(ND.query(Point(a.x,a.y).buffer(8.5),'intersects')): d+=3; continue
-            w=s[2]/20; v=R()<(.3 if centro else .035); hw=.4 if v else .98; off=(min(w,2.6)+.95 if not v else min(w,2.6)+.6) if centro else w-.95
-            x,y=a.x+math.cos(u)*off*lato,a.y+math.sin(u)*off*lato; pz=(.62 if centro else .33)
-            if s[0]==7: pz=.3
+            w=s[2]/20; v=R()<(.5 if centro else .1); hw=.4 if v else .98; off=(min(w,3.4)+.95 if not v else min(w,3.4)+.6) if centro else w-.95
+            x,y=a.x+math.cos(u)*off*lato,a.y+math.sin(u)*off*lato; pz=(.11 if centro else .05)   # poche : non devono dare fastidio a chi guida
+            if s[0]==7: pz=.1
             if not centro and altro(a.x-math.cos(u)*(w-.95)*lato,a.y-math.sin(u)*(w-.95)*lato,t,w): d+=5.3; continue   # fuori centro un solo lato : si deve poter passare
             if R()<pz and libera(x,y,t,.9 if v else 2.3,hw,1.5 if v else 4.9):
                 metti(x,y,t+(math.pi/2*.75 if v else 0),180 if lato>0 else 0,v); nc+=centro; nv+=v

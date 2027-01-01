@@ -30,21 +30,22 @@ for i,(p,b) in enumerate(E):
 E=[e for i,e in enumerate(E) if i not in via]; EP=[e[0] for e in E]; tr=STRtree(EP); print('edifici',len(E))
 B=unary_union([p.buffer(.01) for p in EP])
 # --- strade
-LARG={'primary':9,'secondary':8.5,'tertiary':7.5,'residential':6.4,'unclassified':6.4,'living_street':5,'motorway':14,'pedestrian':5.5,'track':3,'cycleway':2.2,'footway':1.8,'path':1.8,'steps':2,'unknown':3,'service':4}
+# larghezze : un po' piu' del vero (richiesta : guidare piu' comodo)
+LARG={'primary':11.5,'secondary':11,'tertiary':9.8,'residential':8.4,'unclassified':8.4,'living_street':6.6,'motorway':14,'pedestrian':5.5,'track':3,'cycleway':2.2,'footway':1.8,'path':1.8,'steps':2,'unknown':3,'service':5}
 S=[]
 for s in L('segment'):
     if s['subtype'] not in('road','rail'): continue
     q=g(s).intersection(LIM); 
     for l in (q.geoms if hasattr(q,'geoms') else [q]):
         if l.geom_type!='LineString' or l.length<1: continue
-        c='rail' if s['subtype']=='rail' else s['class']; sub=s.get('subclass'); w=3 if c=='rail' else {'driveway':3,'alley':3,'parking_aisle':5.5,'link':5}.get(sub,LARG.get(c,4))
+        c='rail' if s['subtype']=='rail' else s['class']; sub=s.get('subclass'); w=3 if c=='rail' else {'driveway':3.6,'alley':3.6,'parking_aisle':5.5,'link':5}.get(sub,LARG.get(c,4))
         ponte=any(v.get('values') and 'is_bridge' in v['values'] for v in (s.get('road_flags') or [])); S.append(dict(l=l.simplify(.3),c=c,s=sub,w=w,n=n(s),p=ponte))
 AUTO=('primary','secondary','tertiary','residential','unclassified','living_street','service'); cr=CENTRO.contains
 centro=lambda s:CENTRO.contains(s['l'].interpolate(.5,normalized=True))
 strA=unary_union([s['l'].buffer(s['w']/2,cap_style='round',join_style='round',quad_segs=3) for s in S if s['c'] in AUTO+('motorway',) and not centro(s)]).difference(B)
 ped=unary_union([g(u) for u in L('land_use') if u.get('class')=='pedestrian' and 'Polygon' in g(u).geom_type]+[Polygon([(-28,16),(-97,-78),(-58,-98),(-6,4)]).buffer(9)])
-strC=unary_union([s['l'].buffer(min(s['w'],5.2)/2,quad_segs=3) for s in S if centro(s) and s['c'] in AUTO+('pedestrian',)]).difference(B)
-pavC=unary_union([s['l'].buffer(7.5,quad_segs=2) for s in S if centro(s) and s['c'] in('primary','secondary','tertiary','residential','unclassified','living_street','pedestrian')]+[ped]).difference(B).difference(strC.difference(ped))
+strC=unary_union([s['l'].buffer(min(s['w'],6.8)/2,quad_segs=3) for s in S if centro(s) and s['c'] in AUTO+('pedestrian',)]).difference(B)
+pavC=unary_union([s['l'].buffer(8,quad_segs=2) for s in S if centro(s) and s['c'] in('primary','secondary','tertiary','residential','unclassified','living_street','pedestrian')]+[ped]).difference(B).difference(strC.difference(ped))
 strC=strC.difference(ped)
 marc=unary_union([s['l'].buffer(s['w']/2+1.9,quad_segs=3) for s in S if s['c'] in('primary','secondary','tertiary','residential','unclassified') and not centro(s) and s['s'] is None])
 vicE=unary_union([p.buffer(45,quad_segs=1) for p in EP]).simplify(5)
@@ -160,7 +161,7 @@ gl={}; [gl.setdefault((int(x//18),int(y//18)),1) for x,y in lam]
 for s in S:
     if s['c'] not in AUTO+('pedestrian',) or s['s'] is not None or s['l'].length<16: continue
     for d in np.arange(9,s['l'].length,24 if centro(s) else 30):
-        a,b=s['l'].interpolate(d),s['l'].interpolate(d+.5); u=math.atan2(b.y-a.y,b.x-a.x)+math.pi/2; w=(2.9 if centro(s) else s['w']/2+.5); x,y=a.x+math.cos(u)*w,a.y+math.sin(u)*w; c=(int(x//18),int(y//18))
+        a,b=s['l'].interpolate(d),s['l'].interpolate(d+.5); u=math.atan2(b.y-a.y,b.x-a.x)+math.pi/2; w=(3.7 if centro(s) else s['w']/2+.5); x,y=a.x+math.cos(u)*w,a.y+math.sin(u)*w; c=(int(x//18),int(y//18))
         if c in gl or not lib(x,y,.35) or strA.contains(Point(x,y)): continue
         gl[c]=1; og.append(['lanterna' if centro(s) else 'lampione',dm(x),dm(y),round(math.degrees(u))+180])
 print('oggetti fatti',round(time.time()-t0),flush=True)
@@ -169,7 +170,7 @@ nodi=STRtree([Point(s['l'].coords[k]) for s in S if s['c'] in AUTO for k in(0,-1
 for s in S:
     if s['c'] in('residential','unclassified') and s['n'] and s['s'] is None and not centro(s) and vicE.contains(s['l'].centroid):
         for d in np.arange(8,s['l'].length-7,6.1):
-            if R()>.42: continue
+            if R()>.07: continue   # poche auto lungo le strade (richiesta) ; quelle dei parcheggi restano
             a,b=s['l'].interpolate(d),s['l'].interpolate(d+.5); q=Point(a.x,a.y)
             if len(nodi.query(q.buffer(9),'intersects'))or len(stc.query(q.buffer(6),'intersects')): continue
             t=math.atan2(b.y-a.y,b.x-a.x); u=t+math.pi/2; lato=1 if hash((s['n'],int(d//60)))%2 else -1; x,y=a.x+math.cos(u)*(s['w']/2-.95)*lato,a.y+math.sin(u)*(s['w']/2-.95)*lato
@@ -206,7 +207,7 @@ for p in polys(est):
                         f=min(m.length,d+9+R()*14); k=[m.interpolate(t) for t in(list(np.arange(d,f,3.0))+[f])]; q=LineString([(t.x,t.y) for t in k]).simplify(.1); rec.append([int(R()*4)]+[dm(t) for t2 in q.coords for t in t2]); d=f+(3.2 if R()<.8 else 0)
 print('recinzioni',len(rec),flush=True)
 vie=sorted({s['n'] for s in S if s['n']}); iv={v:i for i,v in enumerate(vie)}; CL=['primary','secondary','tertiary','residential','unclassified','living_street','service','pedestrian','footway','path','cycleway','track','steps','unknown','motorway','rail']
-st=[[CL.index(s['c']),iv.get(s['n'],-1),dm(s['w']),1 if s['p'] else 0]+[dm(v) for c in s['l'].coords for v in c] for s in S]
+st=[[CL.index(s['c']),iv.get(s['n'],-1),dm(s['w']*(.76 if s['c'] in AUTO and centro(s) else 1)),1 if s['p'] else 0]+[dm(v) for c in s['l'].coords for v in c] for s in S]
 import unicodedata
 norm=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower().replace("' ","'")) if c.isalnum()); pv={norm(v):i for i,v in enumerate(vie)}; ci=[]; ex=[]
 for a in L('address'):
