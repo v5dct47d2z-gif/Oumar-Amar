@@ -1,0 +1,364 @@
+## bruno | Il solito
+0 Ah, eccoti. Il solito? | Ah, te voilà. Comme d’habitude ?
+> Il solito, grazie. Si ricorda! | Comme d’habitude, merci. Vous vous souvenez ! | 1 | « Il solito » : la commande habituelle. T’es officiellement un client du bar.
+> Oggi cambio. Cosa mi propone? | Aujourd’hui je change. Vous me proposez quoi ? | 2 | « Proporre » : mi propone, mi proponi.
+> Oggi niente caffè, ho lo stomaco sottosopra. | Pas de café aujourd’hui, j’ai l’estomac retourné. | 3 | « Sottosopra » = sens dessus dessous, retourné.
+1 Io mi ricordo tutto. Anche chi mi deve ancora due caffè dal duemiladodici. | Je me souviens de tout. Même de celui qui me doit encore deux cafés depuis deux mille douze.
+> E chi sarebbe? | Et ce serait qui ? | 4 | « Chi sarebbe? » : curieux et un peu moqueur.
+> Giuro che non sono io. | Je jure que c’est pas moi. | 4 | « Giuro che… » = je jure que…
+2 Un caffè in ghiaccio. Oppure una camomilla, se vuoi farmi piangere. | Un café glacé. Ou une camomille, si tu veux me faire pleurer.
+> Vada per il caffè in ghiaccio. | Va pour le café glacé. | 4 | « Vada per… » = va pour…
+> La camomilla la lasciamo ai nonni. | La camomille, on la laisse aux papis. | 4 | Répéter l’objet avec « la » : très oral.
+3 Allora ti faccio un tè con il limone. E una lezione gratis: la sera si mangia leggero. | Alors je te fais un thé au citron. Et une leçon gratuite : le soir on mange léger.
+> Ha ragione, ieri ho esagerato. | Vous avez raison, hier j’ai exagéré. | 4 | « Ho esagerato » : j’ai trop mangé, trop fait, trop dit.
+> Era la pizza delle due di notte. | C’était la pizza de deux heures du matin. | 4 | « Le due di notte » = deux heures du matin.
+4 Senti, tu che sei giovane. Come si fa a mandare una foto con il telefono? | Écoute, toi qui es jeune. Comment on fait pour envoyer une photo avec le téléphone ?
+> Mi faccia vedere, è facile. | Montrez-moi, c’est facile. | 5 | « Mi faccia vedere » : forme polie de « fammi vedere ».
+> A chi la vuole mandare? | Vous voulez l’envoyer à qui ? | 6 | « Mandare » est plus courant que « inviare » à l’oral.
+5 Ecco, questa. È mia figlia che si laurea. Sono diciotto anni che la porto a scuola, e adesso è dottoressa. | Voilà, celle-là. C’est ma fille qui a son diplôme. Ça fait dix-huit ans que je l’emmène à l’école, et maintenant elle est diplômée.
+> Complimenti! Sarà orgoglioso. | Félicitations ! Vous devez être fier. | 7 | « Sarà orgoglioso » : le futur pour supposer.
+> Che bella foto. E lei ha pianto? | Quelle belle photo. Et vous, vous avez pleuré ? | 8 | Une question un peu taquine, avec le sourire.
+6 A mia sorella, in Argentina. Dice che non le mando mai niente. | À ma sœur, en Argentine. Elle dit que je lui envoie jamais rien.
+> Fatto. Adesso le è arrivata. | C’est fait. Elle l’a reçue maintenant. | 7 | « Le è arrivata » : littéralement « lui est arrivée ».
+> Si tocca qui, poi si sceglie il nome. | On touche ici, puis on choisit le nom. | 7 | « Si » + verbe : expliquer comment on fait.
+7 Sei bravo, tu. Il tè, il caffè, quello che è: oggi offre la casa. | T’es bien, toi. Le thé, le café, peu importe : aujourd’hui c’est la maison qui offre.
+> Grazie! Allora torno domani. | Merci ! Alors je reviens demain. | -1 | « Offre la casa » : c’est offert par la maison.
+> Così poi si ricorda anche di me. | Comme ça après vous vous souviendrez aussi de moi. | -1 | Reprendre sa blague du début : excellent.
+8 Io? Mi era entrata una mosca nell’occhio. In tutti e due gli occhi. | Moi ? J’avais une mouche dans l’œil. Dans les deux yeux.
+> Succede anche ai migliori. | Ça arrive même aux meilleurs. | 7 | La phrase parfaite pour protéger sa fierté.
+> Certo, certo. La mosca. | Bien sûr, bien sûr. La mouche. | 7 | Ironie douce : répéter le mot.
+## bruno | La pioggia e i clienti
+0 Chiudi la porta che entra il freddo. Ah no, c’è il sole. È l’abitudine. | Ferme la porte, le froid rentre. Ah non, y a du soleil. C’est l’habitude.
+> Oggi è caldo davvero. | Aujourd’hui il fait vraiment chaud. | 1 | « È caldo » ou « fa caldo » : les deux se disent.
+> Com’è andata stamattina? Tanta gente? | Comment ça s’est passé ce matin ? Beaucoup de monde ? | 2 | « Com’è andata? » pour demander le bilan.
+1 Con questo sole vogliono tutti stare fuori. E io corro dentro e fuori come una pallina. | Avec ce soleil tout le monde veut être dehors. Et moi je cours dedans dehors comme une balle.
+> Le do una mano con i bicchieri? | Je vous aide avec les verres ? | 3 | Proposer de l’aide : « le do una mano ».
+> Ci vorrebbe un cameriere. | Il faudrait un serveur. | 4 | « Ci vorrebbe » = il faudrait.
+2 Un disastro. Una ha chiesto un cappuccino senza schiuma, senza latte e poco caffè. | Un désastre. Une dame a demandé un cappuccino sans mousse, sans lait et avec peu de café.
+> Cioè una tazza vuota? | C’est-à-dire une tasse vide ? | 5 | « Cioè » = c’est-à-dire. Hyper fréquent.
+> E lei cosa le ha dato? | Et vous lui avez donné quoi ? | 5 | « Le ha dato » : à elle.
+3 Lascia stare, che poi me li rompi. Però siediti, mi fai compagnia. | Laisse, tu vas me les casser. Mais assieds-toi, tu me tiens compagnie.
+> Volentieri. Ma lei non si riposa mai? | Avec plaisir. Mais vous vous reposez jamais ? | 6 | « Riposarsi » : je me repose = mi riposo.
+> Guardi che ho le mani d’oro. | Vous savez, j’ai des mains en or. | 6 | « Avere le mani d’oro » : être très habile.
+4 L’ho messo, l’annuncio. Si è presentato uno che voleva lavorare solo quando non c’è gente. | Je l’ai mise, l’annonce. Un type est venu, il voulait travailler seulement quand y a personne.
+> Un genio, praticamente. | Un génie, en gros. | 6 | « Praticamente » = en gros, pratiquement.
+> Magari conosco qualcuno. | Je connais peut-être quelqu’un. | 6 | « Magari » au début = peut-être.
+5 Un bicchiere d’acqua. Ha detto: finalmente qualcuno che mi capisce. | Un verre d’eau. Elle a dit : enfin quelqu’un qui me comprend.
+> Non ci credo! | J’y crois pas ! | 6 | Réaction simple et vivante.
+> Il cliente ha sempre ragione. | Le client a toujours raison. | 6 | Le même proverbe qu’en français.
+6 Sai cosa mi piace di questo lavoro? Che ogni giorno entra una storia diversa. | Tu sais ce que j’aime dans ce métier ? Que chaque jour entre une histoire différente.
+> E la più strana qual è? | Et la plus étrange, c’est laquelle ? | 7 | « La più strana » : le superlatif, simple.
+> Dovrebbe scrivere un libro. | Vous devriez écrire un livre. | 8 | « Dovrebbe » : conditionnel de « dovere ».
+7 Una coppia. Si sono lasciati al tavolo tre, e si sono rimessi insieme al tavolo cinque. In un’ora. | Un couple. Ils se sont quittés à la table trois, et se sont remis ensemble à la table cinq. En une heure.
+> E chi ha pagato? | Et qui a payé ? | 8 | Question inattendue : c’est ça, l’humour.
+> L’amore ha bisogno di spostarsi. | L’amour a besoin de changer de place. | 8 | « Aver bisogno di » + infinitif.
+8 Un libro? E chi lo legge, tutti guardano il telefono. Dai, torna a trovarmi, che poi te ne racconto un’altra. | Un livre ? Et qui le lirait, tout le monde regarde son téléphone. Allez, reviens me voir, je t’en raconterai une autre.
+> Domani, stessa ora. | Demain, même heure. | -1 | « Stessa ora » sans article : rapide et naturel.
+> Il primo a comprarlo sono io. | Le premier à l’acheter, ce sera moi. | -1 | « Sono io » : c’est moi.
+## rossi | La fotografia
+0 Vieni, vieni. Guarda cosa ho trovato in un cassetto. | Viens, viens. Regarde ce que j’ai trouvé dans un tiroir.
+> Una foto vecchia! Chi sono? | Une vieille photo ! C’est qui ? | 1 | « Chi sono? » = qui sont-ils ?
+> È lei, quello al centro? | C’est vous, celui au milieu ? | 2 | « Quello al centro » = celui du milieu.
+1 La squadra del cinquantotto. No, aspetta, del settanta. Gli anni si confondono. | L’équipe de cinquante-huit. Non, attends, de soixante-dix. Les années se mélangent.
+> E lei in che ruolo giocava? | Et vous jouiez à quel poste ? | 3 | « Ruolo » = poste au foot, rôle au cinéma.
+> Avevate delle belle maglie. | Vous aviez de beaux maillots. | 4 | « La maglia » = le maillot, aussi le pull.
+2 Io? No, io sono quello che non si vede. Ho fatto la foto. | Moi ? Non, moi je suis celui qu’on voit pas. J’ai pris la photo.
+> Allora è il più importante. | Alors c’est vous le plus important. | 4 | Un compliment rapide et bien trouvé.
+> Peccato, volevo vedere i capelli! | Dommage, je voulais voir les cheveux ! | 4 | « Peccato » = dommage.
+3 In panchina. Ero bravissimo in panchina. Nessuno stava seduto come me. | Sur le banc. J’étais très fort sur le banc. Personne n’était assis comme moi.
+> Ogni squadra ne ha bisogno. | Chaque équipe en a besoin. | 4 | « Ne » remplace « di uno come lei ».
+> E non è mai entrato? | Et vous êtes jamais entré ? | 5 | « Entrare » en match : être remplaçant qui joue.
+4 Questo qui faceva il fornaio. Questo è andato in Germania. E questa qui, dietro la rete, la vedi? | Celui-là était boulanger. Celui-là est parti en Allemagne. Et celle-là, derrière le filet, tu la vois ?
+> La ragazza con il fazzoletto? | La fille avec le foulard ? | 6 | « Il fazzoletto » : mouchoir ou foulard.
+> Chi è? Ha un bel sorriso. | C’est qui ? Elle a un beau sourire. | 6 | Simple et respectueux.
+5 Una volta. Due minuti. Ho fatto gol. Nella nostra porta. | Une fois. Deux minutes. J’ai marqué. Dans notre but.
+> Un gol è sempre un gol! | Un but c’est toujours un but ! | 4 | Consoler avec humour.
+> No! E che le hanno detto? | Non ! Et ils vous ont dit quoi ? | 4 | « Le hanno detto » : forme polie.
+6 Mia moglie. Veniva a tutte le partite. Io pensavo che le piacesse il calcio. | Ma femme. Elle venait à tous les matchs. Moi je croyais qu’elle aimait le foot.
+> Invece veniva per lei. | En fait elle venait pour vous. | 7 | « Invece » = en fait, au contraire.
+> E quando l’ha capito? | Et vous l’avez compris quand ? | 8 | « L’ha capito » : vous l’avez compris.
+7 Per quello in panchina, pensa. Siamo stati insieme cinquantun anni. | Pour celui du banc, tu te rends compte. On est restés ensemble cinquante et un ans.
+> È una storia bellissima. | C’est une très belle histoire. | 9 | Parfois, une phrase simple suffit.
+> Allora la panchina ha portato fortuna. | Alors le banc a porté chance. | 9 | « Portare fortuna » = porter chance.
+8 Dopo due anni. Sono sempre stato un po’ lento. Me l’ha dovuto dire lei. | Au bout de deux ans. J’ai toujours été un peu lent. C’est elle qui a dû me le dire.
+> Per fortuna che gliel’ha detto! | Heureusement qu’elle vous l’a dit ! | 7 | « Per fortuna che… » = heureusement que…
+> Due anni! Io avrei mollato. | Deux ans ! Moi j’aurais lâché l’affaire. | 7 | « Mollare » = lâcher, abandonner.
+9 Tienila tu un attimo, che mi soffio il naso. È il polline, eh. | Tiens-la un moment, je me mouche. C’est le pollen, hein.
+> Certo, il polline. È terribile. | Bien sûr, le pollen. C’est terrible. | -1 | Faire semblant de le croire : un vrai geste d’ami.
+> Grazie di avermela mostrata. | Merci de me l’avoir montrée. | -1 | « Grazie di » + infinitif passé.
+## rossi | I consigli
+0 Siediti un momento. Che faccia! Hai dormito male? | Assieds-toi un moment. Quelle tête ! T’as mal dormi ?
+> Penso al lavoro, al futuro. A tutto. | Je pense au travail, à l’avenir. À tout. | 1 | « Pensare a » = penser à.
+> No, no. È la mia faccia normale. | Non, non. C’est ma tête normale. | 2 | L’autodérision détend toujours.
+1 Ah, il futuro. Alla tua età ci pensavo sempre. Adesso penso al pranzo. | Ah, l’avenir. À ton âge j’y pensais tout le temps. Maintenant je pense au déjeuner.
+> E com’è, si sta meglio? | Et alors, on est mieux ? | 3 | « Si sta bene » = on est bien.
+> Ma lei a vent’anni cosa voleva fare? | Mais vous, à vingt ans, vous vouliez faire quoi ? | 4 | « A vent’anni » = à vingt ans.
+2 Allora abbiamo lo stesso problema, io e te. Solo che la mia è di settant’anni. | Alors on a le même problème, toi et moi. Sauf que la mienne a soixante-dix ans.
+> Li porta benissimo. | Vous les portez très bien. | 3 | « Portare bene gli anni » : ne pas faire son âge.
+> Almeno ha più esperienza. | Au moins elle a plus d’expérience. | 3 | L’humour sans méchanceté.
+3 Ti dico una cosa. Le preoccupazioni vanno a letto prima di te, e si alzano dopo. Basta fregarle sul tempo. | Je te dis une chose. Les soucis se couchent avant toi et se lèvent après. Il suffit de les prendre de vitesse.
+> E come si fa? | Et comment on fait ? | 5 | « Come si fa? » : la question la plus utile.
+> Questa me la scrivo. | Celle-là, je la note. | 5 | « Me la scrivo » : je la note pour moi.
+4 Volevo vedere il mare. Poi ho trovato lavoro a duecento metri da casa, e il mare l’ho visto la domenica. | Je voulais voir la mer. Puis j’ai trouvé du travail à deux cents mètres de chez moi, et la mer je l’ai vue le dimanche.
+> Se ne è pentito? | Vous l’avez regretté ? | 6 | « Pentirsi di » : se ne è pentito.
+> Anche la domenica va bene. | Le dimanche c’est bien aussi. | 6 | Montrer qu’on comprend sans plaindre.
+5 Ti alzi, ti lavi la faccia, e fai una cosa. Una sola. Poi la seconda viene da sola. | Tu te lèves, tu te laves le visage, et tu fais une chose. Une seule. Après la deuxième vient toute seule.
+> Sembra facile, detto così. | Ça a l’air facile, dit comme ça. | 7 | « Detto così » = dit comme ça.
+> Domani ci provo. | Demain j’essaie. | 7 | « Ci provo » = j’essaie.
+6 No. Ho avuto una bella vita, anche piccola. Ma tu, se vuoi partire, parti. Non aspettare la domenica. | Non. J’ai eu une belle vie, même petite. Mais toi, si tu veux partir, pars. N’attends pas le dimanche.
+> Grazie. Ne avevo bisogno. | Merci. J’en avais besoin. | 7 | Dire merci pour un conseil, simplement.
+> E se poi sbaglio? | Et si après je me trompe ? | 7 | « Sbagliare » = se tromper, sans réfléchi.
+7 Se sbagli, torni e me lo racconti. Io sono qui. Dove vuoi che vada, con questa schiena? | Si tu te trompes, tu reviens et tu me racontes. Moi je suis là. Où veux-tu que j’aille, avec ce dos ?
+> Affare fatto. Grazie, signor Rossi. | Marché conclu. Merci, monsieur Rossi. | -1 | « Signor » perd son « e » devant un nom.
+> Allora le porto una cartolina. | Alors je vous rapporterai une carte postale. | -1 | Le présent pour le futur : très oral.
+## marco | Il giorno dopo la partita
+0 Oh! Non parlarmi di ieri sera, ti prego. | Oh ! Me parle pas d’hier soir, je t’en prie.
+> Perché, com’è finita? | Pourquoi, ça s’est fini comment ? | 1 | « Com’è finita? » : le résultat ou la fin.
+> Ho sentito. Otto a uno. | J’ai entendu. Huit à un. | 2 | Un score se dit avec « a » : otto a uno.
+1 Otto a uno per loro. E l’uno l’hanno fatto loro. Autogol. | Huit à un pour eux. Et le un, c’est eux qui l’ont mis. But contre leur camp.
+> Dai, capita a tutti. | Allez, ça arrive à tout le monde. | 3 | « Capita » = ça arrive.
+> Quindi tecnicamente avete fatto zero. | Donc techniquement vous avez fait zéro. | 4 | « Quindi » = donc. Piquer avec logique.
+2 Ecco, le notizie corrono. Chi te l’ha detto? | Voilà, les nouvelles vont vite. Qui te l’a dit ?
+> Bruno. Lo sa tutta la piazza. | Bruno. Toute la place est au courant. | 3 | « Lo sa tutta la piazza » : sujet à la fin, effet garanti.
+> Un mio amico in Irlanda. | Un pote à moi en Irlande. | 3 | L’exagération, un classique.
+3 Il portiere guardava il telefono. Il telefono! Gli è passata la palla tra le gambe. | Le gardien regardait son téléphone. Son téléphone ! Le ballon lui est passé entre les jambes.
+> E che guardava? | Et il regardait quoi ? | 5 | Creuser le détail fait rire.
+> Giocate con me, la prossima volta. | Jouez avec moi, la prochaine fois. | 6 | « La prossima volta » = la prochaine fois.
+4 Grazie, eh. Con gli amici come te, chi ha bisogno dei nemici? | Merci, hein. Avec des amis comme toi, qui a besoin d’ennemis ?
+> Scherzo! Giovedì vengo ad aiutarvi. | Je rigole ! Jeudi je viens vous aider. | 6 | « Scherzo! » pour rassurer après une pique.
+> Ti voglio bene lo stesso. | Je t’aime quand même. | 6 | « Ti voglio bene » : affection, amitié, famille.
+5 Il risultato di un’altra partita! Ti rendi conto? | Le résultat d’un autre match ! Tu te rends compte ?
+> È troppo bella, questa. | Elle est trop belle, celle-là. | 6 | « Questa » à la fin : cette histoire.
+> Tienilo lontano dal wifi. | Garde-le loin du wifi. | 6 | « Tenere lontano da » = tenir éloigné de.
+6 Comunque, cambiando discorso. Sabato faccio una cosa a casa mia. Niente di che, pizza e musica. | Bref, pour changer de sujet. Samedi je fais un truc chez moi. Rien de spécial, pizza et musique.
+> Ci sono. Cosa porto? | Je suis là. J’apporte quoi ? | 7 | « Ci sono » = compte sur moi.
+> Chi viene? | Qui vient ? | 8 | Court, normal entre amis.
+7 Porta da bere. E una sedia, se ce l’hai. Ne ho tre. Di cui una rotta. | Apporte à boire. Et une chaise, si t’en as une. J’en ai trois. Dont une cassée.
+> Porto la sedia e mi siedo sulla tua. | J’apporte la chaise et je m’assieds sur la tienne. | 9 | Détourner la demande : drôle et léger.
+> Va bene. A che ora? | D’accord. À quelle heure ? | 9 | Toujours demander l’heure.
+8 Giulia, Lorenzo, due miei cugini. Forse Elena, se non lavora. Gente tranquilla. | Giulia, Lorenzo, deux cousins à moi. Peut-être Elena, si elle travaille pas. Des gens tranquilles.
+> Bene, così conosco un po’ di gente. | Bien, comme ça je rencontre un peu de monde. | 9 | « Conoscere gente » = rencontrer du monde.
+> E i vicini? Lo sanno? | Et les voisins ? Ils sont au courant ? | 9 | « Lo sanno? » = ils le savent ?
+9 Alle nove. Cioè, io dico le nove, poi arrivano tutti alle dieci. | À neuf heures. Enfin, je dis neuf heures, et après tout le monde arrive à dix heures.
+> Allora arrivo alle dieci e un quarto. | Alors j’arrive à dix heures et quart. | -1 | « E un quarto » = et quart.
+> Io arrivo alle nove e ti aiuto. | Moi j’arrive à neuf heures et je t’aide. | -1 | « Ti aiuto » : on dit « aiutare qualcuno ».
+## marco | Il messaggio
+0 Menomale che ci sei. Devi aiutarmi, è una cosa seria. | Heureusement que t’es là. Faut que tu m’aides, c’est sérieux.
+> Che è successo? | Qu’est-ce qui s’est passé ? | 1 | La question réflexe quand quelqu’un va mal.
+> Quanto ti serve? | T’as besoin de combien ? | 2 | Blague classique sur l’argent.
+1 C’è una ragazza. Le ho scritto un messaggio tre ore fa. Ha visto. Non risponde. | Y a une fille. Je lui ai écrit un message il y a trois heures. Elle a vu. Elle répond pas.
+> Fammi leggere cosa le hai scritto. | Fais-moi lire ce que tu lui as écrit. | 3 | « Fammi » + infinitif = laisse-moi, fais-moi.
+> Tre ore non sono niente, respira. | Trois heures c’est rien, respire. | 4 | Rassurer avec un fait simple.
+2 Ma no, niente soldi! Magari fossero soldi. È una ragazza. | Mais non, pas d’argent ! Si seulement c’était de l’argent. C’est une fille.
+> Ah, allora è grave. Racconta. | Ah, alors c’est grave. Raconte. | 1 | « Racconta » = raconte, vas-y.
+> Siediti. Parla con il dottore. | Assieds-toi. Parle au docteur. | 1 | Jouer un rôle, ça détend.
+3 Ecco: ciao, come va, io bene, tu? | Voilà : salut, ça va, moi bien, toi ?
+> Marco. È il messaggio più noioso del mondo. | Marco. C’est le message le plus ennuyeux du monde. | 5 | « Noioso » = ennuyeux, pas « ennuyé ».
+> Le hai fatto la domanda e la risposta. | Tu lui as fait la question et la réponse. | 5 | Dire le problème avec humour.
+4 Respiro, respiro. Ma secondo te ho sbagliato qualcosa? | Je respire, je respire. Mais à ton avis j’ai fait une erreur ?
+> Fammi vedere il messaggio. | Montre-moi le message. | 3 | « Far vedere » = montrer.
+> No. Magari sta lavorando. | Non. Elle est peut-être en train de travailler. | 5 | « Sta lavorando » : elle est en train de.
+5 E allora cosa le scrivo? Tu cosa le scriveresti? | Et alors je lui écris quoi ? Toi tu lui écrirais quoi ?
+> Una cosa vera: dove vi siete conosciuti? | Un truc vrai : vous vous êtes rencontrés où ? | 6 | « Conoscersi » au passé : se rencontrer.
+> Niente, adesso aspetti. Tocca a lei. | Rien, maintenant t’attends. C’est à elle. | 7 | « Tocca a lei » = c’est son tour.
+6 Al mercato. Cercava un libro, e io le ho detto che quel libro era brutto. L’aveva scritto suo zio. | Au marché. Elle cherchait un livre, et je lui ai dit que ce livre était mauvais. C’est son oncle qui l’avait écrit.
+> E ha riso? | Et elle a ri ? | 8 | « Ridere » : ha riso.
+> Scrivile che l’hai comprato. | Écris-lui que tu l’as acheté. | 8 | « Scrivile » = écris-lui (à elle).
+7 Aspettare. Io. Hai presente chi sono? Ho messo il telefono nel frigo per non guardarlo. | Attendre. Moi. Tu vois qui je suis ? J’ai mis mon téléphone au frigo pour pas le regarder.
+> Nel frigo? Sei messo male. | Au frigo ? T’es mal en point. | 8 | « Essere messo male » : être dans un sale état.
+> E quante volte hai aperto il frigo? | Et t’as ouvert le frigo combien de fois ? | 8 | La question qui vise juste.
+8 Aspetta. Aspetta! Ha risposto! | Attends. Attends ! Elle a répondu !
+> E che dice? | Et elle dit quoi ? | 9 | « Che dice? » : court et vivant.
+> Non rispondere subito! | Réponds pas tout de suite ! | 9 | Impératif négatif : « non » + infinitif.
+9 Dice: ciao, scusa, ero dal dentista. Domenica sei libero? Oh, mi tremano le mani! | Elle dit : salut, pardon, j’étais chez le dentiste. T’es libre dimanche ? Oh, j’ai les mains qui tremblent !
+> Visto? Il dentista. Offri tu, ricordatelo. | Tu vois ? Le dentiste. C’est toi qui paies, souviens-t’en. | -1 | « Ricordatelo » = souviens-t’en.
+> Rispondi: domenica è perfetto. E basta. | Réponds : dimanche c’est parfait. Et c’est tout. | -1 | Un bon conseil : faire simple.
+## elena | La lezione di tornio
+0 Arrivi al momento giusto. Ti va di sporcarti le mani? | T’arrives au bon moment. Ça te dit de te salir les mains ?
+> Dipende. Di cosa? | Ça dépend. Avec quoi ? | 1 | « Sporcarsi di qualcosa » = se salir avec quelque chose.
+> Sempre. Cosa devo fare? | Toujours. Je dois faire quoi ? | 2 | « Ti va di…? » = ça te dit de… ?
+1 Di argilla. Viene via con l’acqua, tranquillo. Siediti al tornio. | Avec de l’argile. Ça part à l’eau, t’inquiète. Assieds-toi au tour.
+> È la mia prima volta. | C’est ma première fois. | 3 | Le dire tout de suite enlève la pression.
+> Se rompo qualcosa, non ti conosco. | Si je casse un truc, je te connais pas. | 3 | « Rompere » = casser.
+2 Siediti qui. Piede sul pedale, mani bagnate. E non avere fretta, l’argilla lo sente. | Assieds-toi ici. Pied sur la pédale, mains mouillées. Et sois pas pressé, l’argile le sent.
+> L’argilla sente la fretta? | L’argile sent la précipitation ? | 3 | « La fretta » : le fait d’être pressé.
+> Come quando si guida, insomma. | Comme quand on conduit, en somme. | 3 | « Insomma » ici = en somme.
+3 Ecco, metti le mani così. Piano. Piano! Ho detto piano. | Voilà, mets les mains comme ça. Doucement. Doucement ! J’ai dit doucement.
+> Ops. Doveva essere un vaso? | Oups. Ça devait être un vase ? | 4 | « Doveva essere » = ça devait être.
+> È scappato! | Il s’est échappé ! | 4 | Parler de l’objet comme d’une personne.
+4 Adesso è un cappello. Non fare quella faccia: il mio primo vaso è finito sul soffitto. | Maintenant c’est un chapeau. Fais pas cette tête : mon premier vase a fini au plafond.
+> Sul soffitto? E come hai fatto? | Au plafond ? Et t’as fait comment ? | 5 | « Il soffitto » = le plafond.
+> Allora sono più bravo di te. | Alors je suis meilleur que toi. | 6 | Petite provocation avec le sourire.
+5 Troppa velocità e poca testa. La macchia c’è ancora, guarda in alto. | Trop de vitesse et pas assez de tête. La tache est encore là, regarde en l’air.
+> È quasi un’opera d’arte. | C’est presque une œuvre d’art. | 7 | « Un’opera d’arte » = une œuvre d’art.
+> E non l’hai mai pulita? | Et tu l’as jamais nettoyée ? | 7 | « Pulire » = nettoyer.
+6 Più fortunato. È diverso. Dai, riprova, e stavolta respira. | Plus chanceux. C’est différent. Allez, réessaie, et cette fois respire.
+> Ecco… sta venendo su! | Voilà… il monte ! | 7 | « Venire su » = monter, pousser.
+> Respiro. Anche l’argilla respira. | Je respire. L’argile aussi respire. | 7 | Reprendre son idée avec humour.
+7 Fermo. Non toccarlo più. È storto, ha un buco, ed è bellissimo. | Stop. Y touche plus. Il est tordu, il a un trou, et il est magnifique.
+> Dici sul serio? | Tu dis ça sérieusement ? | 8 | « Sul serio » = sérieusement.
+> Con un buco non serve a niente! | Avec un trou ça sert à rien ! | 8 | « Servire a » : être utile à.
+8 Le cose perfette le fanno le macchine. Questo l’hai fatto tu. Lo metto nel forno, torna tra una settimana. | Les choses parfaites, c’est les machines qui les font. Ça, c’est toi qui l’as fait. Je le mets au four, reviens dans une semaine.
+> Una settimana? Non sto più nella pelle. | Une semaine ? Je tiens plus en place. | -1 | « Non stare più nella pelle » : être impatient.
+> Grazie, Elena. Mi ha fatto bene. | Merci, Elena. Ça m’a fait du bien. | -1 | « Mi ha fatto bene » : ça m’a fait du bien.
+## elena | Il cliente difficile
+0 Se entra uno con un cappello verde, io non ci sono. | Si un type avec un chapeau vert entre, je suis pas là.
+> Perché? Chi è? | Pourquoi ? C’est qui ? | 1 | « Non ci sono » = je suis pas là.
+> E io cosa gli dico? | Et moi je lui dis quoi ? | 2 | « Gli » = à lui.
+1 Un cliente. Vuole un piatto blu, ma non troppo blu. L’ho rifatto quattro volte. | Un client. Il veut une assiette bleue, mais pas trop bleue. Je l’ai refaite quatre fois.
+> E qual era il problema? | Et c’était quoi le problème ? | 3 | « Qual era » sans apostrophe.
+> Dagli un piatto bianco e dì che è blu chiaro. | Donne-lui une assiette blanche et dis que c’est du bleu clair. | 4 | « Dagli » = donne-lui.
+2 Che sono partita. Lontano. In un posto senza piatti. | Que je suis partie. Loin. Dans un endroit sans assiettes.
+> Ma che ti ha fatto? | Mais qu’est-ce qu’il t’a fait ? | 1 | « Che ti ha fatto? » : inquiet ou amusé.
+3 La prima era triste. La seconda troppo allegra. La terza gli ricordava sua suocera. | La première était triste. La deuxième trop gaie. La troisième lui rappelait sa belle-mère.
+> E la quarta? | Et la quatrième ? | 5 | Relancer jusqu’au bout de l’histoire.
+> Ma i piatti non hanno un carattere! | Mais les assiettes ont pas de caractère ! | 5 | « Avere carattere » : avoir du caractère.
+4 Sai che ci ho pensato? Ma poi mi vergogno, e lo rifaccio. | Tu sais que j’y ai pensé ? Mais après j’ai honte, et je la refais.
+> Sei troppo buona. | T’es trop gentille. | 5 | « Buona » = gentille, ici.
+> Si vede che ci tieni, al tuo lavoro. | On voit que t’y tiens, à ton travail. | 6 | « Tenerci » : ci tengo = j’y tiens.
+5 La quarta l’ha guardata dieci minuti in silenzio, e ha detto: ci penso. | La quatrième, il l’a regardée dix minutes en silence, et il a dit : j’y réfléchis.
+> Devi dirgli di no, gentilmente. | Faut que tu lui dises non, gentiment. | 7 | « Dire di no » = dire non.
+> Forse si sente solo. | Il se sent peut-être seul. | 8 | Voir l’autre côté : très apprécié.
+6 Ci tengo, sì. Ma ho anche altri trenta piatti da finire entro venerdì. | J’y tiens, oui. Mais j’ai aussi trente autres assiettes à finir d’ici vendredi.
+> Allora metti un limite. | Alors mets une limite. | 7 | Conseil court et clair.
+> Posso aiutarti a incartare. | Je peux t’aider à emballer. | 9 | « Incartare » = emballer.
+7 Dire di no. Facile. Insegnami come si fa. | Dire non. Facile. Apprends-moi comment on fait.
+> Questo è l’ultimo, se non va le ridò i soldi. | C’est la dernière, si ça va pas je vous rends l’argent. | 9 | La phrase à dire au client, polie et ferme.
+> Si dice: purtroppo non posso. E si sorride. | On dit : malheureusement je peux pas. Et on sourit. | 9 | « Purtroppo » = malheureusement.
+8 Non ci avevo pensato. Viene sempre di martedì, quando non c’è nessuno. E resta un’ora. | J’y avais pas pensé. Il vient toujours le mardi, quand y a personne. Et il reste une heure.
+> Offrigli un caffè, la prossima volta. | Offre-lui un café, la prochaine fois. | 9 | « Offrigli » = offre-lui.
+> Magari il piatto è solo una scusa. | L’assiette est peut-être juste une excuse. | 9 | « Una scusa » : un prétexte.
+9 Sei più saggio di quello che sembri. Oh no. Il cappello verde. Resta qui e sorridi. | T’es plus sage que t’en as l’air. Oh non. Le chapeau vert. Reste là et souris.
+> Buongiorno! Prego, si accomodi! | Bonjour ! Je vous en prie, entrez ! | -1 | « Si accomodi » : entrez, asseyez-vous.
+> Coraggio. Siamo in due. | Courage. On est deux. | -1 | « Siamo in due » = on est deux.
+## giulia | La mostra
+0 Ho una notizia! Indovina. | J’ai une nouvelle ! Devine.
+> Hai vinto un premio? | T’as gagné un prix ? | 1 | « Indovina » = devine.
+> Le anatre ti hanno denunciata? | Les canards ont porté plainte ? | 2 | « Denunciare » = porter plainte contre.
+1 Quasi! Mi fanno fare una mostra. Dieci foto, in una sala vera, con i muri bianchi. | Presque ! On me laisse faire une expo. Dix photos, dans une vraie salle, avec des murs blancs.
+> Grande! Te lo meriti. | Trop bien ! Tu le mérites. | 3 | « Te lo meriti » : compliment sincère.
+> E sono tutte anatre? | Et c’est que des canards ? | 4 | Taquiner sur son sujet préféré.
+2 Ah ah! Peggio: vogliono una percentuale. No, dai: faccio una mostra! | Ha ha ! Pire : ils veulent un pourcentage. Non, allez : je fais une expo !
+> Davvero? Quando? | C’est vrai ? Quand ? | 3 | « Davvero? » + une vraie question.
+> Lo sapevo che eri brava. | Je savais que t’étais forte. | 3 | « Brava » : douée.
+3 Tra tre settimane. E non ho ancora scelto le foto. Ne ho quattromila. | Dans trois semaines. Et j’ai pas encore choisi les photos. J’en ai quatre mille.
+> Ti aiuto a scegliere. | Je t’aide à choisir. | 5 | « Aiutare a » + infinitif.
+> Chiudi gli occhi e prendine dieci. | Ferme les yeux et prends-en dix. | 6 | « Prendine » = prends-en.
+4 Solo una! Le altre sono persone. Gente che aspetta: il treno, il caffè, qualcuno. | Une seule ! Les autres c’est des gens. Des gens qui attendent : le train, le café, quelqu’un.
+> Bella idea. Da dove ti è venuta? | Belle idée. Elle t’est venue d’où ? | 7 | « Mi è venuta un’idea » : j’ai eu une idée.
+> La gente che aspetta è sincera. | Les gens qui attendent sont sincères. | 7 | « La gente » est toujours au singulier.
+5 Davvero? Guarda queste due. Il signore che ride, o la signora che guarda fuori? | C’est vrai ? Regarde ces deux-là. Le monsieur qui rit, ou la dame qui regarde dehors ?
+> La signora. Mi fa venire delle domande. | La dame. Elle me donne envie de poser des questions. | 7 | Expliquer son choix en une phrase.
+> Il signore. Fa ridere anche me. | Le monsieur. Il me fait rire aussi. | 7 | « Far ridere » = faire rire.
+6 Sai che una volta un fotografo ha fatto davvero così? Io però ho paura di pescare il mio pollice. | Tu sais qu’un photographe a vraiment fait ça, une fois ? Mais moi j’ai peur de tomber sur mon pouce.
+> Il pollice potrebbe essere la più bella. | Le pouce pourrait être la plus belle. | 7 | « Potrebbe » = pourrait.
+> Allora facciamo sul serio. Fammi vedere. | Alors on s’y met sérieusement. Montre-moi. | 5 | « Fare sul serio » : ne plus rigoler.
+7 Un giorno mio padre aspettava una telefonata. Gli ho fatto una foto, e in quella foto c’è tutto. | Un jour mon père attendait un coup de fil. Je l’ai pris en photo, et dans cette photo y a tout.
+> E la telefonata è arrivata? | Et le coup de fil est arrivé ? | 8 | La question que tout le monde se pose.
+> Mettila all’entrata. | Mets-la à l’entrée. | 9 | « All’entrata » = à l’entrée.
+8 Sì. Era il mio primo lavoro. Aspettava per me. | Oui. C’était mon premier boulot. Il attendait pour moi.
+> Allora quella è la foto giusta. | Alors c’est celle-là la bonne photo. | 9 | « Giusto » = le bon, le juste.
+> Mi sono venuti i brividi. | J’en ai des frissons. | 9 | « I brividi » = les frissons.
+9 Ok. Basta così, sennò piango e mi si bagna la macchina fotografica. Vieni all’inaugurazione? | Ok. Ça suffit, sinon je pleure et mon appareil photo prend l’eau. Tu viens au vernissage ?
+> Non me la perdo per niente al mondo. | Je raterais ça pour rien au monde. | -1 | « Per niente al mondo » : promesse forte.
+> Vengo. Ma niente anatre all’ingresso. | Je viens. Mais pas de canards à l’entrée. | -1 | Finir sur la blague du début.
+## giulia | La foto a te
+0 Stai fermo. No, non girarti. La luce è perfetta. | Bouge pas. Non, te retourne pas. La lumière est parfaite.
+> Mi stai facendo una foto? | T’es en train de me prendre en photo ? | 1 | « Stare + gérondif » : action en cours.
+> Aspetta, ho i capelli in disordine! | Attends, j’ai les cheveux en bazar ! | 2 | « In disordine » = en désordre.
+1 Solo se ti va. Chiedo sempre, prima. Quasi sempre. | Seulement si t’es d’accord. Je demande toujours avant. Presque toujours.
+> Va bene, ma una sola. | D’accord, mais une seule. | 3 | Accepter avec une limite, normal.
+> Non mi piace farmi fotografare. | J’aime pas me faire prendre en photo. | 4 | « Farsi fotografare » = se faire photographier.
+2 Meglio così, sembri vero. Le foto pettinate sono noiose. | C’est mieux, t’as l’air vrai. Les photos bien coiffées sont ennuyeuses.
+> Allora vai, scatta. | Alors vas-y, prends la photo. | 3 | « Scattare » = prendre (une photo).
+> Questo lo dici a tutti. | Ça, tu le dis à tout le monde. | 3 | Rester léger devant un compliment.
+3 Non guardare me. Guarda là in fondo, e pensa a una cosa bella. | Me regarde pas. Regarde là-bas au fond, et pense à un truc bien.
+> Tipo cosa? | Genre quoi ? | 5 | « Tipo » = genre, très jeune.
+> Fatto. È la pizza. | C’est fait. C’est la pizza. | 6 | La sincérité fait rire.
+4 Nemmeno a me. Per questo sto sempre da questa parte. Allora facciamo cambio: la fai tu a me. | Moi non plus. C’est pour ça que je suis toujours de ce côté. Alors on échange : c’est toi qui me prends.
+> Ci sto. Come si tiene? | Ça marche. Ça se tient comment ? | 7 | « Come si tiene? » : on le tient comment.
+> Se la rompo, quanto costa? | Si je le casse, ça coûte combien ? | 7 | Toujours bon à savoir.
+5 Tipo un posto dove stavi bene. Da bambino, magari. | Genre un endroit où t’étais bien. Quand t’étais petit, peut-être.
+> Ce l’ho. | J’en ai un. | 8 | « Ce l’ho » = je l’ai.
+> È difficile, ne ho più di uno. | C’est dur, j’en ai plus d’un. | 8 | « Più di uno » = plus d’un.
+6 Ah ah! Ecco, questa è buona. Hai riso con gli occhi. | Ha ha ! Voilà, celle-là est bonne. T’as ri avec les yeux.
+> Fammi vedere! | Montre-moi ! | 9 | « Far vedere » = montrer.
+> La pizza funziona sempre. | La pizza ça marche toujours. | 9 | « Funziona » = ça marche.
+7 Una mano qui, una qui. E non tagliarmi la testa, per favore. | Une main ici, une là. Et me coupe pas la tête, s’il te plaît.
+> Sorridi. No, troppo. Ecco, così. | Souris. Non, trop. Voilà, comme ça. | 9 | Donner des ordres simples : impératif.
+> Ferma. Sembri una persona famosa. | Bouge plus. On dirait quelqu’un de célèbre. | 9 | « Sembri » = on dirait, t’as l’air.
+8 Lo vedo. Ti è cambiata la faccia. Clic. | Je le vois. T’as changé de visage. Clic.
+> Posso averla? | Je peux l’avoir ? | 9 | « La » remplace la photo.
+> Non so se ridere o scappare. | Je sais pas si je dois rire ou m’enfuir. | 9 | « Non so se » + infinitif.
+9 Te la mando stasera. Però questa la metto nella mostra, se vuoi. Titolo: uno che aspetta. | Je te l’envoie ce soir. Mais celle-là je la mets dans l’expo, si tu veux. Titre : quelqu’un qui attend.
+> Aspetta cosa? | Il attend quoi ? | 10 | Une question qui ouvre.
+> Per me va bene. Che onore. | Pour moi c’est bon. Quel honneur. | 10 | « Per me va bene » = ça me va.
+10 Questo lo decide chi guarda. Dai, andiamo, che la luce se ne va. | Ça, c’est celui qui regarde qui décide. Allez, on y va, la lumière s’en va.
+> Andiamo. | On y va. | -1 | « Andiamo » : on y va, tout simplement.
+> Ciao Giulia, ci vediamo! | Salut Giulia, à bientôt ! | -1 | « Ci vediamo » = on se voit.
+## lorenzo | Il motore nuovo
+0 Senti qua. Senti che musica. | Écoute ça. Écoute cette musique.
+> È la Vespa? Sembra un aereo! | C’est la Vespa ? On dirait un avion ! | 1 | « Sembra » = on dirait.
+> Io sento solo rumore. | Moi j’entends que du bruit. | 2 | « Rumore » = bruit. « Rumeur » se dit « voce ».
+1 L’ho rifatta tutta. Tre notti. Mia madre pensa che io abbia una fidanzata. | Je l’ai toute refaite. Trois nuits. Ma mère croit que j’ai une copine.
+> E tu cosa le hai detto? | Et tu lui as dit quoi ? | 3 | « Le hai detto » = tu lui as dit (à elle).
+> In un certo senso ce l’hai. | D’une certaine façon, t’en as une. | 3 | « In un certo senso » : d’une certaine manière.
+2 Rumore. Ha detto rumore. Chiudi gli occhi e ascolta bene. | Du bruit. Il a dit du bruit. Ferme les yeux et écoute bien.
+> Ok… sì. Ha un ritmo. | Ok… ouais. Y a un rythme. | 4 | Changer d’avis, avec élégance.
+> Ancora rumore. Però più bello. | Encore du bruit. Mais plus beau. | 4 | Rester honnête et gentil.
+3 Che si chiama Vespa. Adesso vuole invitarla a cena. | Qu’elle s’appelle Vespa. Maintenant elle veut l’inviter à dîner.
+> Portala! Parcheggiala in cucina. | Emmène-la ! Gare-la dans la cuisine. | 5 | « Portala » = emmène-la.
+> Povera donna, diglielo. | Pauvre femme, dis-lui. | 5 | « Diglielo » = dis-le-lui.
+4 Ecco. Quando un motore è a posto, lo capisci subito. Come le persone. | Voilà. Quand un moteur va bien, tu le comprends tout de suite. Comme les gens.
+> E io, sono a posto? | Et moi, je vais bien ? | 6 | « Essere a posto » : être en ordre, aller bien.
+> Questa è profonda, Lorenzo. | C’est profond, ça, Lorenzo. | 6 | Ironie légère pour un ami sérieux.
+5 Magari stasera glielo dico. Senti, ti va di provarla? | Je lui dirai peut-être ce soir. Dis, ça te dit de l’essayer ?
+> Posso? Davvero? | Je peux ? Vraiment ? | 7 | « Posso? » tout seul demande la permission.
+> Ho paura di rovinarla. | J’ai peur de l’abîmer. | 8 | « Rovinare » = abîmer, gâcher.
+6 Tu? Giri un po’ alto, ma parti sempre. Vuoi fare un giro? | Toi ? Tu tournes un peu haut, mais tu démarres toujours. Tu veux faire un tour ?
+> Certo che voglio! | Bien sûr que je veux ! | 7 | « Certo che… » = bien sûr que…
+> Hai due caschi? | T’as deux casques ? | 9 | « Il casco » = le casque. La bonne question.
+7 Casco, prima. Sempre. Poi frizione, prima, e piano con il gas. | Le casque d’abord. Toujours. Ensuite embrayage, première, et doucement sur les gaz.
+> Frizione, prima, piano. Capito. | Embrayage, première, doucement. Compris. | 10 | Répéter une consigne : on montre qu’on a suivi.
+> Ho capito solo casco. | J’ai compris que casque. | 10 | Avouer en rigolant.
+8 Le cose si riparano. È il mio lavoro. Sali. | Les choses se réparent. C’est mon métier. Monte.
+> Allora mi fido. | Alors je te fais confiance. | 7 | « Fidarsi » : mi fido di te.
+9 Due. Uno è di mia sorella, è rosa. Scegli tu chi lo mette. | Deux. Un est à ma sœur, il est rose. Choisis qui le met.
+> Il rosa mi sta benissimo. | Le rose me va super bien. | 10 | Assumer : toujours plus drôle.
+> Lanciamo una moneta. | On lance une pièce. | 10 | « Lanciare una moneta » = jouer à pile ou face.
+10 Vai fino in fondo alla via e torna. Se non torni, so dove abiti. | Va jusqu’au bout de la rue et reviens. Si tu reviens pas, je sais où t’habites.
+> Torno, torno. Forse. | Je reviens, je reviens. Peut-être. | -1 | Le « forse » fait toute la blague.
+> Grazie, Lore. Te la riporto intera. | Merci, Lore. Je te la ramène entière. | -1 | Les amis raccourcissent le prénom : Lore.
+## lorenzo | Il sogno
+0 Hai due minuti? Devo chiederti una cosa, e non ridere. | T’as deux minutes ? J’ai un truc à te demander, et rigole pas.
+> Giuro. Dimmi. | Je jure. Dis-moi. | 1 | « Dimmi » = dis-moi.
+> Non prometto niente. | Je promets rien. | 2 | Rester taquin sans bloquer l’autre.
+1 Voglio aprire un’officina mia. Solo moto vecchie. Quelle che nessuno vuole più. | Je veux ouvrir un garage à moi. Que des vieilles motos. Celles dont plus personne veut.
+> È una figata! Perché dovrei ridere? | C’est trop cool ! Pourquoi je rirais ? | 3 | « Figata » : truc génial, familier, entre amis.
+> E come pensi di fare? | Et tu comptes faire comment ? | 4 | « Pensare di » + infinitif : compter faire.
+2 Ecco, lo sapevo. Vabbè, te lo dico lo stesso: voglio un’officina tutta mia. | Voilà, je le savais. Bon, je te le dis quand même : je veux un garage rien qu’à moi.
+> Scusa, parlo sul serio: fallo. | Pardon, je suis sérieux : fais-le. | 3 | « Fallo » = fais-le.
+> E i soldi? | Et l’argent ? | 4 | Direct, mais utile.
+3 Perché lo dico da cinque anni. E la gente a un certo punto non ti crede più. | Parce que je le dis depuis cinq ans. Et les gens, à un moment, te croient plus.
+> Io ti credo. | Moi je te crois. | 5 | Trois mots qui comptent.
+> Allora smetti di dirlo e comincia. | Alors arrête de le dire et commence. | 6 | « Smettere di » / « cominciare a ».
+4 Ho messo da parte ottomila euro. Ne servono venti. Mancano dodicimila euro e un po’ di coraggio. | J’ai mis de côté huit mille euros. Il en faut vingt. Il manque douze mille euros et un peu de courage.
+> Il coraggio te lo presto io. | Le courage, je te le prête. | 5 | « Prestare » = prêter.
+> Puoi partire in piccolo, in un garage. | Tu peux commencer petit, dans un garage. | 6 | « Partire in piccolo » : commencer modestement.
+5 Non lo dice mai nessuno, sai? Grazie. Adesso mi tocca farlo davvero. | Personne le dit jamais, tu sais ? Merci. Maintenant je suis obligé de le faire.
+> Da dove cominci? | Tu commences par où ? | 7 | « Cominciare da » = commencer par.
+> Troppo tardi per tirarsi indietro. | Trop tard pour faire marche arrière. | 7 | « Tirarsi indietro » = se défiler.
+6 In piccolo. Mio zio ha un garage vuoto. Cioè, pieno di damigiane, ma si può svuotare. | En petit. Mon oncle a un garage vide. Enfin, plein de bonbonnes, mais ça se vide.
+> Sabato vengo a darti una mano. | Samedi je viens te donner un coup de main. | 8 | Une aide avec un jour précis : une vraie aide.
+> Le damigiane sono piene? | Les bonbonnes sont pleines ? | 9 | La « damigiana » contient souvent du vin.
+7 Dalla prima moto. C’è un signore che ne ha una ferma dal settantotto. Me la regala, se la faccio ripartire. | Par la première moto. Y a un monsieur qui en a une à l’arrêt depuis soixante-dix-huit. Il me la donne, si je la fais redémarrer.
+> Questo è un segno. | Ça c’est un signe. | 10 | « Un segno » : un signe du destin.
+> E ci riesci? | Et t’y arriverais ? | 10 | « Ci riesci? » = tu y arrives ?
+8 Ecco, per questo ti ho chiesto. Gli altri dicono: bello. Tu dici: sabato. | Voilà, c’est pour ça que je t’ai demandé. Les autres disent : super. Toi tu dis : samedi.
+> Alle nove. E porta i guanti. | À neuf heures. Et apporte des gants. | 10 | Concret jusqu’au bout.
+> Gli amici servono a questo. | Les amis servent à ça. | 10 | « Servire a » = servir à.
+9 Tre. Quindi sabato serve gente forte, e qualcuno che ci riporti a casa. | Trois. Donc samedi il faut des gens costauds, et quelqu’un pour nous ramener.
+> Io guido, voi svuotate. | Moi je conduis, vous vous videz. | 8 | Se répartir les rôles avec humour.
+10 Dammi tempo. Se va bene, la prima moto la provi tu. Se va male, non ne abbiamo mai parlato. | Laisse-moi du temps. Si ça marche, la première moto c’est toi qui l’essaies. Si ça rate, on en a jamais parlé.
+> Parlato di cosa? | Parlé de quoi ? | -1 | Jouer le jeu tout de suite : réplique parfaite.
+> Andrà bene, vedrai. | Ça va aller, tu verras. | -1 | « Vedrai » = tu verras.

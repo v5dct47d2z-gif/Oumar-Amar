@@ -1,0 +1,80 @@
+g1 Scusa, questo autobus va in stazione? | Pardon, ce bus va à la gare ?
+> Credo di sì, ma chiedi all’autista. | Je crois que oui, mais demande au chauffeur.
+> A piedi fai prima. | À pied tu vas plus vite.
+< Ok, allora vado. Se lo perdo, è colpa tua! | Ok, alors j’y vais. Si je le rate, c’est ta faute !
+f1 Ma quel cane ti segue o è tuo? | Mais ce chien, il te suit ou il est à toi ?
+> Quale cane? | Quel chien ?
+> È mio, è che vuole fare di testa sua. | Il est à moi, c’est qu’il veut faire à sa tête.
+< Sei fortunato. A me seguono solo i piccioni. | T’as de la chance. Moi y a que les pigeons qui me suivent.
+a2 Secondo te domani piove? | À ton avis, il pleut demain ?
+> Il telefono dice di no. | Le téléphone dit que non.
+> Spero di no, ho steso i panni. | J’espère que non, j’ai étendu le linge.
+< Il mio ginocchio dice di sì. E non sbaglia mai. | Mon genou dit que oui. Et il se trompe jamais.
+f2 Posso farti una domanda? Rosso o nero, per una cena? | Je peux te poser une question ? Rouge ou noir, pour un dîner ?
+> Rosso, senza dubbio. | Rouge, sans aucun doute.
+> Nero. Con il nero non sbagli mai. | Noir. Avec le noir on se trompe jamais.
+< Perfetto. Allora faccio il contrario. Scherzo, grazie! | Parfait. Alors je fais le contraire. Je rigole, merci !
+v1 Lo sai che qui una volta c’era un cinema? | Tu sais qu’avant ici y avait un cinéma ?
+> Davvero? E che film davano? | C’est vrai ? Et ils passaient quels films ?
+> No! E perché l’hanno chiuso? | Non ! Et pourquoi ils l’ont fermé ?
+< Ci ho portato mia moglie. Del film non ricordo niente. | J’y ai emmené ma femme. Du film je me rappelle rien.
+d1 Scusa, mi tieni un attimo la borsa? Devo allacciare la scarpa. | Pardon, tu me tiens le sac un instant ? Je dois lacer ma chaussure.
+> Certo, faccia con calma. | Bien sûr, prenez votre temps.
+> Pesa! Ma che ci tiene, i mattoni? | C’est lourd ! Mais vous y mettez quoi, des briques ?
+< Ah ah, tutta la mia vita è lì dentro. Grazie! | Ha ha, toute ma vie est là-dedans. Merci !
+g2 Bro, hai visto passare uno con una pizza in mano? | Frère, t’as vu passer un type avec une pizza à la main ?
+> È andato di là, correva. | Il est parti par là, il courait.
+> No, ma ho sentito il profumo. | Non, mais j’ai senti l’odeur.
+< È mio fratello. E la pizza è mia! | C’est mon frère. Et la pizza est à moi !
+n1 Che ore sono, caro? Il mio orologio si è fermato. | Quelle heure il est, mon petit ? Ma montre s’est arrêtée.
+> Sono le cinque passate. | Il est cinq heures passées.
+> È ora di un gelato, signora. | C’est l’heure d’une glace, madame.
+< Allora sono in ritardo da ieri. Grazie, tesoro. | Alors je suis en retard depuis hier. Merci, mon trésor.
+a1 Senti, sei capace di cambiare una gomma? | Dis, tu sais changer un pneu ?
+> Ci posso provare. Ha il cric? | Je peux essayer. Vous avez le cric ?
+> No, però so chiamare chi lo fa. | Non, mais je sais appeler quelqu’un qui le fait.
+< Lascia stare, arriva mio cognato. Grazie lo stesso. | Laisse, mon beau-frère arrive. Merci quand même.
+d2 Dimmi la verità: sembro arrabbiata? | Dis-moi la vérité : j’ai l’air énervée ?
+> Un pochino, sì. | Un petit peu, oui.
+> No, sembra una che ha fame. | Non, vous avez l’air d’avoir faim.
+< Ecco, è la fame. Mi hai capita. Vado a mangiare. | Voilà, c’est la faim. Tu m’as comprise. Je vais manger.
+f1 Oddio, mi si è rotto il tacco. Proprio adesso! | Oh non, mon talon s’est cassé. Juste maintenant !
+> Vuole sedersi un attimo? | Vous voulez vous asseoir un instant ?
+> Tolga anche l’altro, così è pari. | Enlevez l’autre aussi, comme ça c’est égal.
+< Sai che non è una cattiva idea? | Tu sais que c’est pas une mauvaise idée ?
+g1 Ma tu come fai a essere così tranquillo? | Mais comment tu fais pour être aussi tranquille ?
+> Non lo sono, faccio finta. | Je le suis pas, je fais semblant.
+> Dormo otto ore, tutto qui. | Je dors huit heures, c’est tout.
+< Ecco, io dormo quattro ore e mezza. Si spiega tutto. | Voilà, moi je dors quatre heures et demie. Tout s’explique.
+v1 Piano con quella musica, che qui c’è gente che pensa. | Doucement avec cette musique, y a des gens qui réfléchissent ici.
+> Ha ragione, abbasso subito. | Vous avez raison, je baisse tout de suite.
+> E a che cosa pensa? | Et vous pensez à quoi ?
+< Penso a dove ho messo gli occhiali. Da stamattina. | Je pense à où j’ai mis mes lunettes. Depuis ce matin.
+f2 Ti prego, dimmi che anche tu odi il lunedì. | Je t’en prie, dis-moi que toi aussi tu détestes le lundi.
+> Con tutto il cuore. | De tout mon cœur.
+> Dipende da com’è andata la domenica. | Ça dépend comment s’est passé le dimanche.
+< Ecco, mi sento meno sola. Forza! | Voilà, je me sens moins seule. Courage !
+a2 Ragazzo, hai mangiato? Ti vedo pallido. | Mon garçon, t’as mangé ? Je te trouve pâle.
+> Sì, sì, è la luce. | Oui oui, c’est la lumière.
+> In effetti, avrei un po’ fame. | En effet, j’aurais un peu faim.
+< In fondo alla via fanno una piadina che ti rimette al mondo. | Au bout de la rue ils font une piadina qui te remet d’aplomb.
+n1 Mi leggi cosa c’è scritto qui? È troppo piccolo. | Tu me lis ce qui est écrit là ? C’est trop petit.
+> Dice: aprire con cautela. | Ça dit : ouvrir avec précaution.
+> Dice che è scaduto, signora! | Ça dit que c’est périmé, madame !
+< Lo scrivono piccolo apposta, quei furbi. Grazie, caro. | Ils l’écrivent petit exprès, ces malins. Merci, mon petit.
+d1 Scusi, lei abita qui? Cerco un idraulico, è urgente. | Pardon, vous habitez ici ? Je cherche un plombier, c’est urgent.
+> Provi a chiedere al bar. | Essayez de demander au bar.
+> Ha chiuso l’acqua, intanto? | Vous avez coupé l’eau, en attendant ?
+< L’acqua! Oddio, corro. Grazie! | L’eau ! Mon Dieu, je cours. Merci !
+g2 Scommetti che arrivo a quell’albero prima di te? | Tu paries que j’arrive à cet arbre avant toi ?
+> Cosa ci giochiamo? | On joue quoi ?
+> Ho appena mangiato, non vale. | Je viens de manger, ça compte pas.
+< Va bene, va bene. Diciamo che ho vinto io. | D’accord, d’accord. Disons que c’est moi qui ai gagné.
+a1 Hai sentito? Ha aperto un posto nuovo in fondo al corso. | T’as entendu ? Un nouvel endroit a ouvert au bout du cours.
+> E com’è? Ci è già stato? | Et c’est comment ? Vous y êtes déjà allé ?
+> Un altro? Aprono e chiudono ogni mese. | Encore un ? Ils ouvrent et ferment tous les mois.
+< Ci vado stasera. Se sono ancora vivo, te lo dico. | J’y vais ce soir. Si je suis encore vivant, je te le dirai.
+d2 Complimenti per lo zaino. Ci entra una casa, lì dentro. | Compliments pour le sac. On y met une maison, là-dedans.
+> E non ha visto cosa c’è sotto! | Et vous avez pas vu ce qu’il y a en dessous !
+> Il segreto è arrotolare tutto. | Le secret c’est de tout rouler.
+< Mi serve uguale. Mio figlio porta via mezza cucina. | Il me faut le même. Mon fils emporte la moitié de la cuisine.

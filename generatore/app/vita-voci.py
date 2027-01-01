@@ -36,13 +36,13 @@ if F=='1':
         with torch.inference_mode(): w,sr=m.generate_voice_design(text=[V[k][1] for k in G],language=['Italian']*len(G),instruct=[V[k][0]+B for k in G],max_new_tokens=190)
         for k,x in zip(G,w): sf.write(f'{O}/rif_{k}.wav',x,sr); print(k,round(len(x)/sr,1),'s',round(time.time()-t0),flush=True)
 else:
-    m=Qwen3TTSModel.from_pretrained(D+'/qb',device_map='cpu',dtype=torch.float32); J=sorted([(len(t),v,t) for v in T for t in T[v] if not os.path.exists(f'{O}/{ID(t)}_{N}.wav')])
+    m=Qwen3TTSModel.from_pretrained(D+'/qb',device_map='cpu',dtype=torch.float32); J=[j for Z in (T if isinstance(T,list) else [T]) for j in sorted([(len(t),v,t) for v in Z for t in Z[v] if not os.path.exists(f'{O}/{ID(t)}_{N}.wav')])]   # T = un gruppo, o una lista di gruppi da fare in ordine
     P={v:m.create_voice_clone_prompt(ref_audio=PRONTE[v][0] if v in PRONTE else f'{O}/rif_{v}.wav',ref_text=PRONTE[v][1] if v in PRONTE else V[v][1])[0] for v in {j[1] for j in J}}; n=0
     while J:
         G=[J.pop(0)]
-        while J and len(G)<4 and (len(G)+1)*J[0][0]<=170: # oltre, la memoria (15 GB) si riempie
+        while J and len(G)<4 and (len(G)+1)*max(G[-1][0],J[0][0])<=170: # oltre, la memoria (15 GB) si riempie
             G.append(J.pop(0))
         torch.manual_seed(1000*N+n)
-        with torch.inference_mode(): w,sr=m.generate_voice_clone(text=[g[2] for g in G],language=['Italian']*len(G),voice_clone_prompt=[P[g[1]] for g in G],max_new_tokens=int(G[-1][0]*1.3)+30)
+        with torch.inference_mode(): w,sr=m.generate_voice_clone(text=[g[2] for g in G],language=['Italian']*len(G),voice_clone_prompt=[P[g[1]] for g in G],max_new_tokens=int(max(g[0] for g in G)*1.3)+30)
         for g,x in zip(G,w): sf.write(f'{O}/{ID(g[2])}_{N}.wav',x,sr)
         n+=len(G); print(n,round(time.time()-t0),'s',flush=True)

@@ -1,4 +1,6 @@
 // Contenuti del gioco: persone, conversazioni da ascoltare, dialoghi, missioni. Aggiungere solo in fondo alle liste (gli identificativi sono le posizioni).
+import { ALTRI, DIALOGHI2, PASSANTI2 } from './storie2.js'; // suite : fonte/*.txt puis node fonte/monta.js
+export { DIALOGHI2 };
 export const PERSONE={
  bruno:{nome:'Bruno',ruolo:'barista',voce:'bruno',corpo:'male-adult-14',foto:'bruno',carattere:'54 anni, barista in piazza da trent’anni, veloce, ironico, burbero ma buono'},
  rossi:{nome:'Signor Rossi',ruolo:'pensionato',voce:'rossi',corpo:'male-adult-03',foto:'rossi',carattere:'74 anni, ex tornitore di ceramica, gentile, lento, racconta volentieri la Faenza di una volta'},
@@ -156,4 +158,9 @@ export const SCHIVA=[
 ['f2','Ma sei impazzito?','Mais t’es devenu fou ?',['sei impazzito?','t’es devenu fou ?','De « impazzire ».']],
 ['d2','Ehi! Qui si va piano!','Hé ! Ici on roule doucement !',['qui si va piano','ici on roule doucement','« Si » + verbe = on.']],
 ];
-export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}for(const x of[...FURTO,...SCHIVA])a(x[0],x[1]);return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}
+// g = même couple (même lieu, mêmes voix) qu'une des premières conversations
+for(const a of ALTRI)ASCOLTI.push(a.g===undefined?a:{...a,d:ASCOLTI[a.g].d,p:ASCOLTI[a.g].p});
+export const DI_PARTENZA=PASSANTI.length;PASSANTI.push(...PASSANTI2);
+// les discussions de chaque personne, dans l'ordre
+export const capitoli=k=>[DIALOGHI[k],...(DIALOGHI2[k]||[])];
+export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const k in DIALOGHI2)for(const d of DIALOGHI2[k])for(const n of d.n)a(PERSONE[k].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}for(const x of[...FURTO,...SCHIVA])a(x[0],x[1]);return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}
