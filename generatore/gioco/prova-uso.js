@@ -72,6 +72,10 @@ module.exports = async ({ M, nuova, arriva, t, ko, err, O, w, h }) => {
     await p.evaluate(() => window.dispatchEvent(new Event('pagehide'))); await p.reload(); await p.waitForSelector('#via:not([hidden])', { timeout: 60000 });
     const z = await p.evaluate(() => [G.x, G.y]); ko(Math.hypot(z[0] - q[0], z[1] - q[1]) < 6, 'posizione salvata ' + z + ' / ' + q);
   }
+  if (M === 'voci') { // ogni frase ha un suono che parte davvero
+    await p.evaluate(() => 0); const r = await p.evaluate(async () => { const SU = await import('./suono.js'), V = Object.keys(VOCE), o = []; SU.sblocca(); for (const t of V) { const a = await SU.dici(t, .5); if (!a || a.durata < .4 || a.durata > 14) o.push(t + ' ' + (a && a.durata)); else a.ferma(); } return [V.length, o]; });
+    console.log('voci', r[0]); ko(!r[1].length, 'voci mancanti ' + r[1].join(' ; '));
+  }
   if (M === 'passi') {
     const a = await p.evaluate(() => [G.x, G.y]); await p.mouse.move(85, 350); await p.mouse.down(); await p.mouse.move(85, 290); await t(p, 5000); await foto(p, 'p1'); await p.mouse.up();
     const b = await p.evaluate(() => [G.x, G.y, G.metri, G.joy]); ko(Math.hypot(b[0] - a[0], b[1] - a[1]) > .5, 'cammina ' + b); ko(b[3][0] === 0, 'joystick torna');

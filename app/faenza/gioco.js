@@ -7,9 +7,12 @@ import { PERSONE, ASCOLTI, DIALOGHI, PASSANTI, MISSIONI } from './storie.js';
 import * as SU from './suono.js';
 import { avviaUI, UI } from './schermi.js';
 const $ = i => document.getElementById(i), PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), giro = a => Math.atan2(Math.sin(a), Math.cos(a));
+// Si la page s'est fermée toute seule au dernier lancement (mémoire du téléphone), on repart en qualité légère
+const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } }; if (ls('fz-avvio') === '1') ls('fz-leggero', '1'); ls('fz-avvio', '1');
 const P0 = new URLSearchParams(location.search), leggero = (() => { try { return localStorage.getItem('fz-leggero') === '1'; } catch { return false; } })() || P0.has('leggero');
 const q = leggero ? { lato: 512, alto: 0, raggio: 1, vicini: 26, auto: 22, ombra: 34, mappa: 1024, dpr: 1.5 } : { lato: 1024, alto: 1, raggio: 2, vicini: 42, auto: 32, ombra: 52, mappa: 2048, dpr: 2 };
 const c = $('c'); let R; try { R = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); } catch { $('car').textContent = 'Ce téléphone ne peut pas afficher la 3D ici. Ouvre la page dans Safari.'; throw Error('webgl'); }
+c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!leggero) { ls('fz-leggero', '1'); location.reload(); } else { G.fermo = true; alert3D(); } }); const alert3D = () => { const b = $('bulle'); b.hidden = false; b.textContent = 'L’image s’est arrêtée. Ferme les autres applis, puis recharge la page.'; };
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.14; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.info.autoReset = false; let pr = Math.min(devicePixelRatio || 1, q.dpr); R.setPixelRatio(pr);
 const S = new T.Scene(), C = new T.PerspectiveCamera(58, 1, .12, 1100); const misura = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); C.aspect = w / h; C.fov = w > h ? 54 : 66; C.updateProjectionMatrix(); }; addEventListener('resize', misura); misura();
 let fatto = 0; const TOT = 66, avanza = () => { fatto++; $('bar').style.width = Math.min(97, fatto / TOT * 100) + '%'; };
@@ -97,6 +100,7 @@ function giroUno(t) {
   for (const p of G.passanti) { if (!G.attesa) cammina(p, dt); if (p.e) { const d = Math.hypot(p.e.x - G.x, p.e.y - G.y); p.x = p.e.x; p.y = p.e.y; p.e.aggiorna(dt, C.position, d < 4.5 ? [G.x, G.y, .85] : null); if (p.p && d < Math.min(dm, 2.3)) { dm = d; vic = p; } } } G.vicino = G.attesa ? null : vic; IO.aggiorna(dt, C.position, vic ? [vic.x, vic.y, .7] : null);
   if (Math.hypot(G.x + 1206, G.y - 822) < 170) for (const a of G.anatre) { a.f += dt * .09; const x = a.cx + Math.cos(a.f * 1.3) * a.r, y = a.cy + Math.sin(a.f) * a.r, x2 = a.cx + Math.cos((a.f + .02) * 1.3) * a.r, y2 = a.cy + Math.sin(a.f + .02) * a.r; a.o.visible = W.acqua(x, y); a.o.position.set(x, -.12 + Math.sin(G.tempo * 2 + a.r) * .01, -y); a.o.rotation.y = verso(x, y, x2, y2); } else for (const a of G.anatre) a.o.visible = false;
   W.m.acqua.normalMap.offset.set(G.tempo * .012, G.tempo * .008); SU.ambiente(true, Math.hypot(G.x + 1200, G.y - 850) < 300 ? 1 : 0); R.info.reset(); R.render(S, C); if ((tM += dt) > .16) { tM = 0; UI.mini(); } UI.quadro(dt);
+  if (G.tempo > 12 && !G.sano) { G.sano = true; ls('fz-avvio', null); }
   if (reale < 200) fps += (1000 / reale - fps) * .04; if (!G.attesa && !P0.has('fisso')) { if (fps < 27) { lento += dt; veloce = 0; } else if (fps > 54) { veloce += dt; lento = 0; } else lento = veloce = 0; if (lento > 2.5 && pr > .9) { pr = Math.max(.9, pr - .25); R.setPixelRatio(pr); misura(); lento = 0; } if (veloce > 8 && pr < Math.min(devicePixelRatio, leggero ? 1.5 : 3)) { pr = Math.min(devicePixelRatio, pr + .25); R.setPixelRatio(pr); misura(); veloce = -20; } } G.fps = fps; G.pr = pr;
 }
 async function avvia() {
@@ -104,3 +108,5 @@ async function avvia() {
   const s = UI.stato(); if (s && Number.isFinite(s.x)) { G.x = s.x; G.y = s.y; G.a = G.yaw = s.a || 0; G.metri = 0; } G.attesa = true; requestAnimationFrame(giroUno); $('car').textContent = ''; $('via').hidden = false;
 }
 avvia().catch(e => { console.error(e); if (!/pas chargé/.test($('car').textContent)) $('car').textContent = 'Un souci empêche la ville de s’ouvrir. Recharge la page.'; });
+
+addEventListener('pagehide', () => ls('fz-avvio', null));
