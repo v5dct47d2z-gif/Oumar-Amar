@@ -89,6 +89,7 @@ Modèles téléchargés depuis huggingface.co, à reprendre à chaque nouvelle s
 - Idées pour plus tard : la glace (« Tu t'es arrêté à -1 », mise de côté par l'utilisateur), la rouille, la vague. Logos d'applis (TikTok, Instagram) possibles quand la phrase en parle.
 
 ## Applications (vidéos et applis : toujours attendre le « oui »)
+- **Logos pour l'écran d'accueil (sa demande du 01/01/2027)** : `immagini/loghi/*.png`, un par appli (1024 x 1024). Une page claude.ai ne peut pas avoir sa propre icône sur iPhone : il passe par l'appli Raccourcis (« Ouvrir les URL », puis « Sur l'écran d'accueil », puis choisir la photo). Pour toute nouvelle appli, faire aussi son logo et donner ces étapes.
 - **Ne rien fabriquer avant d'avoir expliqué l'idée et reçu un « oui » clair**, pour les vidéos comme pour les applis.
 - **Appli « Apprendre le e-commerce »** : page privée https://claude.ai/artifact/R4D7rRhWGGdUPHGJH8NYcd (slug `c2ce06f7-d98b-42b2-b7c6-cce4a794c9e6`). Source dans `app/ecommerce/` : `cours.js` (26 leçons), `guides.js` (étapes, arnaques, fournisseurs, messages, lexique, sources), `app.js`, `style.css`.
   - Republier avec `publish_files` sur ce slug. Ne jamais changer les identifiants des leçons et des étapes (`d1`, `p1`...) : ils servent à la sauvegarde (collections `fait`, `ventes`, `idees`).
