@@ -11,9 +11,9 @@ const ic = (k, c = '') => `<svg class="i ${k === 'freccia' ? 'fr ' : ''}${c}" vi
 const LOGO = '<svg class="onde" viewBox="0 0 30 20" aria-hidden="true"><path d="M3 7.5v5M9 4v12M15 7v6M21 3v14M27 1.5c1.5 5 1.5 12 0 17"/></svg>';
 const btn = (a, t, c = '', x = {}) => `<button class="btn ${c}" data-a="${a}"${Object.entries(x).map(([k, v]) => v === true ? ' ' + k : ` ${k}="${esc(v)}"`).join('')}>${t}</button>`;
 const foto = (n, c = '', alt = '') => `<img class="${c}" src="img/${n}.jpg" alt="${alt}" decoding="async">`;
-// Figure ritagliate in bianco e nero (img/*.webp); gli oggetti hanno un'ombra sotto
+// Figure ritagliate in bianco e nero (img/*.webp); gli oggetti hanno un'ombra sotto.
 const OGGETTI = ['presenza', 'bar', 'palestra', 'lavoro', 'strada', 'festa', 'negozio', 'macchina', 'chat', 'casa', 'treno', 'scuola', 'parole', 'gruppo', 'sfida'];
-const fig = n => `<img class="fig${OGGETTI.includes(n) ? ' cosa' : ''}" src="img/${n}.webp" alt="" decoding="async">`;
+const fig = n => `<img class="fig${OGGETTI.includes(n) ? ' cosa' : ''}" src="img/${n}.webp" alt="">`;
 const fantasma = t => `<span class="fantasma" aria-hidden="true">${t}</span>`;
 const testa = (t, s = '', dx = '', r = 'home') => `<header class="testa"><button class="tondo" data-a="indietro" data-r="${r}" aria-label="Indietro">${ic('sx')}</button><div class="tt"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div>${dx || '<span class="tondo"></span>'}</header>`;
 const riga = (r, i, t, s, dx = ic('dx', 'fine')) => `<a class="riga" href="#${r}"><span class="ico">${ic(i)}</span><span class="tt"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${dx}</a>`;
@@ -27,16 +27,16 @@ const gia = t => righeDi('salvate').some(s => s.t === t);
 const tieni = (t, da, q = '') => { const g = gia(t); return `<button class="tondo piu${g ? ' si' : ''}" data-a="tieni" data-t="${esc(t)}" data-da="${esc(da)}" data-q="${esc(q)}" aria-pressed="${g}" aria-label="${g ? 'Già nelle tue frasi' : 'Salva la frase'}">${ic(g ? 'ok' : 'piu')}</button>`; };
 
 // ---------- Primo avvio ----------
-const vInizio = () => `<section class="inizio"><div class="marca">${LOGO}<b>Social Intelligence</b></div><div class="vetro">${fantasma('SOCIAL')}${fig('eroe2')}</div><h1>Cosa ti riesce più difficile?</h1><p class="sotto-t">Scegline quante vuoi. Da qui scelgo le tue prime situazioni.</p><div class="chips alte">${DIFFICILE.map(([k, t]) => `<button class="chip" data-a="diff" data-k="${k}" aria-pressed="${(S.diff || []).includes(k)}">${t}</button>`).join('')}</div><label class="campo"><span>Il tuo nome, se vuoi</span><input data-f="nome" maxlength="24" autocomplete="given-name" value="${esc(S.f.nome || '')}"></label>${btn('inizia', 'Comincia ' + ic('freccia'), 'pieno largo', (S.diff || []).length ? {} : { disabled: true })}</section>`;
+const vInizio = () => `<section class="inizio"><div class="marca">${LOGO}<b>Social Intelligence</b></div><div class="vetro">${fantasma('SOCIAL')}${fig('inizio')}</div><h1>Cosa ti riesce più difficile?</h1><p class="sotto-t">Scegline quante vuoi. Da qui scelgo le tue prime situazioni.</p><div class="chips alte">${DIFFICILE.map(([k, t]) => `<button class="chip" data-a="diff" data-k="${k}" aria-pressed="${(S.diff || []).includes(k)}">${t}</button>`).join('')}</div><label class="campo"><span>Il tuo nome, se vuoi</span><input data-f="nome" maxlength="24" autocomplete="given-name" value="${esc(S.f.nome || '')}"></label>${btn('inizia', 'Comincia ' + ic('freccia'), 'pieno largo', (S.diff || []).length ? {} : { disabled: true })}</section>`;
 
 // ---------- Home ----------
 const settimana = () => { const l = lunedi(oggi()); return `<div class="settimana">${[0, 1, 2, 3, 4, 5, 6].map(i => { const g = piu(l, i), n = fatteG(g); return `<button data-a="giorno" data-g="${g}"${g === oggi() ? ' class="ora" aria-current="date"' : ''} aria-label="${dataTx(g, { weekday: 'long', day: 'numeric', month: 'long' })}${attivo(g) ? ', allenamento fatto' : ''}"><small>${dataTx(g, { weekday: 'short' }).slice(0, 3)}</small><b>${data(g).getDate()}</b>${attivo(g) ? `<i class="${n === VOCI.length ? 'tutto' : ''}">${ic('ok')}</i>` : '<i class="vuoto"></i>'}</button>`; }).join('')}</div>`; };
 const cartaSfida = () => { const id = prog().sf, x = sfida(id), st = D('sfide')[id]?.st; return `<section class="sfidina"><div><small>${ic('mira')}Sfida del giorno</small><p>${x.t}</p></div>${st === 'fatta' ? `<a class="btn" href="#sfida">${ic('ok')}Fatta</a>` : st === 'corso' ? `<a class="btn pieno" href="#sfida">L’ho fatta ${ic('freccia')}</a>` : btn('accetta', 'Accetta la sfida ' + ic('freccia'), 'pieno', { 'data-id': id })}</section>`; };
-const targa = (a, t, c) => `<a class="targa ${c}" href="#progressi">${t}<b>${pct(quota(a))}%</b></a>`;
+const targa = (a, t, c) => `<a class="targa ${c}" href="#progressi"><small>${t}</small><b>${pct(quota(a))}%</b></a>`;
 function vCasa() {
   const v = voci(), n = v.filter(x => x.ok).length, av = avvisi();
   return `<header class="cima"><div class="marca">${LOGO}<b>Social Intelligence</b></div><button class="tondo bordo" data-a="campana" aria-label="Promemoria${av.length ? ': ' + av.length : ''}">${ic('campana')}${av.length ? '<i class="punto"></i>' : ''}</button></header>
-<section class="palco"><h1>Ciao${nome() ? ' ' + esc(nome()) : ''},<span>pronto ad allenarti?</span></h1>${fantasma('SOCIAL')}${fig('eroe1')}${targa('c', 'Comunicazione', 't1')}${targa('s', 'Sicurezza', 't2')}${targa('a', 'Relazioni', 't3')}${cartaSfida()}</section>${settimana()}
+<section class="palco"><h1>Ciao${nome() ? ' ' + esc(nome()) : ''},<span>pronto ad allenarti?</span></h1>${fantasma('SOCIAL')}${fig('eroe')}${targa('c', 'Comunicazione', 't1')}${targa('s', 'Sicurezza', 't2')}${targa('a', 'Relazioni', 't3')}${cartaSfida()}</section>${settimana()}
 <h2>Il tuo programma di oggi<small>${n}/${VOCI.length}</small></h2><div class="lista">${v.map(x => `<a class="riga${x.ok ? ' ok' : ''}" href="#${x.r}"><span class="cerchio">${x.ok ? ic('ok') : ic(x.i)}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span>${ic('dx', 'fine')}</a>`).join('')}</div>
 <div class="due-vie"><a href="#frasi"><b>Cosa rispondere?</b>${fig('chat')}</a><a href="#esercizi"><b>Esercizi<br>a voce</b>${fig('presenza')}</a></div>`;
 }
