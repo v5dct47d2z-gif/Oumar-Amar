@@ -2,16 +2,16 @@
 // Aggiungere solo in fondo a una lista: l'identificativo di un elemento è la sua posizione.
 const AREE = { c: { n: 'Comunicazione', ic: 'parla' }, r: { n: 'Con le ragazze', ic: 'cuore' }, s: { n: 'Sicurezza', ic: 'mira' }, a: { n: 'Relazioni sociali', ic: 'gruppo' } };
 const PERCORSI = {
-  ragazze: { n: 'Parlare con le ragazze', d: 'Da zero al flirt naturale.', area: 'r', img: 'ragazze', ic: 'cuore' },
-  amicizia: { n: 'Fare amicizia', d: 'Conoscere persone, creare legami, entrare in un gruppo.', area: 'a', img: 'amicizia', ic: 'gruppo' },
-  intelligenza: { n: 'Intelligenza sociale', d: 'Leggere i segnali e scegliere la mossa giusta.', area: 's', img: 'intelligenza', ic: 'occhio' },
-  umorismo: { n: 'Umorismo e battute', d: 'Ironia, autoironia e risposte leggere.', area: 'a', img: 'umorismo', ic: 'sorriso' },
-  presenza: { n: 'Comunicazione e presenza', d: 'Voce, corpo, racconto, ansia.', area: 'c', img: 'presenza', ic: 'micro' },
+  ragazze: { n: 'Parlare con le ragazze', d: 'Da zero al flirt naturale.', area: 'r', img: 'ragazze', f: 'CIAO', ic: 'cuore' },
+  amicizia: { n: 'Fare amicizia', d: 'Conoscere persone, creare legami, entrare in un gruppo.', area: 'a', img: 'amicizia', f: 'NOI', ic: 'gruppo' },
+  intelligenza: { n: 'Intelligenza sociale', d: 'Leggere i segnali e scegliere la mossa giusta.', area: 's', img: 'intelligenza', f: 'SEGNI', ic: 'occhio' },
+  umorismo: { n: 'Umorismo e battute', d: 'Ironia, autoironia e risposte leggere.', area: 'a', img: 'umorismo', f: 'AHAH', ic: 'sorriso' },
+  presenza: { n: 'Comunicazione e presenza', d: 'Voce, corpo, racconto, ansia.', area: 'c', img: 'presenza', f: 'VOCE', ic: 'micro' },
 };
 const STILI = { sicuro: 'Sicuro', simpatico: 'Simpatico', ironico: 'Ironico', spontaneo: 'Spontaneo', diretto: 'Diretto' };
 const LUOGHI = {
-  bar: ['Bar', 'bar', 'bicchiere'], palestra: ['Palestra', 'palestra', 'peso'], lavoro: ['Lavoro', 'lavoro', 'borsa'], strada: ['Strada', 'citta', 'mappa'], discoteca: ['Discoteca', 'festa', 'nota'], festa: ['Festa', 'festa', 'stelle'], negozio: ['Negozio', 'conversazioni', 'busta'], gruppo: ['Gruppo di amici', 'umorismo', 'gruppo'],
-  pausa: ['Pausa', 'lavoro', 'tazza'], macchina: ['In macchina', 'citta', 'auto'], chat: ['Instagram e WhatsApp', 'simulatore', 'telefono'], casa: ['A casa', 'umorismo', 'casa'], treno: ['In viaggio', 'citta', 'treno'], scuola: ['Scuola e corsi', 'amicizia', 'libro'],
+  bar: ['Bar', 'bar', 'bicchiere'], palestra: ['Palestra', 'palestra', 'peso'], lavoro: ['Lavoro', 'lavoro', 'borsa'], strada: ['Strada', 'strada', 'mappa'], discoteca: ['Discoteca', 'festa', 'nota'], festa: ['Festa', 'festa', 'stelle'], negozio: ['Negozio', 'negozio', 'busta'], gruppo: ['Gruppo di amici', 'gruppo', 'gruppo'],
+  pausa: ['Pausa', 'lavoro', 'tazza'], macchina: ['In macchina', 'macchina', 'auto'], chat: ['Instagram e WhatsApp', 'chat', 'telefono'], casa: ['A casa', 'casa', 'casa'], treno: ['In viaggio', 'treno', 'treno'], scuola: ['Scuola e corsi', 'scuola', 'libro'],
 };
 const REG = { informale: 'Informale', neutra: 'Neutra', formale: 'Formale', ironica: 'Ironica', regionale: 'Regionale' };
 const LIV_SIM = [['Principiante', 'L’altro ti aiuta. Puoi chiedere tre idee.'], ['Intermedio', 'Conversazione normale. L’aiuto c’è.'], ['Avanzato', 'Risposte corte e imprevisti. Aiuto una volta sola.'], ['Realistico', 'Nessun aiuto, analisi solo alla fine. Come fuori.']];
