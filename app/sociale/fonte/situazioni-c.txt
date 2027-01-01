@@ -1,0 +1,61 @@
+@bar
+3|a|Un vecchio signore ti racconta di quando il quartiere era diverso.|Qui una volta era tutta campagna.|E Lei cosa faceva qui, allora?|Sul serio? Anche questa piazza?|Mi racconti, ho ancora mezzo caffè.|Annuire guardando la porta|Le persone anziane hanno storie pronte. Una domanda vera ti regala dieci minuti belli
+2|c|Aspetti un amico in ritardo e il barista ti guarda.|Ordini o aspetti?|Aspetto, ma intanto un'acqua, così non sembro abbandonato.|Aspetto qualcuno. Spero.|Ordino, che quello arriva domani.|Scusarti tre volte|Un po' di autoironia e l'attesa diventa una scenetta
+@palestra
+1|c|Non sai usare una macchina.|(Un ragazzo la sta usando.)|Scusa, quando finisci mi fai vedere come si regola?|Prima volta su questa: consigli?|È una macchina o un interrogatorio?|Usarla a caso e farti male|Chiedere aiuto è un inizio di conversazione già pronto
+4|a|Un amico di palestra salta gli allenamenti ed è giù.|Non ho più voglia di niente.|Da quanto va avanti? Vieni, facciamo due passi invece dei pesi.|Oggi niente scheda. Birra analcolica e parliamo.|Mi preoccupa un po'. Ne hai parlato con qualcuno?|« Dai, è solo pigrizia »|Se dura settimane può essere più di stanchezza. Ascolta e proponi un aiuto vero
+@lavoro
+3|r|Una collega ti fa un complimento sulla camicia.|Ti sta bene, quel colore.|Grazie! L'ho scelta al buio, quindi sono sorpreso anch'io.|Grazie, gentile.|Grazie. La tua giacca invece viene da dove?|Concludere che le piaci|È un complimento. Prendilo, sorridi, e guarda se nel tempo ci sono altri segnali
+2|c|Videochiamata, parli da solo da un minuto.|(Microfono spento.)|Ottimo discorso, peccato fosse muto. Ricomincio.|Scusate, ero in versione film muto.|Mi sentite adesso? Bene, riassumo.|Andare in panico|Succede a tutti ogni settimana. Una frase e si riparte
+@strada
+3|a|Un vicino anziano porta borse pesanti.|Eh, le scale...|Dia qui, che salgo anch'io.|Gliele porto su? Così salto la palestra.|Aspetti, ne prendo una io.|Prendergliele di mano|Offri e aspetta il sì: l'aiuto resta un regalo e non diventa una presa
+2|s|Una persona ti parla sopra mentre chiedi informazioni.|No no no, deve girare di là!|Di là, ok. Poi dopo il ponte?|Grazie a tutti e due, provo.|Un attimo: destra o sinistra?|Innervosirti|Quando in due ti aiutano male, ti stanno comunque aiutando
+3|r|Incroci per la terza volta la ragazza del palazzo di fronte.|(Ti sorride.)|Ormai ci tocca presentarci. {nome}.|Buongiorno, vicina!|Terza volta: alla quarta offro un caffè.|Sapere troppe cose su di lei|Dire « ti vedo sempre uscire alle otto » spaventa. Restate su quello che vedete insieme
+@discoteca
+1|a|Un amico ti presenta una ragazza, la musica è forte.|LEI È GIULIA!|{nome}! Piacere!|CHI? Ah, Giulia! Ciao!|Piacere! Ti stringo la mano, che le parole si perdono.|Baci e abbracci subito|Un nome, un sorriso. Parlerete meglio fuori
+4|r|Balli con una ragazza da un po' e siete molto vicini.|(Ti guarda e sorride.)|Posso darti un bacio?|(Resti dove sei e vedi se si avvicina lei.)|Mi piace stare qui con te.|Darlo per scontato|Chiedere non rovina il momento: se le va lo rende più bello, se non le va lo salva
+@festa
+2|a|Uno fa il quiz su di te.|Ma quindi cosa fai, dove vivi, quanti anni hai?|Calma, commissario. Una alla volta.|Te ne dico due vere e una falsa.|Prima una io: tu come sei finito qui?|Rispondere in ordine|Trasformi il modulo in un gioco
+3|a|Si gioca e tu non conosci le regole.|Dai, ti spieghiamo!|Vai, ma parlami come a un bambino di sei anni.|Una partita di prova, che non conta.|Io faccio coppia con chi vince.|« No no, guardo »|Chi perde ridendo è il giocatore che tutti rivogliono
+@negozio
+3|r|In libreria una ragazza prende l'ultima copia che volevi.|Ah, lo volevi tu?|Sì, ma vedo che è finito in buone mani. Com'è l'autore?|Te lo lascio, se poi mi dici come finisce.|Combattiamo o facciamo a metà?|Insistere per averlo|Ha notato e ha chiesto: c'è già uno scambio, basta stare leggeri
+1|c|Non trovi un prodotto.|(La commessa sistema gli scaffali.)|Mi scusi, il lievito si è trasferito?|Buongiorno, dove trovo il lievito?|Ho fatto tre giri. Mi arrendo: il lievito?|Uscire senza|Altra conversazione facile, utile, breve. Falla anche quando potresti cercare da solo
+@gruppo
+1|a|Un amico ti chiede cosa hai fatto nel weekend e non hai fatto niente.|Allora, che hai combinato?|Niente, e l'ho fatto benissimo.|Divano professionista. Tu?|Ho dormito dodici ore. Consigliatissimo.|« Niente »|Anche il niente si può raccontare. È il tono che lo rende una risposta
+3|a|Un amico ti fa vedere una cosa di cui è fiero, e a te non piace.|Allora, che ne pensi?|Si vede che ci hai lavorato. Quale parte ti è costata di più?|Il finale mi prende, l'inizio meno.|Vuoi un parere o un applauso?|« Bellissimo » con la faccia da funerale|Parti da una cosa vera che ti piace, poi chiedi se vuole il resto
+4|s|Ti accusano di una cosa che non hai fatto.|Sei stato tu a dirglielo!|No. Da chi l'hai sentito?|No, e mi dispiace che lo pensi. Chiariamola.|Non sono stato io. Chiediamolo a lui insieme.|Urlare più forte|Un no calmo e una domanda pesano più di dieci « te lo giuro »
+@pausa
+3|c|Ti chiedono un parere su un argomento che non segui.|Tu che ne pensi della riforma?|Non l'ho seguita bene. Cosa cambia per noi?|Aspetta, riassumimela in due frasi.|Ne so troppo poco per litigare.|Inventare|« Non lo so, spiegami » è una delle frasi più simpatiche che esistano
+1|a|Uno ti offre metà della sua merenda.|Ne vuoi un pezzo?|Volentieri! Domani tocca a me.|Se insisti... non insistere troppo.|Grazie, ho già mangiato. Ma profuma tantissimo.|« No » senza alzare la testa|Anche rifiutando puoi ringraziare. È il gesto che conta
+@macchina
+3|r|Viaggio lungo con una ragazza che conosci poco.|Mettiamo un po' di musica?|Sì, ma chi guida ha un veto a testa.|Scegli tu, così capisco con chi viaggio.|La prima canzone dice tutto di una persona. Nessuna pressione.|Criticare i suoi gusti|La musica apre più storie di qualsiasi domanda
+2|c|Devi chiedere di fermarti in autogrill.|Mancano due ore, eh.|Io tra dieci minuti ho bisogno di una sosta.|Facciamo una pausa? Offro il caffè.|Il mio bagno interno è chiuso.|Soffrire in silenzio|Le cose piccole si dicono presto e normalmente
+@chat
+1|r|Ti risponde « ahah ».|Ahah|Ride, quindi sono salvo. Com'è andato il trasloco?|Ok, ma la storia del cane era vera.|(Cambi argomento con una cosa concreta.)|« Ahah » anche tu|Una risata non è una domanda. Se vuoi andare avanti, metti tu un nuovo gancio
+2|a|Ti aggiungono a un gruppo di dodici persone.|Benvenuto!!|Ciao a tutti! {nome}, amico di Luca. Chi è il capo qui?|Ciao! Ho già perso il conto dei messaggi.|Grazie! Presentatevi piano che prendo appunti.|Silenzio per tre settimane|Un saluto subito e dopo puoi stare zitto tranquillo
+3|r|Ti scrive una ragazza che ti aveva detto di no.|Ehi, come stai?|Bene! Tu? Com'è andata poi con l'esame?|Ciao! Tutto bene, tu?|Ehi! Che sorpresa. Novità?|Ripartire subito con un invito|Può voler solo fare due chiacchiere. Prendila per quello che è
+3|s|Commento antipatico sotto la tua foto.|Ma chi ti credi di essere?|(Niente. Oppure cancelli.)|Buongiorno anche a te.|Uno con una bella luce, quel giorno.|Un tema di dodici righe|Chi legge giudica la reazione, non il commento
+2|a|Organizzi tu e rispondono in due su otto.|Ok per me!|Siamo in tre, prenoto per cinque. Chi si aggiunge lo dica entro le sei.|Perfetto, noi ci siamo. Gli altri quando vogliono.|Tavolo piccolo, serata grande.|« Vabbè, lasciamo perdere »|Si parte con chi c'è. Le serate riuscite convincono gli altri per la volta dopo
+@casa
+1|a|Un amico viene da te per la prima volta.|Bella, qui!|Grazie, ho nascosto tutto nell'armadio. Bevi qualcosa?|Entra, le scarpe tienile pure.|Giro turistico: dura undici secondi.|Scusarti per la casa per dieci minuti|Chi si scusa troppo obbliga l'altro a consolarlo
+2|a|Un vicino si lamenta del rumore.|Ieri sera avete fatto un baccano...|Ha ragione, mi scusi. La prossima volta l'avviso e chiudiamo prima.|Mi dispiace. Fino a che ora La disturbava?|Ha ragione, abbiamo esagerato.|« Erano solo le undici! »|Una scusa intera, senza « ma », e il vicino torna un vicino
+4|a|Tua sorella piange e dice che non ha niente.|Niente, lasciami stare.|Ok. Sono di là, se vuoi compagnia anche zitti.|Ti porto un tè e sparisco.|Non devi dirmelo. Resto qui un attimo?|« Dimmi subito cos'è successo »|Restare vicino senza chiedere è spesso la cosa più utile
+@treno
+2|a|Qualcuno ti chiede di scambiare il posto.|Le dispiace? Così stiamo vicini.|Certo, nessun problema.|Volentieri, basta che non sia in bagno.|Mi spiace, ho bisogno del corridoio. Chieda magari a lui.|Accettare e poi borbottare|Puoi dire sì o no: tutte e due vanno bene, se le dici bene
+3|a|Un ragazzo ascolta la musica che ami, si sente dalle cuffie.|(Si accorge che lo guardi.)|Gran disco, quello.|Scusa, si sente. Ma approvo.|Li hai mai visti dal vivo?|Battergli sulla spalla|Un gusto in comune è il ponte più corto tra due sconosciuti
+@scuola
+3|a|Hai preso un voto basso e ti chiedono quanto.|Allora, quanto hai preso?|Abbastanza da doverlo rifare.|Cinque. Il prossimo lo prepariamo insieme?|Poco. Tu?|Mentire|Detto da te con calma, non è più un pettegolezzo
+1|a|Un compagno nuovo cerca l'aula.|Scusa, sai dov'è la tre?|Ci vado anch'io, vieni. Sei nuovo?|Secondo piano, quella con la porta rotta.|Terza porta. Se senti russare, è quella giusta.|Indicare e andare via|Accompagnare dura un minuto, e quel minuto è una conversazione
+4|r|Ultimo giorno di corso, non vi vedrete più.|Beh, buona estate!|Anche a te! Mi è piaciuto averti come vicina di banco. Ti va di restare in contatto?|Buona estate! Un gelato prima di sparire tutti?|Buona estate. Mi mancheranno i tuoi disegni sul quaderno.|Una dichiarazione sulle scale|Semplice e chiaro. Se dice sì bene, se no vi salutate sorridendo
+@strada
+2|c|Un conoscente ti ferma e tu hai fretta.|Ehi, ma dai! Come va?|Bene! Corro che perdo il treno, ma ti scrivo stasera.|Ciao! Cinque secondi: tutto bene, tu?|Di fretta, ma felice di vederti.|Fare finta di essere al telefono|Calore e fretta possono stare nella stessa frase
+@lavoro
+1|c|Devi telefonare e ti agita.|Pronto?|Buongiorno, sono {nome}. Chiamo per un appuntamento.|Buongiorno! La disturbo un minuto?|Salve, avrei bisogno di un'informazione.|Rimandare per tre giorni|Scrivi la prima frase su un foglio. Dopo la prima, le altre vengono
+@negozio
+2|s|Il cameriere ti porta il piatto sbagliato.|Ecco la carbonara!|Che bella, ma io avevo preso l'amatriciana.|Mi sa che questa è di un altro fortunato.|Scusi, credo ci sia stato uno scambio.|Mangiarla e lamentarti a casa|Chi lavora preferisce saperlo subito
+@bar
+4|r|Una ragazza seduta accanto legge lo stesso libro che hai nello zaino.|(Gira pagina.)|(Aspetti che alzi gli occhi, poi mostri il tuo.) A che punto sei?|Niente spoiler: io sono al capitolo sei.|Coincidenza sospetta.|Interrompere a metà frase|La coincidenza fa il lavoro per te. Poi vedi se chiude il libro o torna a leggere
+@gruppo
+2|a|Qualcuno propone di dividere una spesa che per te è troppa.|Dai, sono solo ottanta euro a testa!|Per me questo mese è troppo. Troviamo qualcosa di più leggero?|Io passo, ma vi raggiungo per il caffè.|Ottanta no, trenta sì.|Dire sì e poi evitare tutti|I soldi sono un motivo normale. Detto senza scuse, nessuno ci pensa più
+@casa
+3|c|Un tecnico ti spiega un guasto con parole difficili.|È la scheda della centralina, capisce?|No, me lo spieghi come a mio nonno.|Quindi: cosa si rompe se aspetto?|E quanto mi costa, in parole semplici?|Annuire e firmare|Chiedere una spiegazione semplice ti fa risparmiare soldi e ti fa rispettare
