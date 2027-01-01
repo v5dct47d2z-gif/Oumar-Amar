@@ -158,9 +158,26 @@ export const SCHIVA=[
 ['f2','Ma sei impazzito?','Mais t’es devenu fou ?',['sei impazzito?','t’es devenu fou ?','De « impazzire ».']],
 ['d2','Ehi! Qui si va piano!','Hé ! Ici on roule doucement !',['qui si va piano','ici on roule doucement','« Si » + verbe = on.']],
 ];
+// Panique (armes, coups) : les 10 premières quand on tire ou qu'on percute, les autres quand on frappe
+export const PAURA=[
+['f1','Aiuto! Aiuto!','Au secours ! Au secours !',['aiuto!','au secours !','']],
+['g1','Scappa, scappa! Ha una pistola!','Cours, cours ! Il a un pistolet !',['scappa!','cours ! sauve-toi !','De « scappare » : s’enfuir.']],
+['f2','Oddio, sta sparando!','Mon Dieu, il est en train de tirer !',['sta sparando','il est en train de tirer','« Stare » + gérondif = être en train de.']],
+['a1','Tutti a terra!','Tout le monde par terre !',['tutti a terra!','tout le monde par terre !','']],
+['d1','Chiamate la polizia! Subito!','Appelez la police ! Tout de suite !',['chiamate la polizia','appelez la police','']],
+['g2','Ma questo è matto! Via, via!','Mais il est fou, lui ! On dégage !',['via, via!','on dégage !','« Via » = loin d’ici.']],
+['v1','Ma che gli ho fatto, io?','Mais qu’est-ce que je lui ai fait, moi ?',['che gli ho fatto?','qu’est-ce que je lui ai fait ?','']],
+['n1','Madonna mia, che paura!','Mon Dieu, quelle peur !',['che paura!','quelle peur !','« Che » + nom = quel, quelle.']],
+['a2','Calma, calma! Metti giù quell’affare!','Du calme ! Pose ce truc !',['metti giù','pose, lâche','« Affare » = truc, à l’oral.']],
+['d2','Corri, corri, non ti voltare!','Cours, cours, ne te retourne pas !',['non ti voltare','ne te retourne pas','']],
+['g1','Ahia! Ma che problema hai?','Aïe ! Mais c’est quoi ton problème ?',['ma che problema hai?','c’est quoi ton problème ?','']],
+['f2','Ehi! Lasciami stare!','Hé ! Laisse-moi tranquille !',['lasciami stare','laisse-moi tranquille','']],
+['a1','Ma sei fuori? Mi hai fatto male!','Mais t’es malade ? Tu m’as fait mal !',['sei fuori?','t’es malade ?','Raccourci de « fuori di testa ».']],
+['f1','Ahi! Ma perché?','Aïe ! Mais pourquoi ?',['ahi!','aïe !','']],
+];
 // g = même couple (même lieu, mêmes voix) qu'une des premières conversations
 for(const a of ALTRI)ASCOLTI.push(a.g===undefined?a:{...a,d:ASCOLTI[a.g].d,p:ASCOLTI[a.g].p});
 export const DI_PARTENZA=PASSANTI.length;PASSANTI.push(...PASSANTI2);
 // les discussions de chaque personne, dans l'ordre
 export const capitoli=k=>[DIALOGHI[k],...(DIALOGHI2[k]||[])];
-export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const k in DIALOGHI2)for(const d of DIALOGHI2[k])for(const n of d.n)a(PERSONE[k].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}for(const x of[...FURTO,...SCHIVA])a(x[0],x[1]);return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}
+export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const k in DIALOGHI2)for(const d of DIALOGHI2[k])for(const n of d.n)a(PERSONE[k].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}for(const x of[...FURTO,...SCHIVA,...PAURA])a(x[0],x[1]);return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}

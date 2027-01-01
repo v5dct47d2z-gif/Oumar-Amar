@@ -1,0 +1,84 @@
+// Poings, pistolet, mitraillette ; gens qui tombent, qui fuient, qui crient. Comme dans GTA, mais sans sang.
+import * as T from 'three';
+import { GL } from './citta.js';
+import { GU, braccia, grida, pan, MOD } from './guida.js';
+import { PAURA } from './storie.js';
+import * as SU from './suono.js';
+const PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), giro = a => Math.atan2(Math.sin(a), Math.cos(a));
+export const ARMI = [{ n: 'mani', t: .36, danno: 36, lon: 1.5 }, { n: 'pistola', t: .27, danno: 55, lon: 70, rin: 1 }, { n: 'mitra', t: .095, danno: 30, lon: 80, rin: .5, auto: 1 }];
+export const AR = { arma: 0, premi: false, mira: 0, corpi: [], bers: null }; let G, W, S, C, UI, att = 0, rin = 0, pug = null, tg = 0, w = 0, lato = 1; const M = {}, FX = [], MAXCORPI = 14;
+const f3 = new T.Vector3(), a3 = new T.Vector3(), b3 = new T.Vector3(), d3 = new T.Vector3(), q = new T.Quaternion(), q2 = new T.Quaternion(), pq = new T.Quaternion(), ax = new T.Vector3(), m4 = new T.Matrix4(), SU3 = new T.Vector3(0, 1, 0);
+function ruota(o, asse, a) { if (!o) return; o.parent.getWorldQuaternion(pq); q.setFromAxisAngle(asse, a); q2.copy(pq).invert().multiply(q).multiply(pq); o.quaternion.premultiply(q2); o.updateMatrixWorld(true); }
+export async function avviaArmi(g, w0, s, c, ui) {
+  G = g; W = w0; S = s; C = c; UI = ui; GU.investe = investe; GU.spavento = (o) => libera(o, G.x, G.y);
+  const monta = async (f, lung, gira, ox, oy, scuro) => { const k = (await GL.loadAsync(`cose/${f}.glb`)).scene, b = new T.Box3().setFromObject(k), z = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), e = lung / Math.max(z.x, z.y, z.z), i = new T.Group(), g = new T.Group(); k.position.sub(c); i.add(k); i.rotation.y = gira; i.scale.setScalar(e); i.position.set(0, -oy * lung, -ox * lung); g.add(i); k.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; const m = o.material = o.material.clone(); m.transparent = false; m.metalness = .35; m.roughness = .5; if (scuro) m.color.multiplyScalar(0).addScalar(.035 + (o.id % 3) * .012); else m.color.setScalar(1.6); } }); g.visible = false; S.add(g); return g; };
+  [M.pistola, M.mitra] = await Promise.all([monta('pistola', .235, 0, -.3, .02, 0), monta('mitra', .64, -PI / 2, -.03, -.02, 1)]);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, '#fff'); gr.addColorStop(.35, '#ffffffb0'); gr.addColorStop(1, '#fff0'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); const tx = new T.CanvasTexture(cv);
+  AR.vampa = new T.Sprite(new T.SpriteMaterial({ map: tx, color: 0xffc35a, blending: T.AdditiveBlending, depthWrite: false })); AR.vampa.scale.setScalar(.42); AR.vampa.visible = false; S.add(AR.vampa);
+  for (let i = 0; i < 10; i++) { const p = new T.Sprite(new T.SpriteMaterial({ map: tx, color: 0xd8cdbb, transparent: true, depthWrite: false })); p.visible = false; S.add(p); FX.push({ p, t: 9 }); }
+  AR.scia = new T.Mesh(new T.CylinderGeometry(.008, .008, 1, 5).rotateX(PI / 2), new T.MeshBasicMaterial({ color: 0xffe3a0, transparent: true, opacity: .75, blending: T.AdditiveBlending, depthWrite: false })); AR.scia.visible = false; AR.scia.frustumCulled = false; S.add(AR.scia);
+}
+export function cambia(i) { AR.arma = i ?? (AR.arma + 1) % ARMI.length; AR.premi = false; if (AR.arma) SU.carica(); return ARMI[AR.arma].n; }
+// Toutes les personnes touchables à moins de r mètres
+function* gente(x, y, r) { const ok = e => e.o && Math.abs(e.x - x) < r && Math.abs(e.y - y) < r; for (const p of G.passanti) if (p.e && ok(p.e)) yield { e: p.e, p }; for (const o of G.gente) if (o.c) for (const e of o.c) if (ok(e)) yield { e, o }; for (const z of GU.tutti) if (z.chi && z.modo === 'traf' && ok(z.chi)) yield { e: z.chi, z }; }
+// Un groupe se disperse : chacun devient un passant qui s'enfuit ; le groupe revient plus tard, quand tu es loin
+function libera(o, x, y, paura = 1) {
+  if (!o.c) return []; const l = []; o.suono?.ferma(); o.suono = null; o.riga = -1; o.torna = G.tempo + 50; o.c.forEach((e, j) => { e.parla = 0; if (o.P[j].siede) { const d = Math.hypot(e.x - x, e.y - y) || 1; W.passo(e, Math.sin(e.a) * .55, -Math.cos(e.a) * .55, .2); } e.alt = Math.max(0, W.quota(e.x, e.y)); const p = { tipo: 'passante', id: 'fuga', corpo: e.n, clip: 'cammina', vel: 1.2, e, x: e.x, y: e.y, k: 4, v: 1, lato: 1, fermo: 0, via: 1, blocco: 0, hp: e.hp }; sulla(p); if (paura) scappa(p, x, y); G.passanti.push(p); l.push(p); }); o.c = null; return l;
+}
+function sulla(p) { const v = W.via(p.e.x, p.e.y, 60, s => s[0] >= 1 && s[0] <= 9) || W.via(p.e.x, p.e.y, 250); if (v) { p.s = v.s; p.k = v.k; } }
+function scappa(p, x, y) { if (!(p.paura > 0)) p.ta = 0; p.paura = 8 + Math.random() * 6; p.px = x; p.py = y; p.fermo = 0; }
+export function fuggi(p, dt) { // court loin du danger, sans entrer dans les murs
+  const e = p.e; if (p.colto > 0) { p.colto -= dt; return; } p.paura -= dt; const vec = /^[vn]/.test(p.p?.v || ''), v = vec ? 2.3 : 4.3; if ((p.ta -= dt) <= 0) { p.ta = .3; const b = Math.atan2(e.x - p.px, -(e.y - p.py)) + Math.sin(p.e.t * .7) * .35; p.ang = b; for (const d of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.3, -2.3, PI]) { const a = b + d * (p.lato || 1); if (W.raggio(e.x, e.y, Math.sin(a), -Math.cos(a), 3.2) >= 3.2 && !W.acqua(e.x + Math.sin(a) * 2, e.y - Math.cos(a) * 2)) { p.ang = a; break; } } }
+  e.a += giro(p.ang - e.a) * Math.min(1, dt * 9); e.suona('corre', v / 3.3, .15); W.passo(e, Math.sin(e.a) * v * dt, -Math.cos(e.a) * v * dt, .26); e.alt += (Math.max(0, W.quota(e.x, e.y)) - e.alt) * Math.min(1, dt * 9); if (p.paura <= 0) { p.paura = 0; sulla(p); e.suona(p.clip, p.vel / .92); }
+}
+function allarme(x, y, r, colpito) { // ceux qui entendent s'enfuient
+  for (const p of G.passanti) if (p.e && Math.hypot(p.e.x - x, p.e.y - y) < r) scappa(p, x, y); for (const o of G.gente) if (o.c && Math.hypot(o.x - x, o.y - y) < r) libera(o, x, y); let m = [22, null]; if (!colpito) for (const p of G.passanti) if (p.e && p.paura > 0) { const d = Math.hypot(p.e.x - G.x, p.e.y - G.y); if (d < m[0]) m = [d, p]; } if (m[1]) urla(m[1].e, 0, m[1].p?.v);
+}
+let detto = 0; function urla(e, colpito, voce) { if (GU.grido || G.tempo < detto) return; detto = G.tempo + (colpito ? 2.5 : 5); const l = (colpito ? PAURA.slice(10) : PAURA.slice(0, 10)).filter(b => (/^[fdn]/.test(b[0]) ? 'f' : 'm') === e.f && SU.ha(b[1])), v = l.filter(b => b[0] === voce), t = v.length ? v : l; if (!t.length) return; AR.u = (AR.u || 0) + 1; grida(e, t[AR.u % t.length]); }
+// Mourir : tombe, ou vole si c'est une voiture
+export function muore(r, dx, dy, forza = 0) {
+  const e = r.e; if (r.o) { const l = libera(r.o, G.x, G.y), p = l.find(p => p.e === e); r = { e, p }; } if (r.p) { const p = r.p; p.e = null; p.paura = p.colto = 0; p.hp = 0; if (p.via) p.morto = true; else p.riposo = G.tempo + 9; } if (r.z) { const z = r.z; z.chi = null; z.modo = 'ferma'; z.v = 0; e.g.rotation.z = 0; e.alt = Math.max(0, W.quota(e.x, e.y)); } if (GU.grido?.e === e) { GU.grido.su?.ferma(); GU.grido.t = 0; }
+  const l = Math.hypot(dx, dy) || 1, davanti = Math.cos(Math.atan2(dx, -dy) - e.a) < 0; e.parla = 0; e.nas = false; e.suona('fermo', .01, .12); const c = { e, t: 0, dx: dx / l, dy: dy / l, v: forza ? Math.min(13, 2 + forza * .5) : .5, vz: forza ? Math.min(7.5, 1.6 + forza * .2) : 0, h: 0, a: 0, ab: davanti ? -PI / 2 : PI / 2, gira: forza > 9 ? (davanti ? -1 : 1) * (5 + Math.random() * 5) : 0, ro: (Math.random() - .5) * .5, br: [.5 + Math.random() * .9, .5 + Math.random() * .9], gi: Math.random() * .9, lg: Math.random() < .5 ? 'L' : 'R' }; e.dopo = () => cade(c); AR.corpi.push(c); if (AR.corpi.length > MAXCORPI) AR.corpi.shift().e.togli(); AR.morti = (AR.morti || 0) + 1;
+}
+function cade(c) { const e = c.e, s = Math.sin(c.a), k = Math.cos(c.a), ch = c.h + .12 + .83 * Math.abs(k), P = e.p; P.rotation.set(c.a, 0, c.ro * Math.abs(s)); P.position.y = ch - .95 * k; P.position.z = s * (c.gira ? -.95 : -.42); e.g.updateMatrixWorld(true); const m = Math.min(1, c.t / .5), o = e.o; ax.set(0, 0, 1).transformDirection(P.matrixWorld); ruota(o.Bip01_L_UpperArm, ax, c.br[0] * m); ruota(o.Bip01_R_UpperArm, ax, -c.br[1] * m); ruota(o.Bip01_L_Thigh, ax, .14 * m); ruota(o.Bip01_R_Thigh, ax, -.14 * m); ax.set(1, 0, 0).transformDirection(P.matrixWorld); ruota(o[`Bip01_${c.lg}_Thigh`], ax, -c.gi * .6 * m); ruota(o[`Bip01_${c.lg}_Calf`], ax, c.gi * 1.1 * m); ruota(o.Bip01_Head, ax.set(0, 1, 0).transformDirection(P.matrixWorld), c.ro * 1.6 * m); }
+function corpi(dt) {
+  for (const c of AR.corpi) { const e = c.e, d = Math.hypot(e.x - G.x, e.y - G.y); c.t += dt; if (c.t > 45 && d > 22 || d > 120) { c.via = true; e.togli(); continue; } if (c.fermo) { e.g.visible = d < 110; continue; }
+    if (c.h > 0 || c.vz > 0) { c.vz -= 12 * dt; c.h = Math.max(0, c.h + c.vz * dt); if (c.gira) c.a += c.gira * dt; if (c.h <= 0 && c.vz < 0) { c.vz = c.vz < -3 ? -c.vz * .22 : 0; SU.tonfo(cl(1 - d / 40, 0, 1)); if (c.gira) { const n = Math.round((c.a - c.ab) / (2 * PI)); c.ab += n * 2 * PI; c.gira *= .0; c.gira = 0; c.volo = 1; } } }
+    if (!c.gira) { c.va = (c.va || 1.2) + 9 * dt; const r = c.ab - c.a; c.a += Math.sign(r) * Math.min(Math.abs(r), c.va * dt * (c.volo ? 1.2 : 1)); if (Math.abs(r) < .01 && !c.giu) { c.giu = 1; if (!c.volo) SU.tonfo(cl(1 - d / 40, 0, 1) * .8); } }
+    if (c.v > .05) { W.passo(e, c.dx * c.v * dt, c.dy * c.v * dt, .3); c.v *= Math.exp(-dt * (c.h > 0 ? .3 : 3.4)); } e.alt = Math.max(0, W.quota(e.x, e.y)); e.aggiorna(dt, C.position, null); if (c.giu && c.v < .06 && c.h <= 0 && c.t > 2.2 && e.g.visible) c.fermo = 1; }
+  if (AR.corpi.some(c => c.via)) AR.corpi = AR.corpi.filter(c => !c.via);
+}
+function investe(r, hx, hy, v) { muore(r, hx, hy, Math.abs(v)); SU.pugno(1.4); GU.scossa = Math.max(GU.scossa || 0, .09); allarme(r.e.x, r.e.y, 20); }
+// Toucher quelqu'un : perd de la vie, recule, ou meurt
+function colpisci(r, danno, dx, dy) {
+  const e = r.e; e.hp = (e.hp ?? 100) - danno; if (e.hp <= 0) { muore(r, dx, dy); return true; } if (r.o) { const l = libera(r.o, G.x, G.y); r = { e, p: l.find(p => p.e === e) }; } if (r.p) { scappa(r.p, G.x, G.y); r.p.colto = .5; e.a = Math.atan2(-dx, dy); e.suona('fermo', 1, .08); const t0 = G.tempo; W.passo(e, dx * .22, dy * .22, .25); e.dopo = () => { const k = (G.tempo - t0) / .5; if (k >= 1) { e.dopo = null; return; } ax.set(1, 0, 0).transformDirection(e.g.matrixWorld); ruota(e.o.Bip01_Spine1, ax, -.55 * Math.sin(k * PI)); ruota(e.o.Bip01_Head, ax, -.35 * Math.sin(k * PI)); }; } return false;
+}
+const davanti = (e, lon, apre) => { const dx = e.x - G.x, dy = e.y - G.y, d = Math.hypot(dx, dy); return d < lon && Math.abs(giro(Math.atan2(dx, -dy) - G.a)) < apre ? d : 99; };
+// Qui est dans le viseur : petite aide, parce qu'on vise au pouce
+function bersaglio(lon) {
+  C.getWorldDirection(f3); let m = [1e9, null]; for (const r of gente(G.x, G.y, lon)) { const e = r.e, dx = e.x - C.position.x, dz = -e.y - C.position.z, dh = Math.hypot(dx, dz), ds = Math.hypot(e.x - G.x, e.y - G.y); if (ds > lon || ds < .2 || dx * f3.x + dz * f3.z <= 0) continue; const fh = Math.hypot(f3.x, f3.z) || 1e-3, off = Math.abs(giro(Math.atan2(dx, dz) - Math.atan2(f3.x, f3.z))), yy = C.position.y + f3.y / fh * dh, su = yy < e.alt + .2 ? e.alt + .2 - yy : yy > e.alt + 1.7 ? yy - e.alt - 1.7 : 0, tol = Math.atan(.42 / dh) + .055; if (off > tol || su > .5 + dh * .07) continue; const k = off / tol + su * .3 + ds * .02; if (k < m[0] && W.raggio(G.x, G.y, (e.x - G.x) / ds, (e.y - G.y) / ds, ds) >= ds - .3) m = [k, r, ds, cl(yy, e.alt + .5, e.alt + 1.55)]; } return m[1] ? m : null;
+}
+const sbuffo = (x, y, z, c = 0xd8cdbb) => { const f = FX.reduce((a, b) => a.t > b.t ? a : b); f.t = 0; f.p.position.set(x, y, z); f.p.material.color.set(c); f.p.visible = true; };
+function spara(A) {
+  const b = bersaglio(A.lon); C.getWorldDirection(f3); bocca(a3); rin = 1; AR.vampa.position.copy(a3); AR.vampa.material.rotation = Math.random() * 6; AR.vampa.scale.setScalar(A.auto ? .34 : .46); AR.vampa.visible = true; tg = .045; SU.sparo(A.auto);
+  if (b) { const e = b[1].e, dx = e.x - G.x, dy = e.y - G.y, d = Math.hypot(dx, dy) || 1; b3.set(e.x, b[3], -e.y); colpisci(b[1], A.danno, dx / d, dy / d); sbuffo(b3.x, b3.y, b3.z, 0x8d867c); SU.pugno(.5); AR.segno = .16; }
+  else { const fh = Math.hypot(f3.x, f3.z) || 1e-3, ux = f3.x / fh, uy = -f3.z / fh; let d = W.raggio(G.x, G.y, ux, uy, 70), c = 0; for (const z of GU.tutti) { const dx = z.x - G.x, dy = z.y - G.y, t = dx * ux + dy * uy; if (t < .5 || t > d || Math.abs(dx * uy - dy * ux) > 1) continue; if (1.5 + f3.y / fh * t < 1.5) { d = t - .8; c = z; } } let yy = C.position.y + f3.y / fh * (d + 2.6); if (yy < .03 && f3.y < 0) { d = Math.min(d, Math.max(1, -C.position.y / (f3.y / fh) - 2.6)); yy = .04; } b3.set(G.x + ux * d, yy, -(G.y + uy * d)); if (d < 69) sbuffo(b3.x, b3.y, b3.z, c ? 0xffd9a0 : 0xd8cdbb); if (c) { SU.metallo(cl(1 - d / 50, .1, 1)); if (c.modo === 'traf') c.u = 1.9; } }
+  d3.subVectors(b3, a3); const L = d3.length(); AR.scia.position.copy(a3).addScaledVector(d3, .5); AR.scia.scale.set(1, 1, L); AR.scia.lookAt(b3); AR.scia.visible = true; G.pitch -= .004 * A.rin; GU.scossa = Math.max(GU.scossa || 0, .02); allarme(G.x, G.y, 42);
+}
+function bocca(v) { const m = M[ARMI[AR.arma].n]; return v.set(0, .03, AR.arma === 2 ? .4 : .17).applyQuaternion(m.quaternion).add(m.position); }
+function picchia(A) { // un coup de poing, tourné vers la personne la plus proche
+  let m = [2.5, null]; for (const r of gente(G.x, G.y, 3)) { const d = davanti(r.e, 2.5, 1.5); if (d < m[0] && !r.z) m = [d, r]; } lato = -lato; pug = { t: 0, r: m[1], fatto: false }; if (m[1]) { const e = m[1].e; G.a = Math.atan2(e.x - G.x, -(e.y - G.y)); if (m[0] > .95) { const p = { x: G.x, y: G.y }, k = Math.min(.6, m[0] - .9); W.passo(p, Math.sin(G.a) * k, -Math.cos(G.a) * k, .34); G.x = p.x; G.y = p.y; } } SU.vento();
+}
+export function aggiornaArmi(dt) {
+  if ((tg -= dt) <= 0) AR.vampa.visible = AR.scia.visible = false; const A = ARMI[AR.arma], via = GU.io || G.fermo || G.attesa; if (via) { AR.premi = false; AR.mira = 0; pug = null; } att -= dt; rin = Math.max(0, rin - dt * 9); AR.mira = Math.max(0, AR.mira - dt); AR.segno = Math.max(0, (AR.segno || 0) - dt); const pr = AR.premi || !via && (G.tasti.x || G.tasti[' ']);
+  if (pr && !via) { AR.mira = AR.arma ? 2.4 : 1.6; if (att <= 0 && (!AR.arma || w > .55)) { att = A.t; AR.arma ? spara(A) : picchia(A); } }
+  if (pug) { pug.t += dt; if (!pug.fatto && pug.t > .12) { pug.fatto = true; const e = pug.r?.e, d = e ? Math.hypot(e.x - G.x, e.y - G.y) : 99; if (e && d < 1.6 && (pug.r.p?.e === e || pug.r.o?.c?.includes(e))) { const k = e.hp, dx = (e.x - G.x) / (d || 1), dy = (e.y - G.y) / (d || 1); SU.pugno(1); GU.scossa = .05; const m = colpisci(pug.r, A.danno, dx, dy); if (!m) urla(e, 1, pug.r.p?.p?.v); allarme(G.x, G.y, 9, 1); AR.segno = .16; } } if (pug.t > .34) pug = null; }
+  w += ((AR.mira > 0 ? 1 : 0) - w) * Math.min(1, dt * 14); for (const f of FX) if (f.p.visible) { f.t += dt; f.p.scale.setScalar(.12 + f.t * .9); f.p.material.opacity = Math.max(0, .75 - f.t * 2); f.p.position.y += dt * .25; if (f.t > .4) f.p.visible = false; }
+  AR.bers = AR.arma && !via ? !!bersaglio(A.lon) : false; if (!GU.io) G.IO.dopo = AR.arma || w > .02 ? posa : null; M.pistola.visible = M.mitra.visible = false; corpi(dt);
+}
+function posa(e) { // bras du héros : viser, porter l'arme, garde et coup de poing
+  e.g.updateMatrixWorld(true); const su = -Math.sin(G.pitch - .1) * .5, r = rin;
+  if (!AR.arma) { const k = pug ? Math.sin(Math.min(1, pug.t / .24) * PI) : 0, g = [[.15, 1.36, .30], [-.15, 1.36, .30]], i = lato > 0 ? 0 : 1, c = g[i]; c[0] += (-c[0] * .7) * k; c[1] += .1 * k; c[2] += .42 * k; ax.set(0, 1, 0); if (pug) ruota(e.o.Bip01_Spine1, ax, (i ? 1 : -1) * .45 * k * w); braccia(e, g[1], g[0], w); return; }
+  const mi = AR.arma === 2, m = M[ARMI[AR.arma].n]; if (mi) { const l = (a, b) => a + (b - a) * w; braccia(e, [l(-.17, -.13), l(1.02, 1.33 + su * .7), l(.2, .24 - r * .03)], [l(.12, -.02), l(1.0, 1.35 + su), l(.38, .44 - r * .03)], 1); } else if (w > .02) braccia(e, [-.06, 1.42 + su + r * .05, .55 - r * .06], [.0, 1.39 + su + r * .05, .52 - r * .06], w);
+  const o = e.o; o.Bip01_R_Hand.getWorldPosition(a3); o.Bip01_R_Forearm.getWorldPosition(b3); d3.subVectors(a3, b3).normalize(); const p = a3.clone().addScaledVector(d3, .07); f3.set(Math.sin(G.a) * Math.cos(G.pitch), -Math.sin(G.pitch - .1) + r * .06, Math.cos(G.a) * Math.cos(G.pitch)).normalize(); if (mi) { b3.set(Math.sin(e.a + .9) * .8, -.55, Math.cos(e.a + .9) * .8).normalize(); d3.copy(b3); } d3.lerp(f3, w).normalize(); m4.lookAt(d3, a3.set(0, 0, 0), Math.abs(d3.y) > .97 ? a3.set(Math.sin(e.a), 0, Math.cos(e.a)) : SU3); m.quaternion.setFromRotationMatrix(m4); m.position.copy(p); m.visible = !e.nas && e.g.visible;
+}
