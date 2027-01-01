@@ -73,8 +73,37 @@ module.exports = async ({ M, nuova, arriva, t, ko, err, O, w, h }) => {
     const z = await p.evaluate(() => [G.x, G.y]); ko(Math.hypot(z[0] - q[0], z[1] - q[1]) < 6, 'posizione salvata ' + z + ' / ' + q);
   }
   if (M === 'voci') { // ogni frase ha un suono che parte davvero
-    await p.evaluate(() => 0); const r = await p.evaluate(async () => { const SU = await import('./suono.js'), V = Object.keys(VOCE), o = []; SU.sblocca(); for (const t of V) { const a = await SU.dici(t, .5); if (!a || a.durata < .4 || a.durata > 14) o.push(t + ' ' + (a && a.durata)); else a.ferma(); } return [V.length, o]; });
+    const r = await p.evaluate(async () => { window.requestAnimationFrame = () => 0; const SU = await import('./suono.js'), V = Object.keys(VOCE), o = []; SU.sblocca(); for (const t of V) { const a = await SU.dici(t, .5); if (!a || a.durata < .4 || a.durata > 14) o.push(t + ' ' + (a && a.durata)); else a.ferma(); } return [V.length, o]; });
     console.log('voci', r[0]); ko(!r[1].length, 'voci mancanti ' + r[1].join(' ; '));
+  }
+  if (M === 'guida') { // rubare e guidare : Vespa, auto parcheggiata, auto in circolazione
+    await t(p, 1500); await foto(p, 'v0'); const vicina = f => p.evaluate(f => { const o = GU_.tutti.filter(eval(f)).sort((a, b) => Math.hypot(a.x - G.x, a.y - G.y) - Math.hypot(b.x - G.x, b.y - G.y))[0]; G.x = o.x + Math.cos(o.a) * 1.5; G.y = o.y + Math.sin(o.a) * 1.5; G.a = G.yaw = Math.atan2(o.x - G.x, -(o.y - G.y)); }, f); await p.evaluate(() => { window.GU_ = G.GU; });
+    await vicina("o=>o.modo==='ferma'&&o.k==='337'"); await p.waitForFunction(() => GU_.veicolo); await t(p, 900); await foto(p, 'v1'); await forma(p, 'vicino'); ko((await T(p, '#segno')).includes('Ruba la Vespa'), 'scritta vespa'); await cl(p, 'ruba'); ko(await p.evaluate(() => GU_.io?.k === '337'), 'sulla vespa'); await t(p, 2500); await foto(p, 'v2'); await forma(p, 'guida');
+    const g = await p.locator('#gas').boundingBox(); await p.mouse.move(g.x + 20, g.y + 20); await p.mouse.down(); await t(p, 3500); ko(await p.evaluate(() => GU_.io.v > .5 && GU_.gas === 1), 'accelera'); await foto(p, 'v3'); await p.mouse.up(); ko(await p.evaluate(() => GU_.gas === 0), 'pedale lasciato');
+    await cl(p, 'scendi'); await p.waitForFunction(() => !GU_.io); ko(await p.evaluate(() => Math.hypot(...GU_.tutti.filter(o => o.mia).map(o => [o.x - G.x, o.y - G.y])[0]) < 3), 'sceso vicino'); await t(p, 600); ko((await T(p, '#segno')).includes('Guida') || await p.evaluate(() => !!G.vicino), 'riprendere');
+  }
+  if (M === 'guida2') {
+    await p.evaluate(() => { window.GU_ = G.GU; }); const vicina = f => p.evaluate(f => { const o = GU_.tutti.filter(eval(f)).sort((a, b) => Math.hypot(a.x - G.x, a.y - G.y) - Math.hypot(b.x - G.x, b.y - G.y))[0]; G.x = o.x + Math.cos(o.a) * 1.5; G.y = o.y + Math.sin(o.a) * 1.5; G.a = G.yaw = Math.atan2(o.x - G.x, -(o.y - G.y)); }, f);
+    await p.evaluate(() => { const o = G.W.M.auto.find(a => !a[3] && Math.hypot(a[0] / 10 + 1237, a[1] / 10 - 269) < 60); G.X0 = o; G.x = o[0] / 10; G.y = o[1] / 10; const a = o[2] * Math.PI / 180; G.x -= Math.sin(a) * 2.2; G.y += Math.cos(a) * 2.2; G.a = G.yaw = a; G.attesa = true; GU_.prima = true; }); await arriva(p); await p.waitForFunction(() => GU_.veicolo); await t(p, 1500); await foto(p, 'v4'); await cl(p, 'ruba'); ko(await p.evaluate(() => GU_.io && GU_.io.k !== '337' && G.W.presi.size > 0), 'auto parcheggiata'); await t(p, 2500); await foto(p, 'v5'); const g = await p.locator('#gas').boundingBox();
+    await p.mouse.move(g.x + 20, g.y + 20); await p.mouse.down(); await t(p, 6000); await foto(p, 'v6'); await p.mouse.up(); await cl(p, 'clacson'); await cl(p, 'scendi'); await p.waitForFunction(() => !GU_.io, null, { timeout: 40000 }); ko(await p.evaluate(() => (G.metriA || 0) + (UI_.stato()?.metriA || 0) > .5), 'km auto separati');
+    await p.waitForFunction(() => GU_.tutti.some(o => o.modo === 'traf' && o.k !== '337')); await vicina("o=>o.modo==='traf'&&o.k!=='337'"); await p.waitForFunction(() => GU_.veicolo?.f.o?.modo === 'traf'); await cl(p, 'ruba'); await p.waitForFunction(() => GU_.grido?.e.p); await t(p, 1500); await p.evaluate(() => { const e = GU_.grido?.e || G.passanti.at(-1).e; G.yaw = Math.atan2(e.x - G.x, -(e.y - G.y)); G.guardato = 9; }); await t(p, 900); await foto(p, 'v7'); await p.waitForFunction(() => Object.keys(__st).some(k => k.startsWith('parole/')), null, { timeout: 30000 });
+    await p.evaluate(() => UI_.parla()); ko(await p.evaluate(() => document.querySelector('#dia').hidden), 'non si parla guidando'); await cl(p, 'mappa'); await t(p, 300); await cl(p, 'giu'); await t(p, 300); ko(await p.evaluate(() => GU_.io && !G.fermo), 'dopo la mappa');
+  }
+  if (M === 'traffico') { // simulazione : circolazione e guida a caso, mai dentro un muro
+    const r = await p.evaluate(async () => {
+      const U = await import('./guida.js'), GU = U.GU, W = G.W, o = {}; G.fermo = false; window.requestAnimationFrame = () => 0; await new Promise(r => setTimeout(r, 400));
+      const dentro = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 2; i < P.length; j = i, i += 2) if ((P[i + 1] > y) !== (P[j + 1] > y) && x < (P[j] - P[i]) * (y - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) c = !c; return c; };
+      const muro = q => { const T = W.T.get(Math.floor(q.x / 200) + ',' + Math.floor(q.y / 200)); return T && T.case.some(b => b[0] !== 't' && !String(b[3]).includes('3') && dentro(b[2], q.x * 10, q.y * 10)); };
+      for (const [n, x, y] of [['piazza', -60, -40], ['veneto', -1237, 269], ['stazione', -44, 800], ['parco', -1100, 700]]) {
+        G.x = x; G.y = y; while (W.aggiorna(x, y, 30)); W.sparse(x, y); GU.prima = true; let vel = 0, c = 0, fermi = 0, sovr = 0, muri = 0, camp = 0; G.passanti.forEach(p => { p.e?.togli(); p.e = null; }); const S = {};
+        for (let s = 0; s < 1800; s++) { U.traffico(.033); if (s % 15 === 0 && s > 60) { const T = GU.tutti.filter(z => z.modo === 'traf'); camp++; c += T.length; for (const z of T) { vel += z.v; if (z.v < .3) fermi++; if (!Number.isFinite(z.x + z.a)) muri += 1000; if (muro(z)) { muri++; (o.dove ??= {})[Math.round(z.x / 12) * 12 + ',' + Math.round(z.y / 12) * 12 + ' ' + (W.M.vie[z.s[1]] || '') + z.s[0]] = 1; } for (const w of T) if (w !== z && Math.hypot(w.x - z.x, w.y - z.y) < 1.9) sovr++; } } }
+        o[n] = { auto: +(c / camp).toFixed(1), kmh: +(vel / c * 3.6).toFixed(1), fermi: +(fermi / c).toFixed(2), sovrapposte: +(sovr / c).toFixed(3), muri: +(muri / c).toFixed(4) };
+        let d = 0, mu = 0, vm = 0, urti = 0; for (let k = 0; k < 8; k++) { const v = W.via(x + Math.sin(k) * 60, y + Math.cos(k * 1.7) * 60, 60, s => s[0] <= 5); if (!v) continue; const z = { k: ['43', '62', '76', '337'][k % 4], c: '#fff', x: v.x, y: v.y, a: v.a + Math.PI / 2, v: 0, st: 0, gi: 0, alt: 0, modo: 'ferma', sx: 0, sy: 0, sr: 0 }; GU.tutti.push(z); GU.veicolo = { f: { o: z } }; U.ruba(); if (!GU.io) { mu += 1e6; break; } const q0 = { x: z.x, y: z.y }; for (let s = 0; s < 420; s++) { GU.gas = s % 90 < 70 ? 1 : 0; GU.freno = s % 90 > 78 ? 1 : 0; G.joy = [Math.sin(s * .031 + k) * .9, 0]; U.guido(.033); if (s % 30 === 0) { W.aggiorna(G.x, G.y, 20); W.sparse(G.x, G.y); } U.traffico(.033); vm = Math.max(vm, z.v); d++; if (muro(z)) mu++; if (!Number.isFinite(z.x)) mu += 1000; } U.scendi(true); if (muro(G)) urti++; if (GU.io) urti += 100; }
+        o[n].guida = { passi: d, nei_muri: mu, vmax: +(vm * 3.6).toFixed(0), sceso_nel_muro: urti };
+      }
+      { const t = (n, f) => { const a = performance.now(); for (let i = 0; i < n; i++) f(i); return +((performance.now() - a) / n).toFixed(2); }; G.x = -60; G.y = -40; while (W.aggiorna(G.x, G.y, 30)); o.dove = { ...o.dove, ms_sparse: t(20, () => W.sparse(G.x, G.y)), ms_traffico: t(100, () => U.traffico(.016)) }; } return o;
+    });
+    console.log(JSON.stringify(r, null, 1)); for (const k in r) if (k !== 'dove') { ko(r[k].muri < .03 && r[k].sovrapposte < .06, 'traffico ' + k); ko(r[k].guida.nei_muri <= r[k].guida.passi * .002 && !r[k].guida.sceso_nel_muro, 'guida ' + k); }
   }
   if (M === 'passi') {
     const a = await p.evaluate(() => [G.x, G.y]); await p.mouse.move(85, 350); await p.mouse.down(); await p.mouse.move(85, 290); await t(p, 5000); await foto(p, 'p1'); await p.mouse.up();
@@ -96,6 +125,7 @@ module.exports = async ({ M, nuova, arriva, t, ko, err, O, w, h }) => {
       }
       return [n, o];
     });
+    const gm = await p.evaluate(() => { const W = G.W, dentro = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 2; i < P.length; j = i, i += 2) if ((P[i + 1] > y) !== (P[j + 1] > y) && x < (P[j] - P[i]) * (y - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) c = !c; return c; }; return G.gente.filter(g => g.P.some(q => W.T.get(Math.floor(q.x / 200) + ',' + Math.floor(q.y / 200))?.case.some(b => b[0] !== 't' && dentro(b[2], q.x * 10, q.y * 10)))).map(g => g.id + ' ' + Math.round(g.x) + ',' + Math.round(g.y)); }); console.log('persone', 'nei muri', gm.join(' ; ')); ko(!gm.some(x => /^(gr|pa)/.test(x)), 'persone nei muri');
     console.log('passeggiate', r[0], 'nei muri', JSON.stringify(r[1])); ko(r[1].length <= r[0] * .01, 'attraversa muri');
   }
 };

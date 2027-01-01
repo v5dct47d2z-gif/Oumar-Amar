@@ -118,6 +118,14 @@ export const PASSANTI=[
 {v:'f2',it:'Ma ci conosciamo?',fr:'On se connaît ?',r:[['Non credo, ma possiamo rimediare.','Je crois pas, mais on peut arranger ça.'],['Forse ci siamo visti al bar.','On s’est peut-être vus au bar.']],f:['Può essere! Dai, ci si vede in giro.','Possible ! Allez, on se croise dans le coin.']},
 {v:'g2',it:'Oh, belle scarpe! Dove le hai prese?',fr:'Oh, belles baskets ! Tu les as eues où ?',r:[['Grazie! Erano in saldo.','Merci ! Elles étaient soldées.'],['Segreto professionale.','Secret professionnel.']],f:['Rispetto. Buona serata!','Respect. Bonne soirée !']},
 {v:'n1',it:'Giovanotto, mi aiuti ad attraversare?',fr:'Jeune homme, tu m’aides à traverser ?',r:[['Certo, signora. Venga.','Bien sûr, madame. Venez.'],['Volentieri, mi dia il braccio.','Avec plaisir, donnez-moi le bras.']],f:['Che bravo ragazzo. Grazie, caro.','Quel bon garçon. Merci, mon petit.']},
+{v:'a1',it:'Oh, ma tu guidi tutti i giorni così?',fr:'Oh, mais tu conduis tous les jours comme ça ?',r:[['Così come? Vado pianissimo!','Comment ça ? Je roule tout doucement !'],['Solo quando sono in ritardo.','Seulement quand je suis en retard.']],f:['Sì, sì. Poi ci vediamo dal carrozziere.','Ouais, ouais. On se voit chez le carrossier.']},
+{v:'d2',it:'Hai visto un cane nero? Mi è scappato.',fr:'T’as vu un chien noir ? Il s’est sauvé.',r:[['No, mi dispiace. Da che parte è andato?','Non, désolé. Il est parti de quel côté ?'],['Forse l’ho visto al parco.','Je l’ai peut-être vu au parc.']],f:['Grazie, provo di là. Quando lo prendo mi sente!','Merci, je vais voir là-bas. Quand je l’attrape, il va m’entendre !']},
+{v:'g1',it:'Bro, mi presti un euro per il parcheggio?',fr:'Frère, tu me prêtes un euro pour le parking ?',r:[['Tieni, ma me lo ridai.','Tiens, mais tu me le rends.'],['Sono al verde anch’io.','Moi aussi je suis à sec.']],f:['Sei un grande. Te ne devo una.','T’es un chef. Je t’en dois une.']},
+{v:'f1',it:'Scusa, mi fai una foto con la torre dietro?',fr:'Pardon, tu me prends en photo avec la tour derrière ?',r:[['Volentieri. Sorridi!','Avec plaisir. Souris !'],['Certo. La vuoi dritta o di traverso?','Bien sûr. Tu la veux droite ou de travers ?']],f:['Dritta, se ce la fai! Grazie mille.','Droite, si t’y arrives ! Merci mille fois.']},
+{v:'g2',it:'Oh, ma stasera che si fa?',fr:'Eh, on fait quoi ce soir ?',r:[['Boh, un giro in centro?','Bof, un tour dans le centre ?'],['Io sto a casa, sono distrutto.','Moi je reste chez moi, je suis mort.']],f:['Dai, poi ti scrivo.','Allez, je t’écris après.']},
+{v:'f2',it:'Non ci credo, ho preso un’altra multa!',fr:'J’y crois pas, j’ai encore pris une amende !',r:[['Dove avevi parcheggiato?','T’étais garée où ?'],['Un’altra? E quante ne hai?','Encore ? T’en as combien ?']],f:['Lasciamo perdere. Da domani vado a piedi.','Laisse tomber. À partir de demain j’y vais à pied.']},
+{v:'v1',it:'Questi giovani vanno tutti di fretta.',fr:'Ces jeunes, ils sont tous pressés.',r:[['Io no. Ho tutto il giorno.','Pas moi. J’ai toute la journée.'],['Anche lei una volta correva, scommetto.','Vous aussi vous couriez avant, je parie.']],f:['Una volta. Adesso mi corre solo la pressione.','Avant. Maintenant y a que ma tension qui court.']},
+{v:'n1',it:'Che bel sole. Ti dispiace se mi appoggio un attimo?',fr:'Quel beau soleil. Ça te dérange si je m’appuie un moment ?',r:[['Si figuri, faccia con calma.','Je vous en prie, prenez votre temps.'],['Vuole che l’accompagni a casa?','Vous voulez que je vous raccompagne ?']],f:['Sei un tesoro. Ce ne fossero, di ragazzi così.','Tu es un trésor. Si seulement il y en avait plus, des garçons comme ça.']},
 ];
 export const MISSIONI=[
 {t:'Il primo caffè',fr:'Le premier café',d:'Ordina qualcosa da Bruno, al bar in piazza.',df:'Commande quelque chose chez Bruno, au bar sur la place.',chi:'bruno'},
@@ -128,4 +136,24 @@ export const MISSIONI=[
 {t:'La Vespa',fr:'La Vespa',d:'In viale Vittorio Veneto qualcuno ha bisogno di una mano.',df:'Viale Vittorio Veneto, quelqu’un a besoin d’un coup de main.',chi:'lorenzo'},
 ];
 // Testi da registrare, per voce
-export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}
+// Quand le joueur prend une voiture qui roule, le conducteur descend et râle. [voix, italien, français, [expression, français, note]]
+export const FURTO=[
+['g1','Ehi! Ma che fai? È la mia macchina!','Hé ! Mais tu fais quoi ? C’est ma voiture !',['ma che fai?','mais tu fais quoi ?','Quand quelqu’un fait n’importe quoi.']],
+['g2','Ma sei fuori? Torna subito qui!','Mais t’es fou ? Reviens ici tout de suite !',['sei fuori?','t’es fou ?','Familier. « Fuori » = « fuori di testa ».']],
+['a1','Fermatelo! Mi ha rubato la macchina!','Arrêtez-le ! Il m’a volé ma voiture !',['mi ha rubato la macchina','il m’a volé ma voiture','« Rubare qualcosa a qualcuno » = voler quelque chose à quelqu’un.']],
+['a2','Oh, oh, oh! Ho ancora le rate da pagare!','Oh oh oh ! J’ai encore des mensualités à payer !',['le rate da pagare','les mensualités à payer','« A rate » = en plusieurs fois.']],
+['f1','No, no, aspetta! C’è la mia borsa dentro!','Non, non, attends ! Y a mon sac dedans !',['c’è la mia borsa dentro','y a mon sac dedans','« Dentro » se met à la fin, comme en français parlé.']],
+['f2','Ma roba da matti! Scendi subito!','Mais c’est dingue ! Descends tout de suite !',['roba da matti','un truc de fou','Quand quelque chose est incroyable, souvent en négatif.']],
+['d1','Ma come si permette? Chiamo i carabinieri!','Mais comment osez-vous ? J’appelle les carabiniers !',['come si permette?','comment osez-vous ?','Avec « lei ». À un ami : « come ti permetti? ».']],
+['d2','Bravo, complimenti. Almeno fammi il pieno!','Bravo, félicitations. Fais-moi le plein au moins !',['fare il pieno','faire le plein','D’essence.']],
+];
+// Quand la voiture du joueur passe trop près
+export const SCHIVA=[
+['g1','Oh! Guarda dove vai!','Oh ! Regarde où tu vas !',['guarda dove vai','regarde où tu vas','']],
+['g2','Ma dove hai preso la patente?','Mais t’as eu ton permis où ?',['prendere la patente','avoir son permis','Littéralement « prendre le permis ».']],
+['a1','Piano! Qui c’è gente che cammina!','Doucement ! Y a des gens qui marchent ici !',['vai piano','va doucement','« Piano » = doucement, lentement.']],
+['f1','Aiuto! Mi hai fatto prendere un colpo!','Au secours ! Tu m’as fait une de ces peurs !',['mi hai fatto prendere un colpo','tu m’as fait une de ces peurs','Littéralement « tu m’as fait prendre un coup ».']],
+['f2','Ma sei impazzito?','Mais t’es devenu fou ?',['sei impazzito?','t’es devenu fou ?','De « impazzire ».']],
+['d2','Ehi! Qui si va piano!','Hé ! Ici on roule doucement !',['qui si va piano','ici on roule doucement','« Si » + verbe = on.']],
+];
+export function testi(){const T={};const a=(v,t)=>(T[v]??=new Set).add(t);for(const c of ASCOLTI)for(const[k,it]of c.b)a(c.p[k][0],it);for(const d of Object.values(DIALOGHI))for(const n of d.n)a(PERSONE[d.chi].voce,n.it);for(const p of PASSANTI){a(p.v,p.it);a(p.v,p.f[0])}for(const x of[...FURTO,...SCHIVA])a(x[0],x[1]);return Object.fromEntries(Object.entries(T).map(([k,s])=>[k,[...s]]))}
