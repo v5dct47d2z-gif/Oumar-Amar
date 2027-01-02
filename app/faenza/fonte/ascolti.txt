@@ -228,7 +228,7 @@
 0 A novanta. Mi superavano pure i camion. | À quatre-vingt-dix. Même les camions me doublaient.
 1 Novanta va benissimo, all’inizio. | Quatre-vingt-dix c’est très bien, au début.
 0 Poi ho sbagliato uscita, e siamo finiti a Rimini. | Après je me suis trompée de sortie, et on a fini à Rimini.
-1 E che avete fatto? | Et vous avez fait quoi ?
+1 E a Rimini, che avete fatto? | Et à Rimini, vous avez fait quoi ?
 0 Il bagno. Già che c’eravamo. | On s’est baignés. Tant qu’à y être.
 1 La prossima volta sbaglia uscita con me. | La prochaine fois, trompe-toi de sortie avec moi.
 = a quanto andavi? | tu roulais à combien ? | Pour la vitesse.
